@@ -36,6 +36,10 @@ If you set up your own relay server in the settings, encrypted traffic may pass 
 
 The versions downloaded from GitHub and the Windows app check GitHub for new versions. GitHub then sees your IP address, under [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). The Google Play version does not do this; Google Play handles its updates.
 
+## Bitdrop Plus
+
+Plus is an optional one-time purchase on Android. Google Play handles the payment under [Google's privacy policy](https://policies.google.com/privacy). Bitdrop never sees your card or bank details. The app only asks Google Play whether Plus is owned and what it costs, and remembers the answer on your device. The developer can see order records in Google Play Console, as for any app sold there.
+
 ## Permissions on Android
 
 - **Camera:** only to scan QR codes. Pictures are not saved or sent.
