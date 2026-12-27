@@ -14,6 +14,6 @@ Both devices need to be online with Bitdrop open while files are being sent. Som
 
 Installed apps look for new versions here: Settings → About → Check for updates.
 
-## Credits
+## License
 
-Bitdrop is a modified version of [AlterSend](https://github.com/denislupookov/altersend), used under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+See [LICENSE](LICENSE) and [NOTICE](NOTICE).
