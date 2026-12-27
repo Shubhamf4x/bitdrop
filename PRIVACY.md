@@ -1,8 +1,8 @@
 # Bitdrop privacy policy
 
-Last updated: 27 December 2026
+Last updated: 28 December 2026
 
-Bitdrop sends files straight from one device to another. There is no account, no advertising and no tracking. The developer (Shubhamf4x) does not run a server that receives your files, and does not collect, store, sell or see your personal data.
+Bitdrop sends files straight from one device to another. There is no account, no advertising and no tracking. The developer (Shubhamf4x) does not run a server that receives your files, and does not collect, store, sell or see your personal data, unless you choose to email the developer.
 
 This policy covers the Bitdrop app for Android and Windows.
 
@@ -35,6 +35,10 @@ If you set up your own relay server in the settings, encrypted traffic may pass 
 ## Update checks
 
 The versions downloaded from GitHub and the Windows app check GitHub for new versions. GitHub then sees your IP address, under [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). The Google Play version does not do this; Google Play handles its updates.
+
+## Reports
+
+If you report a file or a person, the app opens your own email app with a message to the developer. It contains the group's name and ID, the person's name and ID and, for a file, its name and ID. Nothing is sent until you press send. The developer then has that message and your email address, and uses them only to handle the report. Blocking someone is stored only on your device.
 
 ## Bitdrop Plus
 
