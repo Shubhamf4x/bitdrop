@@ -2,12 +2,13 @@ Bitdrop
 
 Bitdrop is a modified version of AlterSend (https://github.com/denislupookov/altersend).
 The name, logo, design, onboarding, sharing links and connection settings were changed
-for Bitdrop.
+for Bitdrop. The git history lists every modified file.
 
 Original notice:
 
 AlterSend
-Copyright 2024 AlterSend
+Copyright 2024, 2025 AlterSend
+Portions copyright 2024 Holepunch Inc
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
