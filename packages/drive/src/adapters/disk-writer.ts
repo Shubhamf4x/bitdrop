@@ -4,6 +4,8 @@ import type { FileHandle } from 'node:fs/promises'
 import type { ChunkWriter } from '../engine/types'
 import { firstFreePath } from '../engine/paths'
 
+const PARTIAL_SUFFIX = '.bitdrop-part'
+
 export interface DiskWriterOptions {
   overwrite?: boolean
 }
@@ -16,7 +18,7 @@ export class DiskWriter implements ChunkWriter {
 
   constructor(targetPath: string, { overwrite = false }: DiskWriterOptions = {}) {
     this.targetPath = targetPath
-    this.partPath = `${targetPath}.part`
+    this.partPath = partialPath(targetPath)
     this.overwrite = overwrite
   }
 
@@ -71,7 +73,7 @@ function freePath(targetPath: string): Promise<string> {
 }
 
 export function partialPath(targetPath: string): string {
-  return `${targetPath}.part`
+  return `${targetPath}${PARTIAL_SUFFIX}`
 }
 
 export async function discardPartial(targetPath: string): Promise<void> {

@@ -20,5 +20,8 @@ export async function firstFreePath(
     const candidate = numberedPath(filePath, n)
     if (await isFree(candidate)) return candidate
   }
-  return filePath
+  for (let n = Date.now(); ; n++) {
+    const candidate = numberedPath(filePath, n)
+    if (await isFree(candidate)) return candidate
+  }
 }

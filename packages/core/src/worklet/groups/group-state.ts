@@ -9,7 +9,7 @@ import {
   type VerifiedRecord
 } from './records'
 
-const MAX_GROUP_RECORDS = 10_000
+export const MAX_GROUP_RECORDS = 10_000
 
 export type ApplyResult = 'added' | 'known' | 'rejected'
 

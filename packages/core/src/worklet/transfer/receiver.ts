@@ -2,6 +2,7 @@ import {
   receiveFile,
   discardPartial,
   firstFreePath,
+  partialPath,
   type Bitmap,
   type DriveChannel
 } from '@bitdrop/drive'
@@ -205,7 +206,7 @@ export class TransferReceiver {
     const stale =
       partial.received === 0 ||
       getDirname(partial.finalPath) !== getDirname(targetPath) ||
-      !(await fileExists(`${partial.finalPath}.part`))
+      !(await fileExists(partialPath(partial.finalPath)))
     if (stale) {
       await this.discardPartials([fileId])
       return null

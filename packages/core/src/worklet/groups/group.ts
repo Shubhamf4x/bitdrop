@@ -14,7 +14,7 @@ import { getFileName, isValidHexKey, joinFilePath } from '../transfer/utils'
 import { hashFile } from './file-hash'
 import { deleteQuietly, describeFile, errorCode, isUnchanged, moveFile } from './group-files'
 import { GroupSession, type GroupMessage } from './group-session'
-import { GroupState } from './group-state'
+import { GroupState, MAX_GROUP_RECORDS } from './group-state'
 import type { GroupStore, LocalFile, StoredGroup } from './group-store'
 import { MAX_GROUP_CONNECTIONS, type CreateGroupSwarm, type GroupSwarm } from './group-swarm'
 import { encodeGroupLink } from './invite-link'
@@ -50,6 +50,7 @@ const SAVE_DELAY_MS = 400
 const FAREWELL_MS = 300
 const INTRODUCTION_MS = 30_000
 const SHARE_PROGRESS_MS = 200
+const MAX_PENDING_INTRODUCTIONS = 1_000
 
 interface Download {
   fileId: string
@@ -581,6 +582,7 @@ export class Group {
   private onIntroduced(keys: string[]): void {
     if (!this.swarm) return
     for (const key of keys) {
+      if (this.introductions.size >= MAX_PENDING_INTRODUCTIONS) break
       if (key === this.myKey || this.introductions.has(key) || this.state.isRemoved(key)) continue
       this.introductions.set(
         key,
@@ -673,7 +675,10 @@ export class Group {
       }
       case 'files': {
         if (!isIdList(message.add) || !isIdList(message.drop)) return
-        for (const id of message.add) session.files.add(id)
+        for (const id of message.add) {
+          if (session.files.size >= MAX_GROUP_RECORDS) break
+          session.files.add(id)
+        }
         for (const id of message.drop) session.files.delete(id)
         this.changed()
         this.pump()

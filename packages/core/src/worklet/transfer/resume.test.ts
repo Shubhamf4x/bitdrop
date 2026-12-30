@@ -102,7 +102,7 @@ describe('drive resume through TransferReceiver', () => {
     const first = await attempt(true)
     expect(first.result.ok).toBe(false)
     expect(first.errors[0]?.resumable).toBe(true)
-    expect((await stat(`${dst}.part`)).size).toBe(input.length)
+    expect((await stat(`${dst}.bitdrop-part`)).size).toBe(input.length)
     expect(first.receivedBytes).toBeGreaterThan(0)
     expect(first.receivedBytes).toBeLessThan(input.length)
 
@@ -110,7 +110,7 @@ describe('drive resume through TransferReceiver', () => {
     expect(second.result.ok).toBe(true)
     expect(second.receivedBytes).toBe(input.length)
     expect(Buffer.from(await readFile(dst)).equals(Buffer.from(input))).toBe(true)
-    await expect(stat(`${dst}.part`)).rejects.toThrow()
+    await expect(stat(`${dst}.bitdrop-part`)).rejects.toThrow()
   })
 })
 
@@ -159,7 +159,7 @@ describe('pausing one download', () => {
     const paused = await run(true)
     expect(paused.result.ok).toBe(false)
     expect(paused.errors[0]?.resumable).toBe(true)
-    expect((await stat(`${dst}.part`)).size).toBe(input.length)
+    expect((await stat(`${dst}.bitdrop-part`)).size).toBe(input.length)
     await expect(stat(dst)).rejects.toThrow()
 
     const resumed = await run(false)
@@ -217,18 +217,30 @@ describe('target naming', () => {
     targetPath: dst
   })
 
-  it('recycles an orphaned .part instead of shifting the name forever', async () => {
+  it('recycles an orphaned partial file instead of shifting the name forever', async () => {
     dir = await mkdtemp(join(tmpdir(), 'core-orphan-'))
     const src = join(dir, 'in.bin')
     await writeFile(src, new Uint8Array(64).fill(6))
     const dst = join(dir, 'out.bin')
-    await writeFile(`${dst}.part`, new Uint8Array(999))
+    await writeFile(`${dst}.bitdrop-part`, new Uint8Array(999))
 
     const result = await download(new TransferReceiver(), baseRequest(dst), src)
     expect(result.ok).toBe(true)
     expect(result.savedTo).toBe(dst)
     expect(Buffer.from(await readFile(dst))).toEqual(Buffer.from(new Uint8Array(64).fill(6)))
-    await expect(stat(`${dst}.part`)).rejects.toThrow()
+    await expect(stat(`${dst}.bitdrop-part`)).rejects.toThrow()
+  })
+
+  it('leaves an unrelated .part file alone', async () => {
+    dir = await mkdtemp(join(tmpdir(), 'core-foreign-part-'))
+    const src = join(dir, 'in.bin')
+    await writeFile(src, new Uint8Array(64).fill(8))
+    const dst = join(dir, 'out.bin')
+    await writeFile(`${dst}.part`, 'SOMEONE ELSE')
+
+    const result = await download(new TransferReceiver(), baseRequest(dst), src)
+    expect(result.savedTo).toBe(dst)
+    expect(await readFile(`${dst}.part`, 'utf8')).toBe('SOMEONE ELSE')
   })
 
   it('still steps aside for a real file that already exists', async () => {

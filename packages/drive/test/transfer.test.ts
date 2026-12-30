@@ -39,7 +39,7 @@ describe('end-to-end transfer', () => {
     expect(savedTo).toBe(dst)
     const output = new Uint8Array(await readFile(dst))
     expect(Buffer.from(output).equals(Buffer.from(input))).toBe(true)
-    await expect(stat(`${dst}.part`)).rejects.toThrow()
+    await expect(stat(`${dst}.bitdrop-part`)).rejects.toThrow()
   })
 })
 
@@ -99,10 +99,10 @@ describe('cancel', () => {
     expect(results[1].status).toBe('rejected')
     expect(sent.length).toBeLessThan(16)
     await expect(stat(dst)).rejects.toThrow()
-    expect((await stat(`${dst}.part`)).size).toBeGreaterThan(0)
+    expect((await stat(`${dst}.bitdrop-part`)).size).toBeGreaterThan(0)
 
     await discardPartial(dst)
-    await expect(stat(`${dst}.part`)).rejects.toThrow()
+    await expect(stat(`${dst}.bitdrop-part`)).rejects.toThrow()
   })
 
   it('rejects the sender when the receiver cancels', async () => {

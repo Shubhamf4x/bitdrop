@@ -15,7 +15,7 @@ afterEach(async () => {
 })
 
 describe('sendFile / receiveFile end-to-end', () => {
-  it('transfers a real file with no leftover .part', async () => {
+  it('transfers a real file with no leftover partial file', async () => {
     dir = await mkdtemp(join(tmpdir(), 'drive-'))
     const srcPath = join(dir, 'source.bin')
     const dstPath = join(dir, 'dest.bin')
@@ -33,7 +33,7 @@ describe('sendFile / receiveFile end-to-end', () => {
     expect(savedTo).toBe(dstPath)
     const out = new Uint8Array(await readFile(dstPath))
     expect(Buffer.from(out).equals(Buffer.from(input))).toBe(true)
-    await expect(stat(`${dstPath}.part`)).rejects.toThrow()
+    await expect(stat(`${dstPath}.bitdrop-part`)).rejects.toThrow()
   })
 
   it('defaults the sent name to the file basename', async () => {

@@ -379,6 +379,25 @@ describe('hostile input', () => {
     expect(sent.some((m) => m.type === 'cancel')).toBe(true)
   })
 
+  it('receiver rejects an impossible file size before reserving anything', async () => {
+    const dst = join(dir, 'dst.bin')
+    const { channel, deliverMessage } = controlledChannel()
+    const receiver = new ReceiverSession(new DiskWriter(dst), channel, { transferId: 't' })
+    const done = receiver.receive()
+
+    const size = Number.MAX_SAFE_INTEGER
+    deliverMessage({
+      type: 'start',
+      transferId: 't',
+      name: 'f',
+      size,
+      chunkSize: selectChunkSize(size)
+    })
+
+    await expect(done).rejects.toThrow(/geometry/)
+    expect(receiver.received).toBeNull()
+  })
+
   it('sender rejects a need with an out-of-range index', async () => {
     const input = pseudoRandom(200 * 1024)
     const src = join(dir, 'src.bin')

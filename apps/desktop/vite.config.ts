@@ -80,6 +80,10 @@ export default defineConfig(async ({ mode }) => {
     resolve: {
       alias: [
         {
+          find: /^events$/,
+          replacement: resolve(workspaceRoot, 'node_modules/events/events.js')
+        },
+        {
           find: /^react$/,
           replacement: resolve(workspaceRoot, 'node_modules/react/index.js')
         },

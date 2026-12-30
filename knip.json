@@ -40,6 +40,7 @@
       "project": ["src/**/*.{ts,tsx,cjs}", "scripts/**/*.{js,cjs,mjs}"],
       "ignoreDependencies": [
         "b4a",
+        "events",
         "bare-rpc",
         "hypercore-crypto",
         "hyperswarm",

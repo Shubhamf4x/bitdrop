@@ -2,7 +2,12 @@ import type { ChunkWriter, DriveChannel, ChunkHeader, ControlMessage } from './t
 import { selectChunkSize, chunkCount, chunkRange } from './chunker'
 import { Bitmap } from './bitmap'
 import { IntegrityError } from './errors'
-import { PEER_SILENCE_TIMEOUT_MS, PROGRESS_INTERVAL_MS, PROGRESS_STEP_BYTES } from './constants'
+import {
+  MAX_FILE_BYTES,
+  PEER_SILENCE_TIMEOUT_MS,
+  PROGRESS_INTERVAL_MS,
+  PROGRESS_STEP_BYTES
+} from './constants'
 import { Timeout } from './timeout'
 
 interface CancelOptions {
@@ -103,7 +108,12 @@ export class ReceiverSession {
   }
 
   private isValidGeometry(size: number, chunkSize: number): boolean {
-    return Number.isSafeInteger(size) && size >= 0 && chunkSize === selectChunkSize(size)
+    return (
+      Number.isSafeInteger(size) &&
+      size >= 0 &&
+      size <= MAX_FILE_BYTES &&
+      chunkSize === selectChunkSize(size)
+    )
   }
 
   private async onStart(size: number, chunkSize: number): Promise<void> {

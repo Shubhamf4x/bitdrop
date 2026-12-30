@@ -1,6 +1,6 @@
 {
   "name": "@bitdrop/drive",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "type": "module",
   "main": "./dist/native.js",
   "types": "./dist/native.d.ts",
