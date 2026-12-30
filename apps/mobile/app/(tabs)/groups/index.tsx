@@ -6,6 +6,7 @@ import {
   getGroupName,
   getGroupSummary,
   openGroup,
+  useGroupsReady,
   useGroupStore,
   type GroupEntryMode
 } from '@bitdrop/domain'
@@ -20,7 +21,7 @@ export default function GroupsScreen() {
   const router = useRouter()
   const tabBarHeight = useTabBarHeight()
   const groups = useGroupStore((s) => s.groups)
-  const loaded = useGroupStore((s) => s.loaded)
+  const loaded = useGroupsReady()
 
   const open = (groupId: string) => {
     lightTap()

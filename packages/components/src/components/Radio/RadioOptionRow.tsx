@@ -37,6 +37,7 @@ export function RadioOptionRow<T extends string>({
       aria-checked={selected}
       aria-describedby={option.description ? descriptionId : undefined}
       tabIndex={tabIndex}
+      aria-disabled={disabled}
       disabled={disabled}
       ref={setRef}
       onClick={onSelect}

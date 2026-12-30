@@ -58,7 +58,7 @@ export function MenuItem({
     <>
       <html.div
         {...(interactive ? pressHandlers : {})}
-        aria-disabled={disabled || undefined}
+        aria-disabled={Boolean(disabled)}
         onClick={disabled ? undefined : onPress}
         role={interactive ? 'button' : undefined}
         style={[

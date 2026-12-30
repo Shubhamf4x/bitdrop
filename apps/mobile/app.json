@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bitdrop",
     "slug": "bitdrop",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "newArchEnabled": true,
     "orientation": "portrait",
     "scheme": "bitdrop",
@@ -38,7 +38,7 @@
         "backgroundColor": "#2f2360"
       },
       "package": "com.bitdrop.app",
-      "versionCode": 1004000,
+      "versionCode": 1004001,
       "permissions": [
         "android.permission.ACCESS_NETWORK_STATE",
         "android.permission.ACCESS_WIFI_STATE",

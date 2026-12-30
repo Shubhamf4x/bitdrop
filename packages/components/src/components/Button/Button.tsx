@@ -140,6 +140,7 @@ export function Button({
     <html.button
       {...props}
       {...pressHandlers}
+      aria-disabled={Boolean(isDisabled)}
       disabled={isDisabled}
       type={type}
       style={[

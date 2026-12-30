@@ -1,7 +1,9 @@
 import { MAX_FILES_PER_POST } from '@bitdrop/core'
 import type { GroupShareFile, GroupShareReply, GroupView } from '@bitdrop/core'
 import { getTransferApi, reportError } from '../transfer/binding'
-import { putGroup, setGroups, setSharing } from './groupStore'
+import { groupStore, putGroup, setGroups, setSharing } from './groupStore'
+
+const LOAD_RETRY_MS = 2_000
 
 async function attempt<T>(context: string, task: () => Promise<T>): Promise<T | null> {
   try {
@@ -21,6 +23,21 @@ export async function loadGroups(): Promise<void> {
     const { groups, profileName } = await getTransferApi().worker.groupsList()
     setGroups(groups, profileName)
   })
+}
+
+export function keepLoadingGroups(): () => void {
+  let stopped = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const load = async (): Promise<void> => {
+    if (stopped || groupStore.getState().loaded) return
+    await loadGroups()
+    if (!stopped) timer = setTimeout(() => void load(), LOAD_RETRY_MS)
+  }
+  void load()
+  return () => {
+    stopped = true
+    clearTimeout(timer)
+  }
 }
 
 export async function createGroup(name: string, memberName: string): Promise<GroupView | null> {

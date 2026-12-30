@@ -36,7 +36,7 @@ export function ToggleSwitch({
       <html.button
         role='switch'
         aria-checked={checked}
-        aria-disabled={disabled || undefined}
+        aria-disabled={Boolean(disabled)}
         aria-label={ariaLabel ?? label}
         disabled={disabled}
         onClick={handleToggle}

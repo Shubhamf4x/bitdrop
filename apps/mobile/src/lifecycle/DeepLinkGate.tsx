@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { router, useNavigationContainerRef } from 'expo-router'
-import { useGroupStore } from '@bitdrop/domain'
+import { useGroupsReady, useGroupStore } from '@bitdrop/domain'
 import { markRouterReady } from './deepLinkHandler'
 
 export function DeepLinkGate() {
   const navigationRef = useNavigationContainerRef()
   const [ready, setReady] = useState(false)
-  const groupLinkOffered = useGroupStore((s) => s.loaded && s.pendingLink !== null)
+  const linkPending = useGroupStore((s) => s.pendingLink !== null)
+  const groupLinkOffered = useGroupsReady(linkPending) && linkPending
 
   useEffect(() => {
     const markWhenReady = () => {

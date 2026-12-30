@@ -10,6 +10,7 @@ import {
   getGroupFileRow,
   getGroupReportUrl,
   groupStore,
+  keepLoadingGroups,
   loadGroups,
   offerGroupLink,
   onGroupFileSaved,
@@ -181,6 +182,47 @@ describe('group file identity', () => {
     expect(after[0]).toBe(before[0])
     expect(after[1]).not.toBe(before[1])
     expect(after[1].sources).toBe(9)
+  })
+})
+
+describe('loading groups', () => {
+  beforeEach(async () => {
+    vi.useFakeTimers()
+    await vi.advanceTimersByTimeAsync(0)
+    resetGroups()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('recovers when the first load fails, then stops asking', async () => {
+    worker.groupsList.mockReset()
+    worker.groupsList
+      .mockRejectedValueOnce(new Error('not ready'))
+      .mockRejectedValueOnce(new Error('not ready'))
+      .mockResolvedValue({ groups: [group()], profileName: 'Me' })
+    await loadGroups()
+    expect(groupStore.getState().loaded).toBe(false)
+
+    const stop = keepLoadingGroups()
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(groupStore.getState().loaded).toBe(true)
+    const calls = worker.groupsList.mock.calls.length
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(worker.groupsList).toHaveBeenCalledTimes(calls)
+    stop()
+  })
+
+  it('stops asking when it is no longer needed', async () => {
+    worker.groupsList.mockReset()
+    worker.groupsList.mockRejectedValue(new Error('not ready'))
+    const stop = keepLoadingGroups()
+    await vi.advanceTimersByTimeAsync(0)
+    stop()
+    const calls = worker.groupsList.mock.calls.length
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(worker.groupsList).toHaveBeenCalledTimes(calls)
   })
 })
 

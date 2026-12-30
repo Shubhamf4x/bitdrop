@@ -214,7 +214,7 @@ export function LinkRow({
     <>
       <html.div
         {...(interactive ? pressHandlers : {})}
-        aria-disabled={disabled || undefined}
+        aria-disabled={Boolean(disabled)}
         onClick={disabled ? undefined : onPress}
         role={onPress && !disabled ? 'button' : undefined}
         style={[

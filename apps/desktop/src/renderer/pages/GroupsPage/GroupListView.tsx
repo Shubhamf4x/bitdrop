@@ -1,6 +1,12 @@
 import { Badge, Button, LinkRow, useTheme } from '@bitdrop/components'
 import { LinkIcon, PlusIcon, UsersIcon } from '@bitdrop/components/icons'
-import { getGroupName, getGroupSummary, openGroup, useGroupStore } from '@bitdrop/domain'
+import {
+  getGroupName,
+  getGroupSummary,
+  openGroup,
+  useGroupsReady,
+  useGroupStore
+} from '@bitdrop/domain'
 import { useTranslation } from '@bitdrop/locales'
 import { PlanetScene, TransferCardFrame } from '../../components'
 
@@ -14,7 +20,7 @@ export function GroupListView({ onCreate, onJoin }: GroupListViewProps) {
   const { theme } = useTheme()
   const c = theme.colors
   const groups = useGroupStore((s) => s.groups)
-  const loaded = useGroupStore((s) => s.loaded)
+  const loaded = useGroupsReady()
 
   return (
     <TransferCardFrame title={t('groups:title')} description={t('groups:intro')}>
