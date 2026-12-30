@@ -1,0 +1,66 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <activity-alias
+      android:name="com.bitdrop.app.icon.violet"
+      android:enabled="true"
+      android:exported="true"
+      android:targetActivity="com.bitdrop.app.MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="com.bitdrop.app.icon.ocean"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/plus_icon_ocean"
+      android:roundIcon="@mipmap/plus_icon_ocean"
+      android:targetActivity="com.bitdrop.app.MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="com.bitdrop.app.icon.forest"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/plus_icon_forest"
+      android:roundIcon="@mipmap/plus_icon_forest"
+      android:targetActivity="com.bitdrop.app.MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="com.bitdrop.app.icon.ember"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/plus_icon_ember"
+      android:roundIcon="@mipmap/plus_icon_ember"
+      android:targetActivity="com.bitdrop.app.MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="com.bitdrop.app.icon.rose"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/plus_icon_rose"
+      android:roundIcon="@mipmap/plus_icon_rose"
+      android:targetActivity="com.bitdrop.app.MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+  </application>
+</manifest>

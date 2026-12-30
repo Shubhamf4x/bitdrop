@@ -1,0 +1,12 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Bitdrop",
+    "NSCameraUsageDescription": "Bitdrop は接続QRコードをスキャンするためにカメラを使用します。",
+    "NSLocalNetworkUsageDescription": "Bitdrop は近くの端末を検出し、ファイルを直接転送するためにローカルネットワークを使用します。",
+    "NSPhotoLibraryUsageDescription": "Bitdrop は別の端末へ送信する写真や動画を選ぶためフォトライブラリを読み取ります。",
+    "NSPhotoLibraryAddUsageDescription": "Bitdrop は受信した画像や動画をフォトライブラリに保存します。"
+  },
+  "android": {
+    "app_name": "Bitdrop"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "app": {
+    "name": "Bitdrop",
+    "loadingTagline": "파일은 기기 간에 직접 이동합니다.\n서버도 복사본도 중간자도 없습니다."
+  },
+  "actions": {
+    "back": "뒤로",
+    "continue": "계속",
+    "getStarted": "시작하기",
+    "cancel": "취소",
+    "clear": "지우기",
+    "close": "닫기",
+    "copied": "복사됨",
+    "connect": "연결",
+    "connecting": "연결 중…",
+    "done": "완료",
+    "save": "저장",
+    "endSession": "세션 종료",
+    "tryAgain": "다시 시도",
+    "openSettings": "설정 열기",
+    "downloadAll": "모두 다운로드",
+    "paste": "붙여넣기",
+    "copyText": "텍스트 복사",
+    "copyAllTexts": "모든 텍스트 복사",
+    "add": "추가",
+    "showMore": "더 보기",
+    "showLess": "접기"
+  },
+  "labels": {
+    "settings": "설정",
+    "collapseSidebar": "사이드바 접기",
+    "expandSidebar": "사이드바 펼치기",
+    "language": "언어",
+    "systemDefault": "시스템 기본값",
+    "camera": "카메라",
+    "statusBar": "상태 표시줄",
+    "transferMode": "전송 모드",
+    "version": "버전",
+    "desktop": "데스크톱",
+    "send": "보내기",
+    "receive": "받기"
+  },
+  "files": {
+    "folder": "폴더",
+    "count_one": "{{count}}개 파일",
+    "count_other": "{{count}}개 파일",
+    "photos": "사진",
+    "files": "파일",
+    "downloads": "파일 › 다운로드",
+    "photosAndApp": "사진 + Bitdrop 폴더",
+    "appFolder": "Bitdrop 폴더",
+    "text": "텍스트",
+    "items_one": "{{count}}개",
+    "items_other": "{{count}}개",
+    "texts_one": "텍스트 {{count}}개",
+    "texts_other": "텍스트 {{count}}개",
+    "filesGeneric": "파일"
+  },
+  "update": {
+    "ready": "업데이트 준비됨",
+    "available": "업데이트 가능",
+    "restart": "다시 시작",
+    "restartFailed": "다시 시작하지 못했습니다. 종료하고 다시 시작해 주세요.",
+    "description": "최신 수정 사항과 개선 사항이 포함된 새 버전이 있습니다.",
+    "updateNow": "지금 업데이트",
+    "notNow": "나중에",
+    "check": "업데이트 확인",
+    "checking": "업데이트 확인 중…",
+    "upToDate": "최신 버전입니다",
+    "versionAvailable": "버전 {{version}} 사용 가능",
+    "checkFailed": "확인하지 못했습니다. 다시 시도하세요.",
+    "downloading": "업데이트 다운로드 중…",
+    "downloadFailed": "업데이트를 다운로드하지 못했습니다. 다시 시도해 주세요.",
+    "install": "설치",
+    "installMessage": "Android에서 확인을 요청합니다. 요청이 표시되면 Bitdrop의 앱 설치를 허용해 주세요.",
+    "installFailed": "설치 화면을 열지 못했습니다. 다시 시도해 주세요.",
+    "restartMessage": "Bitdrop이 종료된 후 새 버전으로 다시 열립니다.",
+    "finishTransfer": "현재 전송을 완료하거나 종료한 후 업데이트해 주세요."
+  },
+  "whatsNew": {
+    "heading": "Bitdrop {{version}}의 새로운 기능",
+    "subtitle_one": "알아 두면 좋은 한 가지.",
+    "subtitle_other": "알아 두면 좋은 {{count}}가지.",
+    "releases": {
+      "v1_1_0": {
+        "groups": {
+          "title": "그룹",
+          "description": "비공개 그룹에서 파일을 공유하세요. 매번 스캔하지 않아도 모든 멤버가 다운로드할 수 있습니다."
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "연결됨",
+    "wantsToSend": "님이 {{label}}{{size}}을 보내려고 합니다",
+    "connectedViaRelay": "릴레이를 통해 연결됨",
+    "connectedViaOwnRelay": "내 릴레이를 통해 연결됨"
+  },
+  "confirm": {
+    "leaveShareSession": "나가면 활성 공유 세션이 종료됩니다. 계속하다?",
+    "leaveReceiveSession": "나가면 활성 수신 세션이 종료됩니다. 계속하다?"
+  },
+  "units": {
+    "chars_one": "{{count}}자",
+    "chars_other": "{{count}}자"
+  },
+  "transfer": {
+    "timeLeft": "{{duration}} 남음",
+    "durationSeconds": "{{seconds}}초",
+    "durationMinutes": "{{minutes}}분",
+    "durationMinutesSeconds": "{{minutes}}분 {{seconds}}초",
+    "durationHours": "{{hours}}시간",
+    "durationHoursMinutes": "{{hours}}시간 {{minutes}}분",
+    "speed": "속도",
+    "remaining": "남은 시간",
+    "transferred": "전송됨",
+    "files": "파일",
+    "progressLabel": "전송 진행률",
+    "saved": "모든 파일이 저장됨",
+    "delivered": "모든 파일이 전달됨"
+  },
+  "backgroundTransfer": {
+    "channelName": "파일 전송",
+    "sending": "파일 보내는 중",
+    "receiving": "파일 받는 중",
+    "preparing": "파일 준비 중",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "받는 사람 기다리는 중",
+    "devicesConnected_one": "{{count}}대 기기 연결됨",
+    "devicesConnected_other": "{{count}}대 기기 연결됨",
+    "devicesReceived_one": "{{count}}대 수신 완료 · 대기 중",
+    "devicesReceived_other": "{{count}}대 수신 완료 · 대기 중",
+    "sentTo": "{{device}}(으)로 파일을 보냈습니다",
+    "someDevice": "기기",
+    "received": "파일을 받았습니다"
+  }
+}

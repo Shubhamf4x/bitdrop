@@ -1,0 +1,178 @@
+{
+  "page": {
+    "tabTitle": "Empfangen",
+    "join": {
+      "title": "Dateien empfangen",
+      "description": "Geben Sie einen 64-stelligen Verbindungscode vom Absender ein, um dessen Dateien zu streamen.",
+      "mobileDescription": "Scanne oder importiere den QR-Code des Senders oder füge den 64-Zeichen-Code ein, um die Übertragung zu starten."
+    },
+    "connecting": {
+      "title": "Verbinden"
+    },
+    "incomingTransfer": {
+      "title": "Dateien verfügbar",
+      "description": "{{count}} {{fileLabel}} · {{size}}",
+      "description_one": "{{count}} Datei · {{size}}",
+      "description_other": "{{count}} Dateien · {{size}}"
+    },
+    "completed": {
+      "title_one": "Datei erhalten",
+      "title_other": "Dateien erhalten",
+      "downloadsComplete": "Downloads abgeschlossen"
+    },
+    "reconnecting": {
+      "title": "Wieder verbinden",
+      "description": "Erneute Verbindung zur Sitzung. Sobald die Verknüpfung wiederhergestellt ist, stehen die Dateien wieder zur Verfügung."
+    },
+    "interrupted": {
+      "title": "Übertragung unvollständig"
+    },
+    "senderEnded": {
+      "title": "Sitzung beendet"
+    },
+    "handshake": {
+      "title": "Verbindung läuft",
+      "description": "Abschluss des sicheren Handshakes mit dem Absender.",
+      "label": "Wird gesichert"
+    },
+    "searching": {
+      "title": "Absender wird gesucht",
+      "description": "Stellen Sie sicher, dass Bitdrop auf dem anderen Gerät geöffnet ist. Das kann bis zu einer Minute dauern.",
+      "label": "Suche läuft"
+    },
+    "reaching": {
+      "title": "Absender gefunden",
+      "description": "Sichere Verbindung zum anderen Gerät wird aufgebaut …",
+      "label": "Gefunden"
+    },
+    "relaying": {
+      "title": "Verbindung über das Relay",
+      "description": "Ihre Netzwerke blockieren eine direkte Verbindung, daher nutzt Bitdrop sein Relay. Dateien bleiben Ende-zu-Ende-verschlüsselt.",
+      "label": "Über Relay"
+    },
+    "relayOff": {
+      "title": "Direkte Verbindung blockiert",
+      "description": "Ihre Netzwerke blockieren eine direkte Verbindung und das Relay ist aus. Schalten Sie es unter Einstellungen → Relay ein.",
+      "label": "Relay aus"
+    },
+    "relayBusy": {
+      "title": "Verbindung wird weiter aufgebaut…",
+      "description": "Das Relay ist gerade ausgelastet, daher versuchen wir eine direkte Verbindung. Das kann bis zu einer Minute dauern.",
+      "label": "Relay ausgelastet"
+    },
+    "sessionEnded": {
+      "title": "Sitzung beendet",
+      "description": "Kehren Sie zurück, um eine neue Übertragung zu starten."
+    }
+  },
+  "form": {
+    "codeLabel": "Verbindungscode",
+    "codePlaceholder": "Code einfügen…"
+  },
+  "actions": {
+    "allowCamera": "Kamera zulassen",
+    "downloadAll": "Alles herunterladen",
+    "view": "Ansicht",
+    "play": "Wiedergeben",
+    "open": "Öffnen",
+    "downloadingPercent": "Wird heruntergeladen {{percent}} %",
+    "downloadAllWithSize": "Alle herunterladen ({{size}})",
+    "showInFolder": "Im Ordner anzeigen",
+    "showInFinder": "Im Finder anzeigen",
+    "backToHome": "Zur Startseite",
+    "viewPhotos": "Fotos ansehen",
+    "scanOrImportQr": "QR scannen oder importieren",
+    "importImage": "Bild importieren",
+    "importFromImage": "Aus Bild importieren",
+    "resume": "Fortsetzen",
+    "stop": "Anhalten",
+    "resumeAll": "Alle fortsetzen",
+    "openRelaySettings": "Relay-Einstellungen",
+    "useAnotherCode": "Anderen Code verwenden"
+  },
+  "errors": {
+    "invalidCode": "Geben Sie einen gültigen 64-stelligen Hex-Code ein.",
+    "invalidKey": "Geben Sie einen gültigen 64-stelligen Hex-Schlüssel ein.",
+    "unsupportedQrTitle": "Nicht unterstützter QR-Code",
+    "unsupportedQrHint": "Scannen Sie einen Bitdrop-Verbindungscode.",
+    "mobileJoinFailedTitle": "Der Sitzung konnte nicht beigetreten werden",
+    "mobileJoinFailedHint": "Versuchen Sie erneut zu scannen oder fügen Sie den Code manuell ein.",
+    "cameraCouldNotStart": "Die Kamera konnte nicht gestartet werden. Fügen Sie stattdessen den Verbindungscode ein.",
+    "didntArrive": "Nicht angekommen",
+    "transferIssue": "Übertragungsproblem",
+    "imageNoQrTitle": "Kein QR-Code gefunden",
+    "imageNoQrHint": "Wähle ein Bild aus, das einen Bitdrop-QR-Code zeigt.",
+    "imageUnsupportedQrHint": "Dieses Bild ist kein Bitdrop-Verbindungscode.",
+    "imageReadFailedTitle": "Dieses Bild konnte nicht gelesen werden"
+  },
+  "camera": {
+    "preparingTitle": "Kamera vorbereiten",
+    "preparingDescription": "Überprüfen Sie den Kamerazugriff, damit Sie den QR-Code des Absenders scannen können.",
+    "accessNeededTitle": "Kamerazugriff erforderlich",
+    "accessNeededDescription": "Erlauben Sie der Kamera den Zugriff, um den QR-Verbindungscode eines Absenders zu scannen.",
+    "blockedTitle": "Kamerazugriff blockiert",
+    "blockedHint": "Erlauben Sie in Ihren Systemeinstellungen den Kamerazugriff für Bitdrop und versuchen Sie es dann erneut. Sie können stattdessen auch den Code einfügen.",
+    "noneTitle": "Keine Kamera gefunden",
+    "noneHint": "Schließen Sie zum Scannen eine Webcam an oder fügen Sie stattdessen den Verbindungscode ein.",
+    "unavailableTitle": "Kamera nicht verfügbar",
+    "starting": "Kamera wird gestartet…",
+    "enableTitle": "Kamerazugriff aktivieren",
+    "usePastedCode": "Stattdessen eingefügten Code verwenden",
+    "joiningDescription": "Tritt der Sitzung des Senders bei.",
+    "scanImportTitle": "QR scannen oder importieren",
+    "scanImportDescription": "Richte den QR-Code des Senders im Rahmen aus oder importiere ein gespeichertes Bild. Bitdrop verbindet automatisch.",
+    "desktopImportHint": "Richte den QR-Code des Senders im Rahmen aus oder importiere ein gespeichertes Bild. Bitdrop verbindet automatisch.",
+    "enableImportDescription": "Die Kamera wird nur zum Scannen eines QR-Codes benötigt. Du kannst auch ein gespeichertes Bild importieren oder den Code manuell einfügen."
+  },
+  "status": {
+    "saved": "Gespeichert",
+    "paused": "Angehalten",
+    "resuming": "Wird fortgesetzt…",
+    "waiting": "Wartet…",
+    "percent": "{{percent}} %",
+    "waitingForFiles": "Warte auf Dateien vom Sender…"
+  },
+  "summary": {
+    "savedToPhotos_one": "Unter Fotos gespeichert",
+    "savedToPhotos_other": "{{count}} in Fotos gespeichert",
+    "savedInFiles_one": "In Dateien gespeichert",
+    "savedInFiles_other": "{{count}} in Dateien gespeichert",
+    "tapToView": "Zum Ansehen antippen",
+    "saved": "gespeichert",
+    "savedToLocation": "gespeichert in {{location}}",
+    "filesSaved_one": "{{count}} Datei gespeichert",
+    "filesSaved_other": "{{count}} Dateien gespeichert"
+  },
+  "connectFailure": {
+    "peerUnreachable": {
+      "label": "Nicht gefunden",
+      "title": "Absender nicht gefunden",
+      "description": "Prüfen Sie den Code und stellen Sie sicher, dass Bitdrop auf dem anderen Gerät geöffnet ist."
+    },
+    "directBlocked": {
+      "label": "Blockiert",
+      "title": "Verbindung blockiert",
+      "description": "Absender gefunden, aber Ihre Netzwerke haben die Verbindung blockiert. Meist hilft es, ein VPN auszuschalten oder das Netzwerk zu wechseln, zum Beispiel zu mobilen Daten."
+    },
+    "relayOff": {
+      "label": "Relay aus",
+      "title": "Direkte Verbindung blockiert",
+      "description": "Absender gefunden, aber Ihre Netzwerke blockieren direkte Verbindungen und das Relay ist aus. Schalten Sie das Relay ein und versuchen Sie es erneut."
+    },
+    "relayBusy": {
+      "label": "Relay ausgelastet",
+      "title": "Verbindung fehlgeschlagen",
+      "description": "Eine direkte Verbindung hat nicht funktioniert und das Relay ist ausgelastet. Versuchen Sie es auf einem der Geräte mit einem anderen Netzwerk."
+    }
+  },
+  "relayLimit": {
+    "free": "Relay ist bis {{limit}} kostenlos",
+    "locked": "Über dem kostenlosen Relay-Limit",
+    "downloadSome": "{{files}} herunterladen ({{size}})",
+    "directTitle": "Direkte Verbindung herstellen",
+    "directSameWifi": "Verbinden Sie beide Geräte mit demselben WLAN",
+    "directVpn": "Oder schalten Sie auf beiden das VPN aus",
+    "directFree": "Direkte Übertragungen sind kostenlos und unbegrenzt.",
+    "directOwnRelay": "Sie können auch Ihr eigenes Relay betreiben oder das Relay in den Relay-Einstellungen ausschalten."
+  }
+}

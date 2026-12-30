@@ -1,0 +1,92 @@
+import { useEffect, useState, type ComponentType } from 'react'
+import {
+  GlobeIcon,
+  InfoIcon,
+  LaptopIcon,
+  SlidersHorizontalIcon,
+  WaypointsIcon,
+  type IconProps
+} from '@bitdrop/components/icons'
+import { loadPeers } from '@bitdrop/domain'
+import { useTranslation } from '@bitdrop/locales'
+import { ListItem, Modal } from '@bitdrop/components'
+import { DevicesSection } from './sections/DevicesSection'
+import { GeneralSection } from './sections/GeneralSection'
+import { LanguageSection } from './sections/LanguageSection'
+import { ConnectionSection } from './sections/ConnectionSection'
+import { AboutSection } from './sections/AboutSection'
+import { subscribeOpenSettings, type SettingsSection } from './settingsControl'
+
+export { openSettingsPanel } from './settingsControl'
+
+function renderSection(section: SettingsSection, version: string) {
+  switch (section) {
+    case 'devices':
+      return <DevicesSection />
+    case 'general':
+      return <GeneralSection />
+    case 'language':
+      return <LanguageSection />
+    case 'connection':
+      return <ConnectionSection />
+    case 'about':
+      return <AboutSection version={version} />
+  }
+}
+
+type NavEntry = { id: SettingsSection; icon: ComponentType<IconProps>; labelKey: string }
+
+const NAV: NavEntry[] = [
+  { id: 'devices', icon: LaptopIcon, labelKey: 'settings:pairing.pairedDevices' },
+  { id: 'general', icon: SlidersHorizontalIcon, labelKey: 'settings:sections.general' },
+  { id: 'language', icon: GlobeIcon, labelKey: 'settings:languageTitle' },
+  { id: 'connection', icon: WaypointsIcon, labelKey: 'settings:rows.connection' },
+  { id: 'about', icon: InfoIcon, labelKey: 'settings:sections.about' }
+]
+
+export function Settings({ version }: { version: string }) {
+  const { t } = useTranslation(['settings', 'common'])
+  const [open, setOpen] = useState(false)
+  const [section, setSection] = useState<SettingsSection>('devices')
+
+  useEffect(() => {
+    if (open) loadPeers()
+  }, [open])
+
+  useEffect(
+    () =>
+      subscribeOpenSettings((next) => {
+        setSection(next)
+        setOpen(true)
+      }),
+    []
+  )
+
+  return (
+    <Modal
+      closeLabel={t('common:actions.close')}
+      open={open}
+      title={t('settings:title')}
+      size='panel'
+      onClose={() => setOpen(false)}
+    >
+      <div className='flex h-[560px] border-t border-border-primary'>
+        <nav className='w-[210px] shrink-0 space-y-1 overflow-y-auto border-r border-border-primary px-2.5 pb-2.5 pt-5'>
+          {NAV.map(({ id, icon: Icon, labelKey }) => (
+            <ListItem
+              key={id}
+              icon={<Icon size={16} />}
+              label={t(labelKey)}
+              active={section === id}
+              onClick={() => setSection(id)}
+            />
+          ))}
+        </nav>
+
+        <div className='flex min-h-0 min-w-0 flex-1 flex-col'>
+          {renderSection(section, version)}
+        </div>
+      </div>
+    </Modal>
+  )
+}

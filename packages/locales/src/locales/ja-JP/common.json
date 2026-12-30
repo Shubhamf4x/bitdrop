@@ -1,0 +1,137 @@
+{
+  "app": {
+    "name": "Bitdrop",
+    "loadingTagline": "ファイルは端末間で直接転送されます。\nサーバーもコピーも仲介もありません。"
+  },
+  "actions": {
+    "back": "戻る",
+    "continue": "続ける",
+    "getStarted": "始める",
+    "cancel": "キャンセル",
+    "clear": "クリア",
+    "close": "閉じる",
+    "copied": "コピー済み",
+    "connect": "接続",
+    "connecting": "接続中…",
+    "done": "完了",
+    "save": "保存",
+    "endSession": "セッション終了",
+    "tryAgain": "再試行",
+    "openSettings": "設定を開く",
+    "downloadAll": "すべてダウンロード",
+    "paste": "貼り付け",
+    "copyText": "テキストをコピー",
+    "copyAllTexts": "すべてのテキストをコピー",
+    "add": "追加",
+    "showMore": "もっと見る",
+    "showLess": "折りたたむ"
+  },
+  "labels": {
+    "settings": "設定",
+    "collapseSidebar": "サイドバーを折りたたむ",
+    "expandSidebar": "サイドバーを展開する",
+    "language": "言語",
+    "systemDefault": "システム設定",
+    "camera": "カメラ",
+    "statusBar": "ステータスバー",
+    "transferMode": "転送モード",
+    "version": "バージョン",
+    "desktop": "デスクトップ",
+    "send": "送信",
+    "receive": "受信"
+  },
+  "files": {
+    "folder": "フォルダ",
+    "count_one": "{{count}} 個のファイル",
+    "count_other": "{{count}} 個のファイル",
+    "photos": "写真",
+    "files": "ファイル",
+    "downloads": "ファイル › ダウンロード",
+    "photosAndApp": "写真 + Bitdrop フォルダ",
+    "appFolder": "Bitdrop フォルダ",
+    "text": "テキスト",
+    "items_one": "{{count}} 個",
+    "items_other": "{{count}} 個",
+    "texts_one": "テキスト {{count}} 件",
+    "texts_other": "テキスト {{count}} 件",
+    "filesGeneric": "ファイル"
+  },
+  "update": {
+    "ready": "更新の準備ができました",
+    "available": "更新があります",
+    "restart": "再起動",
+    "restartFailed": "再起動に失敗しました — 終了して開き直してください",
+    "description": "最新の修正と改善を含む新しいバージョンが利用可能です。",
+    "updateNow": "今すぐ更新",
+    "notNow": "後で",
+    "check": "更新を確認",
+    "checking": "更新を確認しています…",
+    "upToDate": "最新バージョンです",
+    "versionAvailable": "バージョン {{version}} が利用可能です",
+    "checkFailed": "確認できませんでした。再試行してください。",
+    "downloading": "更新をダウンロード中…",
+    "downloadFailed": "更新をダウンロードできませんでした。もう一度お試しください。",
+    "install": "インストール",
+    "installMessage": "Androidの確認画面が表示されます。求められた場合は、Bitdropにアプリのインストールを許可してください。",
+    "installFailed": "インストーラーを開けませんでした。もう一度お試しください。",
+    "restartMessage": "Bitdropを終了し、新しいバージョンで開き直します。",
+    "finishTransfer": "現在の転送を完了または終了してから更新してください。"
+  },
+  "whatsNew": {
+    "heading": "Bitdrop {{version}} の新機能",
+    "subtitle_one": "知っておきたいことが 1 つ。",
+    "subtitle_other": "知っておきたいことが {{count}} つ。",
+    "releases": {
+      "v1_1_0": {
+        "groups": {
+          "title": "グループ",
+          "description": "非公開グループでファイルを共有できます。メンバーは毎回スキャンせずにダウンロードできます。"
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "接続済み",
+    "wantsToSend": "が{{label}}{{size}}を送信しようとしています",
+    "connectedViaRelay": "リレー経由で接続",
+    "connectedViaOwnRelay": "自分のリレー経由で接続"
+  },
+  "confirm": {
+    "leaveShareSession": "退出すると、アクティブな共有セッションが終了します。続く？",
+    "leaveReceiveSession": "終了すると、アクティブな受信セッションが終了します。続く？"
+  },
+  "units": {
+    "chars_one": "{{count}} 文字",
+    "chars_other": "{{count}} 文字"
+  },
+  "transfer": {
+    "timeLeft": "残り {{duration}}",
+    "durationSeconds": "{{seconds}}秒",
+    "durationMinutes": "{{minutes}}分",
+    "durationMinutesSeconds": "{{minutes}}分{{seconds}}秒",
+    "durationHours": "{{hours}}時間",
+    "durationHoursMinutes": "{{hours}}時間{{minutes}}分",
+    "speed": "速度",
+    "remaining": "残り時間",
+    "transferred": "転送済み",
+    "files": "ファイル",
+    "progressLabel": "転送の進行状況",
+    "saved": "すべてのファイルを保存しました",
+    "delivered": "すべてのファイルを送信しました"
+  },
+  "backgroundTransfer": {
+    "channelName": "ファイル転送",
+    "sending": "ファイルを送信中",
+    "receiving": "ファイルを受信中",
+    "preparing": "ファイルを準備中",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "受信者を待っています",
+    "devicesConnected_one": "{{count}}台のデバイスが接続中",
+    "devicesConnected_other": "{{count}}台のデバイスが接続中",
+    "devicesReceived_one": "{{count}}台が受信済み · 待機中",
+    "devicesReceived_other": "{{count}}台が受信済み · 待機中",
+    "sentTo": "{{device}}にファイルを送信しました",
+    "someDevice": "デバイス",
+    "received": "ファイルを受信しました"
+  }
+}

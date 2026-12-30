@@ -1,0 +1,21 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "moduleSuffixes": [".native", ".ios", ""],
+    "paths": {
+      "@/*": ["./*"],
+      "@bitdrop/core": ["../../packages/core/src"],
+      "@bitdrop/domain": ["../../packages/domain/src"],
+      "@bitdrop/components": ["../../packages/components/src"],
+      "@bitdrop/components/icons": ["../../packages/components/src/icons"],
+      "@bitdrop/components/theme": ["../../packages/components/src/theme"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../../packages/core/src/types.d.ts",
+    "../../packages/components/src/types/react-strict-dom-babel-preset.d.ts"
+  ]
+}

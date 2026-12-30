@@ -1,0 +1,23 @@
+{
+  "crash": {
+    "title": "Something went wrong",
+    "desktopDescription": "Bitdrop hit an unexpected error and needs to restart. The transfer worker may be in an inconsistent state, so a restart is the safest option.",
+    "mobileDescription": "Bitdrop hit an unexpected error. Try again, or close and reopen the app if the problem persists.",
+    "restartApp": "Restart Bitdrop",
+    "tryAgain": "Try again"
+  },
+  "bridgeUnavailable": {
+    "title": "Electron bridge unavailable",
+    "description": "This renderer is running without the desktop bridge. Restart Bitdrop from the desktop app.",
+    "status": "Bridge unavailable"
+  },
+  "transfer": {
+    "joinFailed": "Could not join the session.",
+    "peerUnreachable": "Couldn't find the sender. Check the code, and make sure Bitdrop is open on their device.",
+    "relayBusy": "Couldn't connect. A direct connection didn't work and the relay is busy. Try a different network on either device.",
+    "directBlocked": "Found the sender, but your networks blocked the connection. Turning off a VPN or switching networks, for example to mobile data, usually helps.",
+    "relayOff": "Found the sender, but your networks block direct connections and the relay is off. Turn the relay on, then try again.",
+    "transferFailed": "Transfer failed. Try again.",
+    "downloadFailed": "Download failed. Try again."
+  }
+}

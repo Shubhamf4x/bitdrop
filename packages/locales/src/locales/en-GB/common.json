@@ -1,0 +1,137 @@
+{
+  "app": {
+    "name": "Bitdrop",
+    "loadingTagline": "Files travel directly between your devices.\nNo servers, no copies, no middlemen."
+  },
+  "actions": {
+    "back": "Back",
+    "continue": "Continue",
+    "getStarted": "Get started",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "close": "Close",
+    "copied": "Copied",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "done": "Done",
+    "save": "Save",
+    "endSession": "End session",
+    "tryAgain": "Try again",
+    "openSettings": "Open settings",
+    "downloadAll": "Download all",
+    "paste": "Paste",
+    "copyText": "Copy Text",
+    "copyAllTexts": "Copy all texts",
+    "add": "Add",
+    "showMore": "Show more",
+    "showLess": "Show less"
+  },
+  "labels": {
+    "settings": "Settings",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "language": "Language",
+    "systemDefault": "System default",
+    "camera": "Camera",
+    "statusBar": "Status bar",
+    "transferMode": "Transfer mode",
+    "version": "Version",
+    "desktop": "Desktop",
+    "send": "Send",
+    "receive": "Receive"
+  },
+  "files": {
+    "folder": "Folder",
+    "count_one": "{{count}} file",
+    "count_other": "{{count}} files",
+    "photos": "Photos",
+    "files": "Files",
+    "downloads": "Files › Downloads",
+    "photosAndApp": "Photos + Bitdrop folder",
+    "appFolder": "Bitdrop folder",
+    "text": "Text",
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "texts_one": "{{count}} text",
+    "texts_other": "{{count}} texts",
+    "filesGeneric": "files"
+  },
+  "update": {
+    "ready": "Update ready",
+    "available": "Update available",
+    "restart": "Restart",
+    "restartFailed": "Restart failed — please quit and reopen",
+    "description": "A new version is available with the latest fixes and improvements.",
+    "updateNow": "Update now",
+    "notNow": "Not now",
+    "check": "Check for updates",
+    "checking": "Checking for updates…",
+    "upToDate": "You're on the latest version",
+    "versionAvailable": "Version {{version}} is available",
+    "checkFailed": "Couldn't check. Try again.",
+    "downloading": "Downloading update…",
+    "downloadFailed": "Couldn't download the update. Please try again.",
+    "install": "Install",
+    "installMessage": "Android will ask you to confirm. If it asks, allow Bitdrop to install apps.",
+    "installFailed": "Couldn't open the installer. Please try again.",
+    "restartMessage": "Bitdrop will close and open again with the new version.",
+    "finishTransfer": "Finish or end your current transfer first, then update."
+  },
+  "whatsNew": {
+    "heading": "What's new in Bitdrop {{version}}",
+    "subtitle_one": "One thing worth knowing.",
+    "subtitle_other": "{{count}} things worth knowing.",
+    "releases": {
+      "v1_1_0": {
+        "groups": {
+          "title": "Groups",
+          "description": "Share files in a private group. Everyone in it can download them, with nothing to scan each time."
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "Connected",
+    "wantsToSend": "wants to send you {{label}}{{size}}",
+    "connectedViaRelay": "Connected via relay",
+    "connectedViaOwnRelay": "Connected via your relay"
+  },
+  "confirm": {
+    "leaveShareSession": "Leaving will end your active share session. Continue?",
+    "leaveReceiveSession": "Leaving will end your active receive session. Continue?"
+  },
+  "units": {
+    "chars_one": "{{count}} char",
+    "chars_other": "{{count}} chars"
+  },
+  "transfer": {
+    "timeLeft": "{{duration}} left",
+    "durationSeconds": "{{seconds}}s",
+    "durationMinutes": "{{minutes}}m",
+    "durationMinutesSeconds": "{{minutes}}m {{seconds}}s",
+    "durationHours": "{{hours}}h",
+    "durationHoursMinutes": "{{hours}}h {{minutes}}m",
+    "speed": "Speed",
+    "remaining": "Time left",
+    "transferred": "Transferred",
+    "files": "Files",
+    "progressLabel": "Transfer progress",
+    "saved": "All files saved",
+    "delivered": "All files delivered"
+  },
+  "backgroundTransfer": {
+    "channelName": "File transfers",
+    "sending": "Sending files",
+    "receiving": "Receiving files",
+    "preparing": "Preparing files",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "Waiting for receiver",
+    "devicesConnected_one": "{{count}} device connected",
+    "devicesConnected_other": "{{count}} devices connected",
+    "devicesReceived_one": "{{count}} device received · waiting",
+    "devicesReceived_other": "{{count}} devices received · waiting",
+    "sentTo": "Files sent to {{device}}",
+    "someDevice": "a device",
+    "received": "Files received"
+  }
+}

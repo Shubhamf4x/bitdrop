@@ -1,0 +1,178 @@
+{
+  "page": {
+    "tabTitle": "Recevoir",
+    "join": {
+      "title": "Recevoir des fichiers",
+      "description": "Saisissez un code de connexion à 64 caractères de l’expéditeur pour récupérer ses fichiers.",
+      "mobileDescription": "Scannez ou importez le QR de l’expéditeur, ou collez son code de 64 caractères pour démarrer le transfert."
+    },
+    "connecting": {
+      "title": "Connexion"
+    },
+    "incomingTransfer": {
+      "title": "Fichiers disponibles",
+      "description": "{{count}} {{fileLabel}} · {{size}}",
+      "description_one": "{{count}} fichier · {{size}}",
+      "description_other": "{{count}} fichiers · {{size}}"
+    },
+    "completed": {
+      "title_one": "Fichier reçu",
+      "title_other": "Fichiers reçus",
+      "downloadsComplete": "Téléchargements terminés"
+    },
+    "reconnecting": {
+      "title": "Reconnexion",
+      "description": "Reconnexion à la session. Les fichiers seront à nouveau disponibles dès que le lien sera rétabli."
+    },
+    "interrupted": {
+      "title": "Transfert incomplet"
+    },
+    "senderEnded": {
+      "title": "Session terminée"
+    },
+    "handshake": {
+      "title": "Connexion en cours",
+      "description": "Terminer la poignée de main sécurisée avec l’expéditeur.",
+      "label": "Sécurisation"
+    },
+    "searching": {
+      "title": "Recherche de l’expéditeur",
+      "description": "Vérifiez que Bitdrop est ouvert sur son appareil. Cela peut prendre jusqu’à une minute.",
+      "label": "Recherche"
+    },
+    "reaching": {
+      "title": "Expéditeur trouvé",
+      "description": "Établissement d’une connexion sécurisée avec son appareil…",
+      "label": "Trouvé"
+    },
+    "relaying": {
+      "title": "Connexion via le relais",
+      "description": "Vos réseaux bloquent la connexion directe, Bitdrop passe donc par son relais. Les fichiers restent chiffrés de bout en bout.",
+      "label": "Via le relais"
+    },
+    "relayOff": {
+      "title": "Connexion directe bloquée",
+      "description": "Vos réseaux bloquent la connexion directe et le relais est désactivé. Activez-le dans Paramètres → Relais.",
+      "label": "Relais désactivé"
+    },
+    "relayBusy": {
+      "title": "Connexion toujours en cours…",
+      "description": "Le relais est saturé pour le moment, nous essayons donc une connexion directe. Cela peut prendre jusqu’à une minute.",
+      "label": "Relais saturé"
+    },
+    "sessionEnded": {
+      "title": "Séance terminée",
+      "description": "Revenez pour démarrer un nouveau transfert."
+    }
+  },
+  "form": {
+    "codeLabel": "Code de connexion",
+    "codePlaceholder": "Collez le code…"
+  },
+  "actions": {
+    "allowCamera": "Autoriser la caméra",
+    "downloadAll": "Tout télécharger",
+    "view": "Voir",
+    "play": "Lire",
+    "open": "Ouvrir",
+    "downloadingPercent": "Téléchargement {{percent}} %",
+    "downloadAllWithSize": "Tout télécharger ({{size}})",
+    "showInFolder": "Afficher dans le dossier",
+    "showInFinder": "Afficher dans le Finder",
+    "backToHome": "Retour à l’accueil",
+    "viewPhotos": "Voir les photos",
+    "scanOrImportQr": "Scanner ou importer le QR",
+    "importImage": "Importer une image",
+    "importFromImage": "Importer depuis une image",
+    "resume": "Reprendre",
+    "stop": "Arrêter",
+    "resumeAll": "Tout reprendre",
+    "openRelaySettings": "Paramètres du relais",
+    "useAnotherCode": "Utiliser un autre code"
+  },
+  "errors": {
+    "invalidCode": "Entrez un code hexadécimal valide de 64 caractères.",
+    "invalidKey": "Entrez une clé hexadécimale valide de 64 caractères.",
+    "unsupportedQrTitle": "Code QR non pris en charge",
+    "unsupportedQrHint": "Scannez un code de connexion Bitdrop.",
+    "mobileJoinFailedTitle": "Impossible de rejoindre la session",
+    "mobileJoinFailedHint": "Essayez de scanner à nouveau ou collez le code manuellement.",
+    "cameraCouldNotStart": "La caméra n’a pas pu démarrer. Collez plutôt le code de connexion.",
+    "didntArrive": "N’est pas arrivé",
+    "transferIssue": "Problème de transfert",
+    "imageNoQrTitle": "Aucun code QR trouvé",
+    "imageNoQrHint": "Choisissez une image contenant un code QR Bitdrop.",
+    "imageUnsupportedQrHint": "Cette image n’est pas un code de connexion Bitdrop.",
+    "imageReadFailedTitle": "Impossible de lire cette image"
+  },
+  "camera": {
+    "preparingTitle": "Préparation de la caméra",
+    "preparingDescription": "Vérifier l’accès à la caméra afin de pouvoir scanner le code QR de l’expéditeur.",
+    "accessNeededTitle": "Accès à la caméra nécessaire",
+    "accessNeededDescription": "Autoriser l’accès à la caméra pour scanner le code de connexion QR d’un expéditeur.",
+    "blockedTitle": "Accès à la caméra bloqué",
+    "blockedHint": "Autorisez l’accès à la caméra pour Bitdrop dans les paramètres de votre système, puis réessayez. Vous pouvez également coller le code à la place.",
+    "noneTitle": "Aucune caméra trouvée",
+    "noneHint": "Connectez une webcam pour scanner ou collez plutôt le code de connexion.",
+    "unavailableTitle": "Caméra indisponible",
+    "starting": "Démarrage de la caméra…",
+    "enableTitle": "Activer l’accès à la caméra",
+    "usePastedCode": "Utiliser plutôt le code collé",
+    "joiningDescription": "Connexion à la session de l’expéditeur.",
+    "scanImportTitle": "Scanner ou importer le QR",
+    "scanImportDescription": "Centrez le QR de l’expéditeur dans le cadre, ou importez une image enregistrée. Bitdrop se connecte automatiquement.",
+    "desktopImportHint": "Centrez le QR de l’expéditeur dans le cadre, ou importez une image enregistrée. Bitdrop se connecte automatiquement.",
+    "enableImportDescription": "L’appareil photo sert uniquement à scanner un QR. Vous pouvez aussi importer une image enregistrée ou coller le code manuellement."
+  },
+  "status": {
+    "saved": "Enregistré",
+    "paused": "En pause",
+    "resuming": "Reprise…",
+    "waiting": "En attente…",
+    "percent": "{{percent}} %",
+    "waitingForFiles": "En attente des fichiers de l’expéditeur…"
+  },
+  "summary": {
+    "savedToPhotos_one": "Enregistré dans Photos",
+    "savedToPhotos_other": "{{count}} enregistrés dans Photos",
+    "savedInFiles_one": "Enregistré dans Fichiers",
+    "savedInFiles_other": "{{count}} enregistrés dans Fichiers",
+    "tapToView": "Appuyez pour voir",
+    "saved": "enregistré",
+    "savedToLocation": "enregistré dans {{location}}",
+    "filesSaved_one": "{{count}} fichier enregistré",
+    "filesSaved_other": "{{count}} fichiers enregistrés"
+  },
+  "connectFailure": {
+    "peerUnreachable": {
+      "label": "Introuvable",
+      "title": "Expéditeur introuvable",
+      "description": "Vérifiez le code et assurez-vous que Bitdrop est ouvert sur son appareil."
+    },
+    "directBlocked": {
+      "label": "Bloquée",
+      "title": "Connexion bloquée",
+      "description": "Expéditeur trouvé, mais vos réseaux ont bloqué la connexion. Désactiver un VPN ou changer de réseau, par exemple pour les données mobiles, aide généralement."
+    },
+    "relayOff": {
+      "label": "Relais désactivé",
+      "title": "Connexion directe bloquée",
+      "description": "Expéditeur trouvé, mais vos réseaux bloquent les connexions directes et le relais est désactivé. Activez le relais, puis réessayez."
+    },
+    "relayBusy": {
+      "label": "Relais saturé",
+      "title": "Connexion impossible",
+      "description": "La connexion directe n’a pas fonctionné et le relais est saturé. Essayez un autre réseau sur l’un des appareils."
+    }
+  },
+  "relayLimit": {
+    "free": "Le relais est gratuit jusqu'à {{limit}}",
+    "locked": "Au-delà de la limite gratuite du relais",
+    "downloadSome": "Télécharger {{files}} ({{size}})",
+    "directTitle": "Obtenir une connexion directe",
+    "directSameWifi": "Connectez les deux appareils au même Wi-Fi",
+    "directVpn": "Ou désactivez le VPN sur les deux",
+    "directFree": "Les transferts directs sont gratuits et sans limite.",
+    "directOwnRelay": "Vous pouvez aussi utiliser votre propre relais, ou désactiver le relais, dans les réglages du relais."
+  }
+}

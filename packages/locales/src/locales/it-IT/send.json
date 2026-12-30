@@ -1,0 +1,103 @@
+{
+  "page": {
+    "selecting": {
+      "title": "Invia file",
+      "description": "Scegli uno o più file e genera un codice monouso per un trasferimento crittografato diretto."
+    },
+    "preparing": {
+      "title": "Connessione in corso",
+      "description": "Preparazione dei file selezionati prima che venga rivelato il codice di condivisione."
+    },
+    "waitingForReceiver": {
+      "title": "Condividi il codice",
+      "description": "Invia il codice o QR al destinatario per avviare il trasferimento."
+    },
+    "receiverConnected": {
+      "title": "Condividi il codice",
+      "description": "Invia il codice o QR al destinatario per avviare il trasferimento."
+    }
+  },
+  "actions": {
+    "sendFiles_one": "Invia {{count}} file",
+    "sendFiles_other": "Invia {{count}} file",
+    "addFiles": "Aggiungi file",
+    "addMoreFiles": "Aggiungi più file",
+    "dragAndDrop": "Trascina i file per aggiungerli",
+    "pickFilesTitle": "Aggiungi file",
+    "typeSnippet": "Digita o incolla uno snippet…",
+    "sendTexts_one": "Invia {{count}} testo",
+    "sendTexts_other": "Invia {{count}} testi",
+    "sendItems_one": "Invia {{count}} elemento",
+    "sendItems_other": "Invia {{count}} elementi"
+  },
+  "status": {
+    "peerConnected": "Destinatario connesso",
+    "failed": "Fallito",
+    "paused": "In pausa",
+    "downloaded": "Scaricato",
+    "disconnected": "Disconnesso",
+    "online": "In linea",
+    "downloading": "Download in corso",
+    "percent": "{{percent}}%",
+    "waitingForJoin": "In attesa che qualcuno si unisca",
+    "pairedToast": "Accoppiato con {{name}}",
+    "inviteFailedToast": "Impossibile raggiungere {{name}}",
+    "inviteFailedHint": "Assicurati che sia online e riprova",
+    "deviceConnected": "{{name}} connesso",
+    "peerOutdated": "Impossibile connettersi: questo dispositivo richiede una versione più recente di Bitdrop.",
+    "updateRequired": "Aggiorna per connetterti"
+  },
+  "connection": {
+    "placeholder": "Generazione della chiave sicura…",
+    "copyLabel": "Copia il codice di connessione",
+    "showQrLabel": "Mostra il codice QR",
+    "qrCodeLabel": "Codice QR per la chiave di connessione",
+    "qrModalDescription": "Apri Bitdrop su un altro dispositivo e scansiona questo codice",
+    "copiedToast": "Copiato negli appunti",
+    "scanToConnect": "Scansiona per connetterti",
+    "generating": "Generazione…",
+    "waitingForConnection": "In attesa di connessione…",
+    "copyCode": "Copia codice",
+    "qrCode": "Codice QR",
+    "copyLink": "Copia link",
+    "shareLink": "Condividi link",
+    "shareMessage": "{{items}} condivisi con te tramite Bitdrop. Apri Bitdrop, tocca Ricevi e incolla questo:\n\n{{link}}"
+  },
+  "errors": {
+    "failedPickFiles": "Impossibile selezionare i file",
+    "failedPickPhotos": "Impossibile selezionare le foto"
+  },
+  "hints": {
+    "keepOpen": "La chiusura dell'app annulla il trasferimento.",
+    "stayInApp": "Resta nell'app fino alla connessione.",
+    "stayUntilDone": "Resta nell'app fino a fine trasferimento."
+  },
+  "peer": {
+    "completedDone_one": "{{count}} completato",
+    "completedDone_other": "{{count}} completati",
+    "devices": "Dispositivi",
+    "connectedCount_one": "{{count}} connesso",
+    "connectedCount_other": "{{count}} connessi",
+    "pair": "Accoppia",
+    "requested": "Richiesto…",
+    "invite": "Invita",
+    "inviting": "Invito in corso…",
+    "sent": "Inviato",
+    "deviceOffline": "Dispositivo offline — riprova",
+    "direct": "Connesso direttamente",
+    "relay": "Connesso via relay",
+    "relayLimited": "Connesso via relay, fino a {{limit}}"
+  },
+  "dropzone": {
+    "addTitle": "Cosa vuoi aggiungere?",
+    "filesHint": "Scegli uno o più file",
+    "folderHint": "Invia un'intera cartella",
+    "browseDescription": "o <link>sfoglia</link> il tuo computer"
+  },
+  "files": {
+    "addedFiles": "File aggiunti",
+    "removeLabel": "Rimuovi {{name}}",
+    "addedText": "Testo aggiunto",
+    "tooMany": "Troppi file da inviare. Comprimili prima in un archivio."
+  }
+}

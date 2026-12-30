@@ -1,0 +1,103 @@
+{
+  "page": {
+    "selecting": {
+      "title": "Enviar archivos",
+      "description": "Elija uno o más archivos y genere un código único para una transferencia cifrada directa."
+    },
+    "preparing": {
+      "title": "Estableciendo conexión",
+      "description": "Preparar los archivos seleccionados antes de que se revele el código compartido."
+    },
+    "waitingForReceiver": {
+      "title": "Comparte el código",
+      "description": "Envía el código o QR a tu destinatario para iniciar la transferencia."
+    },
+    "receiverConnected": {
+      "title": "Comparte el código",
+      "description": "Envía el código o QR a tu destinatario para iniciar la transferencia."
+    }
+  },
+  "actions": {
+    "sendFiles_one": "Enviar {{count}} archivo",
+    "sendFiles_other": "Enviar {{count}} archivos",
+    "addFiles": "Agregar archivos",
+    "addMoreFiles": "Agregar más archivos",
+    "dragAndDrop": "Suelta archivos para agregarlos",
+    "pickFilesTitle": "Agregar archivos",
+    "typeSnippet": "Escribe o pega un fragmento…",
+    "sendTexts_one": "Enviar {{count}} texto",
+    "sendTexts_other": "Enviar {{count}} textos",
+    "sendItems_one": "Enviar {{count}} elemento",
+    "sendItems_other": "Enviar {{count}} elementos"
+  },
+  "status": {
+    "peerConnected": "Destinatario conectado",
+    "failed": "Fallido",
+    "paused": "En pausa",
+    "downloaded": "Descargado",
+    "disconnected": "desconectado",
+    "online": "En línea",
+    "downloading": "Descargando",
+    "percent": "{{percent}}%",
+    "waitingForJoin": "Esperando a que alguien se una",
+    "pairedToast": "Emparejado con {{name}}",
+    "inviteFailedToast": "No se pudo contactar con {{name}}",
+    "inviteFailedHint": "Asegúrate de que esté en línea e inténtalo de nuevo",
+    "deviceConnected": "{{name}} conectado",
+    "peerOutdated": "No se puede conectar: este dispositivo necesita una versión más reciente de Bitdrop.",
+    "updateRequired": "Actualiza para conectar"
+  },
+  "connection": {
+    "placeholder": "Generando clave segura…",
+    "copyLabel": "Copiar código de conexión",
+    "showQrLabel": "Mostrar código QR",
+    "qrCodeLabel": "Código QR para la clave de conexión",
+    "qrModalDescription": "Abre Bitdrop en otro dispositivo y escanea este código",
+    "copiedToast": "Copiado al portapapeles",
+    "scanToConnect": "Escanea para conectar",
+    "generating": "Generando…",
+    "waitingForConnection": "Esperando una conexión…",
+    "copyCode": "Copiar código",
+    "qrCode": "Código QR",
+    "copyLink": "Copiar enlace",
+    "shareLink": "Compartir enlace",
+    "shareMessage": "{{items}} compartidos contigo con Bitdrop. Abre Bitdrop, toca Recibir y pega esto:\n\n{{link}}"
+  },
+  "errors": {
+    "failedPickFiles": "No se pudieron seleccionar archivos",
+    "failedPickPhotos": "No se pudieron seleccionar las fotos"
+  },
+  "hints": {
+    "keepOpen": "Cerrar la aplicación cancela la transferencia.",
+    "stayInApp": "Permanezca en la app hasta la conexión.",
+    "stayUntilDone": "Permanezca en la app hasta que termine la transferencia."
+  },
+  "peer": {
+    "completedDone_one": "{{count}} completado",
+    "completedDone_other": "{{count}} completados",
+    "devices": "Dispositivos",
+    "connectedCount_one": "{{count}} conectado",
+    "connectedCount_other": "{{count}} conectados",
+    "pair": "Emparejar",
+    "requested": "Solicitado…",
+    "invite": "Invitar",
+    "inviting": "Invitando…",
+    "sent": "Enviado",
+    "deviceOffline": "Dispositivo sin conexión: inténtalo de nuevo",
+    "direct": "Conectado directamente",
+    "relay": "Conectado vía relé",
+    "relayLimited": "Conectado vía relé, hasta {{limit}}"
+  },
+  "dropzone": {
+    "addTitle": "¿Qué quieres añadir?",
+    "filesHint": "Elige uno o más archivos",
+    "folderHint": "Envía una carpeta completa",
+    "browseDescription": "o <link>explora</link> tu computadora"
+  },
+  "files": {
+    "addedFiles": "Archivos agregados",
+    "removeLabel": "Eliminar {{name}}",
+    "addedText": "Texto agregado",
+    "tooMany": "Demasiados archivos para enviar. Comprímelos en un archivo primero."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "steps": {
+    "welcome": {
+      "title": "Envía cualquier archivo a quien quieras",
+      "description": "Cualquier tamaño, a cualquier lugar. Sin cuenta ni almacenamiento en la nube."
+    },
+    "receive": {
+      "title": "No necesitan una cuenta",
+      "description": "Comparte un código o QR. La otra persona abre Bitdrop, lo escanea y comienza la transferencia."
+    },
+    "private": {
+      "title": "Directo de ti a ellos",
+      "description": "No se guarda nada en medio, así que mantén Bitdrop abierto hasta que termine."
+    },
+    "network": {
+      "title": "Funciona en cualquier red",
+      "description": "Si el Wi-Fi o una VPN bloquean la ruta directa, nuestro relay lo lleva, siempre cifrado."
+    }
+  }
+}

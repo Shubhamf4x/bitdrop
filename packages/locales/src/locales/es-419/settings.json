@@ -1,0 +1,166 @@
+{
+  "title": "Configuración",
+  "languageTitle": "Idioma",
+  "sections": {
+    "general": "General",
+    "support": "Soporte",
+    "about": "Acerca de"
+  },
+  "appearance": {
+    "title": "Apariencia",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "systemTray": {
+    "label": "Ejecutar en la bandeja del sistema",
+    "description": "Mantén Bitdrop en ejecución cuando cierres la ventana.",
+    "open": "Abrir Bitdrop",
+    "quit": "Salir de Bitdrop",
+    "changeFailed": "No se pudo cambiar la configuración de la bandeja del sistema"
+  },
+  "relay": {
+    "mode": {
+      "builtin": {
+        "label": "Relé de Bitdrop",
+        "caption": "Cuando falla la conexión directa, la transferencia pasa por el relé de Bitdrop. Los archivos siguen cifrados de extremo a extremo."
+      },
+      "custom": {
+        "label": "Relé autoalojado",
+        "caption": "Usa tu propio servidor de relé."
+      },
+      "off": {
+        "label": "Sin relé",
+        "caption": "Solo conexiones directas. Las transferencias pueden fallar si ambos dispositivos están detrás de NAT estrictos."
+      }
+    },
+    "selfhost": {
+      "label": "Código del relé",
+      "placeholder": "relay:2a036b9536083d4df79068c18f555aba122c14983df45978570e049c9de75655@203.0.113.7",
+      "invalid": "Eso no parece un código de relé",
+      "failed": "No se pudo aplicar el relé; inténtalo de nuevo",
+      "description": "Tu relé muestra un código al iniciarse.",
+      "fallback": {
+        "title": "Respaldo",
+        "stay": {
+          "label": "Quedarse en mi relé",
+          "caption": "Si tu relé no está disponible, la transferencia espera."
+        },
+        "builtin": {
+          "label": "Usar el relé de Bitdrop si hace falta",
+          "caption": "Las transferencias siguen funcionando si tu relé falla."
+        }
+      },
+      "testOk": "Relé accesible ({{ms}} ms)",
+      "apply": "Guardar y probar",
+      "unreachable": "No se pudo conectar con el relé",
+      "clear": "Quitar relé"
+    },
+    "direct": {
+      "label": "Conexión directa",
+      "caption": "Los archivos van directo entre dispositivos. Algunas redes estrictas pueden bloquearlo."
+    }
+  },
+  "rows": {
+    "connection": "Relé",
+    "license": "Licencia de código abierto",
+    "privacy": "Política de privacidad"
+  },
+  "pairing": {
+    "pairNewDevice": "Emparejar nuevo dispositivo",
+    "pairedDevices": "Dispositivos emparejados",
+    "autoAccept": {
+      "label": "Aceptar automáticamente de dispositivos emparejados",
+      "description": "Los dispositivos emparejados pueden iniciar transferencias sin preguntarte."
+    },
+    "noPairedDevices": "Aún no hay dispositivos emparejados",
+    "noPairedDevicesHint": "Empareja un dispositivo para enviar sin código.",
+    "showQrCode": "Mostrar código QR",
+    "scanQrCode": "Escanear código QR",
+    "enterCode": "Introducir código",
+    "codeLabel": "Código de emparejamiento",
+    "codePlaceholder": "Introduce el código de emparejamiento",
+    "codeError": "Código no válido: revísalo e inténtalo de nuevo.",
+    "joinButton": "Unirse",
+    "pairingInProgress": "Emparejando...",
+    "orShareCode": "o comparte el código de invitación",
+    "generating": "Generando...",
+    "discard": "Descartar",
+    "removeDevice": "Eliminar dispositivo",
+    "renameDevice": "Cambiar nombre del dispositivo",
+    "removeConfirmTitle": "¿Eliminar {{name}}?",
+    "removeConfirmMessage": "Tendrás que emparejar este dispositivo otra vez para enviar sin código.",
+    "nameLabel": "Nombre del dispositivo",
+    "namePlaceholder": "Escribe el nombre del dispositivo",
+    "pairANewDevice": "Emparejar un nuevo dispositivo",
+    "couldNotJoin": "No se pudo conectar con el dispositivo",
+    "couldNotJoinHint": "Asegúrate de que el código de invitación siga activo.",
+    "couldNotJoinQrHint": "Asegúrate de que el código QR siga abierto en el otro dispositivo.",
+    "unsupportedQr": "Código QR no compatible",
+    "unsupportedQrHint": "Escanea un código de emparejamiento de Bitdrop.",
+    "noQrFound": "No se encontró ningún código QR",
+    "noQrFoundHint": "Elige una imagen con un código de emparejamiento de Bitdrop.",
+    "importFromImage": "Importar desde imagen",
+    "cameraAccessNeeded": "Se necesita acceso a la cámara",
+    "cameraAccessText": "Permite el acceso a la cámara para escanear un código QR de emparejamiento.",
+    "allowCamera": "Permitir cámara",
+    "connecting": "Conectando...",
+    "devicePaired": "Dispositivo emparejado",
+    "pairFailed": "No se pudo emparejar: inténtalo de nuevo",
+    "deviceRemoved": "Dispositivo emparejado eliminado",
+    "removeFailed": "No se pudo eliminar el dispositivo emparejado",
+    "deviceRenamed": "Nombre del dispositivo cambiado",
+    "renameFailed": "No se pudo cambiar el nombre del dispositivo",
+    "deviceActions": "Acciones del dispositivo",
+    "pairingDevice": "Emparejando dispositivo",
+    "couldNotReadImage": "No se pudo leer la imagen",
+    "copyShareLabel": "Copiar y compartir código de invitación",
+    "pasteCodeLabel": "Pegar código de invitación"
+  },
+  "downloads": {
+    "autoSaveLabel": "Guardar archivos en una carpeta",
+    "change": "Cambiar…",
+    "chooseFolder": "Elegir una carpeta…",
+    "changeFailed": "No se pudo guardar la carpeta de descargas",
+    "mediaToPhotosLabel": "Guardar fotos y videos en Fotos",
+    "mediaToGalleryLabel": "Guardar fotos y videos en la Galería",
+    "destinationPhotos": "Fotos y videos en Fotos",
+    "destinationFiles": "Fotos y videos en Archivos",
+    "mediaToPhotosDescription": "Si está desactivado, se guardan en la carpeta Bitdrop de Archivos.",
+    "mediaToGalleryDescription": "Si está desactivado, se guardan en tu carpeta de Descargas.",
+    "destinationGallery": "Fotos y videos en la Galería",
+    "destinationDownloads": "Fotos y videos en Descargas"
+  },
+  "shareMenu": {
+    "label": "Menú Compartir",
+    "description": "Agrega Bitdrop al menú Compartir de macOS"
+  },
+  "reduceMotion": {
+    "label": "Reducir movimiento",
+    "description": "Desactiva las animaciones de olas, flotación y celebración."
+  },
+  "plus": {
+    "summary": "Más grupos, temas e iconos",
+    "groups": "Hasta {{max}} grupos en lugar de {{count}}",
+    "themes": "Cuatro temas de color adicionales",
+    "icons": "Cuatro iconos de la app adicionales",
+    "free": "Enviar archivos sigue siendo gratis e ilimitado.",
+    "once": "Un solo pago. Sin suscripción.",
+    "active": "Plus está activo. ¡Gracias!",
+    "pending": "Tu pago se está procesando. Plus se activará al terminar.",
+    "failed": "No se pudo conectar con Google Play. Inténtalo de nuevo.",
+    "unavailable": "Plus aún no está disponible en este dispositivo.",
+    "buy": "Obtener Plus por {{price}}",
+    "restore": "Restaurar compra",
+    "themeTitle": "Tema de color",
+    "iconTitle": "Icono de la app",
+    "iconChanged": "Icono de la app cambiado",
+    "colors": {
+      "violet": "Violeta",
+      "ocean": "Océano",
+      "forest": "Bosque",
+      "ember": "Brasa",
+      "rose": "Rosa"
+    }
+  }
+}

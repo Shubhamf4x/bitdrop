@@ -1,0 +1,166 @@
+{
+  "title": "Paramètres",
+  "languageTitle": "Langue",
+  "sections": {
+    "general": "Général",
+    "support": "Assistance",
+    "about": "À propos"
+  },
+  "appearance": {
+    "title": "Apparence",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "systemTray": {
+    "label": "Exécuter dans la zone de notification",
+    "description": "Garder Bitdrop actif lorsque vous fermez la fenêtre.",
+    "open": "Ouvrir Bitdrop",
+    "quit": "Quitter Bitdrop",
+    "changeFailed": "Impossible de modifier le paramètre de la zone de notification"
+  },
+  "relay": {
+    "mode": {
+      "builtin": {
+        "label": "Relais Bitdrop",
+        "caption": "Quand la connexion directe échoue, le transfert passe par le relais de Bitdrop. Les fichiers restent chiffrés de bout en bout."
+      },
+      "custom": {
+        "label": "Relais auto-hébergé",
+        "caption": "Utilisez votre propre serveur relais."
+      },
+      "off": {
+        "label": "Aucun relais",
+        "caption": "Connexions directes uniquement. Les transferts peuvent échouer si les deux appareils sont derrière des NAT stricts."
+      }
+    },
+    "selfhost": {
+      "label": "Code du relais",
+      "placeholder": "relay:2a036b9536083d4df79068c18f555aba122c14983df45978570e049c9de75655@203.0.113.7",
+      "invalid": "Cela ne ressemble pas à un code de relais",
+      "failed": "Impossible d’appliquer le relais — réessayez",
+      "description": "Votre relais affiche un code à son démarrage.",
+      "fallback": {
+        "title": "Repli",
+        "stay": {
+          "label": "Rester sur mon relais",
+          "caption": "Si votre relais est injoignable, le transfert attend."
+        },
+        "builtin": {
+          "label": "Utiliser le relais de Bitdrop si besoin",
+          "caption": "Les transferts continuent si votre relais est en panne."
+        }
+      },
+      "testOk": "Relais joignable ({{ms}} ms)",
+      "apply": "Enregistrer et tester",
+      "unreachable": "Relais injoignable",
+      "clear": "Retirer le relais"
+    },
+    "direct": {
+      "label": "Connexion directe",
+      "caption": "Les fichiers vont directement d’un appareil à l’autre. Certains réseaux stricts peuvent bloquer."
+    }
+  },
+  "rows": {
+    "connection": "Relais",
+    "license": "Licence open source",
+    "privacy": "Politique de confidentialité"
+  },
+  "pairing": {
+    "pairNewDevice": "Associer un nouvel appareil",
+    "pairedDevices": "Appareils associés",
+    "autoAccept": {
+      "label": "Accepter automatiquement des appareils associés",
+      "description": "Les appareils associés peuvent lancer un transfert sans demander."
+    },
+    "noPairedDevices": "Aucun appareil associé pour l’instant",
+    "noPairedDevicesHint": "Associez un appareil pour envoyer sans code.",
+    "showQrCode": "Afficher le code QR",
+    "scanQrCode": "Scanner le code QR",
+    "enterCode": "Saisir le code",
+    "codeLabel": "Code d’association",
+    "codePlaceholder": "Saisir le code d’association",
+    "codeError": "Code invalide — vérifiez et réessayez.",
+    "joinButton": "Rejoindre",
+    "pairingInProgress": "Association…",
+    "orShareCode": "ou partagez le code d’invitation",
+    "generating": "Génération…",
+    "discard": "Annuler",
+    "removeDevice": "Supprimer l’appareil",
+    "renameDevice": "Renommer l’appareil",
+    "removeConfirmTitle": "Supprimer {{name}} ?",
+    "removeConfirmMessage": "Vous devrez associer cet appareil à nouveau pour envoyer sans code.",
+    "nameLabel": "Nom de l’appareil",
+    "namePlaceholder": "Saisissez le nom de l’appareil",
+    "pairANewDevice": "Associer un nouvel appareil",
+    "couldNotJoin": "Impossible de rejoindre l’appareil",
+    "couldNotJoinHint": "Assurez-vous que le code d’invitation est toujours actif.",
+    "couldNotJoinQrHint": "Assurez-vous que le code QR est toujours ouvert sur l’autre appareil.",
+    "unsupportedQr": "Code QR non pris en charge",
+    "unsupportedQrHint": "Scannez un code d’association Bitdrop.",
+    "noQrFound": "Aucun code QR trouvé",
+    "noQrFoundHint": "Choisissez une image avec un code d’association Bitdrop.",
+    "importFromImage": "Importer depuis une image",
+    "cameraAccessNeeded": "Accès à la caméra requis",
+    "cameraAccessText": "Autorisez l’accès à la caméra pour scanner un code QR d’association.",
+    "allowCamera": "Autoriser la caméra",
+    "connecting": "Connexion…",
+    "devicePaired": "Appareil associé",
+    "pairFailed": "Échec de l’association — réessayez",
+    "deviceRemoved": "Appareil associé supprimé",
+    "removeFailed": "Impossible de supprimer l’appareil associé",
+    "deviceRenamed": "Appareil renommé",
+    "renameFailed": "Impossible de renommer l’appareil",
+    "deviceActions": "Actions de l’appareil",
+    "pairingDevice": "Association de l’appareil",
+    "couldNotReadImage": "Impossible de lire l’image",
+    "copyShareLabel": "Copier et partager le code d’invitation",
+    "pasteCodeLabel": "Coller le code d’invitation"
+  },
+  "downloads": {
+    "autoSaveLabel": "Enregistrer les fichiers dans un dossier",
+    "change": "Modifier…",
+    "chooseFolder": "Choisir un dossier…",
+    "changeFailed": "Impossible d’enregistrer le dossier de téléchargement",
+    "mediaToPhotosLabel": "Enregistrer photos et vidéos dans Photos",
+    "mediaToGalleryLabel": "Enregistrer photos et vidéos dans la Galerie",
+    "destinationPhotos": "Photos et vidéos vers Photos",
+    "destinationFiles": "Photos et vidéos vers Fichiers",
+    "mediaToPhotosDescription": "Si désactivé, elles sont enregistrées dans le dossier Bitdrop de Fichiers.",
+    "mediaToGalleryDescription": "Si désactivé, elles sont enregistrées dans votre dossier Téléchargements.",
+    "destinationGallery": "Photos et vidéos vers la Galerie",
+    "destinationDownloads": "Photos et vidéos vers Téléchargements"
+  },
+  "shareMenu": {
+    "label": "Menu Partager",
+    "description": "Ajouter Bitdrop au menu Partager de macOS"
+  },
+  "reduceMotion": {
+    "label": "Réduire les animations",
+    "description": "Désactive les vagues, le flottement et les animations de réussite."
+  },
+  "plus": {
+    "summary": "Plus de groupes, de thèmes et d’icônes",
+    "groups": "Jusqu’à {{max}} groupes au lieu de {{count}}",
+    "themes": "Quatre thèmes de couleur en plus",
+    "icons": "Quatre icônes d’application en plus",
+    "free": "L’envoi de fichiers reste gratuit et illimité.",
+    "once": "Un seul paiement. Sans abonnement.",
+    "active": "Plus est actif. Merci !",
+    "pending": "Votre paiement est en cours. Plus sera activé ensuite.",
+    "failed": "Impossible de joindre Google Play. Veuillez réessayer.",
+    "unavailable": "Plus n’est pas encore disponible sur cet appareil.",
+    "buy": "Obtenir Plus pour {{price}}",
+    "restore": "Restaurer l’achat",
+    "themeTitle": "Thème de couleur",
+    "iconTitle": "Icône de l’application",
+    "iconChanged": "Icône de l’application modifiée",
+    "colors": {
+      "violet": "Violet",
+      "ocean": "Océan",
+      "forest": "Forêt",
+      "ember": "Braise",
+      "rose": "Rose"
+    }
+  }
+}

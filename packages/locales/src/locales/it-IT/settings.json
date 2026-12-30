@@ -1,0 +1,166 @@
+{
+  "title": "Impostazioni",
+  "languageTitle": "Lingua",
+  "sections": {
+    "general": "Generale",
+    "support": "Supporto",
+    "about": "Informazioni"
+  },
+  "appearance": {
+    "title": "Aspetto",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Sistema"
+  },
+  "systemTray": {
+    "label": "Esegui nell'area di notifica",
+    "description": "Mantieni Bitdrop in esecuzione quando chiudi la finestra.",
+    "open": "Apri Bitdrop",
+    "quit": "Esci da Bitdrop",
+    "changeFailed": "Impossibile modificare l'impostazione dell'area di notifica"
+  },
+  "relay": {
+    "mode": {
+      "builtin": {
+        "label": "Relay Bitdrop",
+        "caption": "Quando la connessione diretta non riesce, il trasferimento passa dal relay di Bitdrop. I file restano cifrati end-to-end."
+      },
+      "custom": {
+        "label": "Relay self-hosted",
+        "caption": "Usa il tuo server relay."
+      },
+      "off": {
+        "label": "Nessun relay",
+        "caption": "Solo connessioni dirette. I trasferimenti possono fallire se entrambi i dispositivi sono dietro NAT restrittivi."
+      }
+    },
+    "selfhost": {
+      "label": "Codice del relay",
+      "placeholder": "relay:2a036b9536083d4df79068c18f555aba122c14983df45978570e049c9de75655@203.0.113.7",
+      "invalid": "Non sembra un codice relay",
+      "failed": "Impossibile applicare il relay: riprova",
+      "description": "Il tuo relay mostra un codice all’avvio.",
+      "fallback": {
+        "title": "Riserva",
+        "stay": {
+          "label": "Resta sul mio relay",
+          "caption": "Se il tuo relay non è raggiungibile, il trasferimento attende."
+        },
+        "builtin": {
+          "label": "Usa il relay di Bitdrop se serve",
+          "caption": "I trasferimenti continuano se il tuo relay non funziona."
+        }
+      },
+      "testOk": "Relay raggiungibile ({{ms}} ms)",
+      "apply": "Salva e prova",
+      "unreachable": "Relay non raggiungibile",
+      "clear": "Rimuovi il relay"
+    },
+    "direct": {
+      "label": "Connessione diretta",
+      "caption": "I file passano direttamente tra i dispositivi. Alcune reti restrittive possono bloccarli."
+    }
+  },
+  "rows": {
+    "connection": "Relay",
+    "license": "Licenza open source",
+    "privacy": "Informativa sulla privacy"
+  },
+  "pairing": {
+    "pairNewDevice": "Accoppia nuovo dispositivo",
+    "pairedDevices": "Dispositivi accoppiati",
+    "autoAccept": {
+      "label": "Accetta automaticamente dai dispositivi accoppiati",
+      "description": "I dispositivi accoppiati possono avviare un trasferimento senza chiedere."
+    },
+    "noPairedDevices": "Ancora nessun dispositivo accoppiato",
+    "noPairedDevicesHint": "Accoppia un dispositivo per inviare senza codice.",
+    "showQrCode": "Mostra codice QR",
+    "scanQrCode": "Scansiona codice QR",
+    "enterCode": "Inserisci codice",
+    "codeLabel": "Codice di accoppiamento",
+    "codePlaceholder": "Inserisci il codice di accoppiamento",
+    "codeError": "Codice non valido — controlla e riprova.",
+    "joinButton": "Unisciti",
+    "pairingInProgress": "Accoppiamento...",
+    "orShareCode": "oppure condividi il codice di invito",
+    "generating": "Generazione...",
+    "discard": "Annulla",
+    "removeDevice": "Rimuovi dispositivo",
+    "renameDevice": "Rinomina dispositivo",
+    "removeConfirmTitle": "Rimuovere {{name}}?",
+    "removeConfirmMessage": "Dovrai accoppiare di nuovo questo dispositivo per inviare senza codice.",
+    "nameLabel": "Nome dispositivo",
+    "namePlaceholder": "Inserisci il nome del dispositivo",
+    "pairANewDevice": "Accoppia un nuovo dispositivo",
+    "couldNotJoin": "Impossibile connettersi al dispositivo",
+    "couldNotJoinHint": "Assicurati che il codice di invito sia ancora attivo.",
+    "couldNotJoinQrHint": "Assicurati che il codice QR sia ancora aperto sull’altro dispositivo.",
+    "unsupportedQr": "Codice QR non supportato",
+    "unsupportedQrHint": "Scansiona un codice di accoppiamento Bitdrop.",
+    "noQrFound": "Nessun codice QR trovato",
+    "noQrFoundHint": "Scegli un’immagine con un codice di accoppiamento Bitdrop.",
+    "importFromImage": "Importa da immagine",
+    "cameraAccessNeeded": "Accesso alla fotocamera necessario",
+    "cameraAccessText": "Consenti l’accesso alla fotocamera per scansionare un codice QR di accoppiamento.",
+    "allowCamera": "Consenti fotocamera",
+    "connecting": "Connessione...",
+    "devicePaired": "Dispositivo accoppiato",
+    "pairFailed": "Accoppiamento non riuscito — riprova",
+    "deviceRemoved": "Dispositivo accoppiato rimosso",
+    "removeFailed": "Impossibile rimuovere il dispositivo accoppiato",
+    "deviceRenamed": "Dispositivo rinominato",
+    "renameFailed": "Impossibile rinominare il dispositivo",
+    "deviceActions": "Azioni dispositivo",
+    "pairingDevice": "Accoppiamento dispositivo",
+    "couldNotReadImage": "Impossibile leggere l’immagine",
+    "copyShareLabel": "Copia e condividi il codice di invito",
+    "pasteCodeLabel": "Incolla codice di invito"
+  },
+  "downloads": {
+    "autoSaveLabel": "Salva i file in una cartella",
+    "change": "Cambia…",
+    "chooseFolder": "Scegli una cartella…",
+    "changeFailed": "Impossibile salvare la cartella dei download",
+    "mediaToPhotosLabel": "Salva foto e video in Foto",
+    "mediaToGalleryLabel": "Salva foto e video nella Galleria",
+    "destinationPhotos": "Foto e video in Foto",
+    "destinationFiles": "Foto e video in File",
+    "mediaToPhotosDescription": "Se disattivato, vengono salvati nella cartella Bitdrop in File.",
+    "mediaToGalleryDescription": "Se disattivato, vengono salvati nella cartella Download.",
+    "destinationGallery": "Foto e video nella Galleria",
+    "destinationDownloads": "Foto e video in Download"
+  },
+  "shareMenu": {
+    "label": "Menu Condividi",
+    "description": "Aggiungi Bitdrop al menu Condividi di macOS"
+  },
+  "reduceMotion": {
+    "label": "Riduci movimento",
+    "description": "Disattiva le animazioni di onde, fluttuazione e successo."
+  },
+  "plus": {
+    "summary": "Più gruppi, temi e icone",
+    "groups": "Fino a {{max}} gruppi invece di {{count}}",
+    "themes": "Quattro temi di colore in più",
+    "icons": "Quattro icone dell’app in più",
+    "free": "Inviare file resta gratuito e illimitato.",
+    "once": "Paghi una volta. Nessun abbonamento.",
+    "active": "Plus è attivo. Grazie!",
+    "pending": "Il pagamento è in elaborazione. Plus si attiverà al termine.",
+    "failed": "Impossibile contattare Google Play. Riprova.",
+    "unavailable": "Plus non è ancora disponibile su questo dispositivo.",
+    "buy": "Ottieni Plus a {{price}}",
+    "restore": "Ripristina acquisto",
+    "themeTitle": "Tema di colore",
+    "iconTitle": "Icona dell’app",
+    "iconChanged": "Icona dell’app cambiata",
+    "colors": {
+      "violet": "Viola",
+      "ocean": "Oceano",
+      "forest": "Foresta",
+      "ember": "Brace",
+      "rose": "Rosa"
+    }
+  }
+}

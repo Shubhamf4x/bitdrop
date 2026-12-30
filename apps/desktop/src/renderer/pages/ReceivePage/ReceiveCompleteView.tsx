@@ -1,0 +1,131 @@
+import { useEffect } from 'react'
+import { Button, LinkRow, SuccessBurst, useTheme } from '@bitdrop/components'
+import { FolderIcon } from '@bitdrop/components/icons'
+import { useTranslation } from '@bitdrop/locales'
+import {
+  clearSession,
+  formatFileSize,
+  getOfferKey,
+  getParentDir,
+  shortenHomePath,
+  useTransferStore
+} from '@bitdrop/domain'
+import { Mascot } from '../../components/PlanetScene'
+import { bridgeApi } from '../../api/bridgeApi'
+import type { IncomingFileOffer } from '@bitdrop/core'
+
+type FileOffer = Extract<IncomingFileOffer, { kind: 'file' }>
+
+function openFileWithLogging(filePath: string): void {
+  void bridgeApi.openFile(filePath).then((err) => {
+    if (err) console.error('Failed to open file', filePath, err)
+  })
+}
+
+export function ReceiveCompleteView() {
+  const { t } = useTranslation(['receive', 'common'])
+  const { theme } = useTheme()
+  const c = theme.colors
+  const incomingFileOffers = useTransferStore((s) => s.incomingFileOffers)
+  const downloadStates = useTransferStore((s) => s.receiveDownloadStates)
+
+  useEffect(() => {
+    void bridgeApi.worker.closePeers().catch((err) => {
+      console.warn('ReceiveCompleteView: closePeers failed', err)
+    })
+  }, [])
+
+  const receivedFiles = incomingFileOffers.filter((f): f is FileOffer => f.kind === 'file')
+  const totalBytes = receivedFiles.reduce((sum, f) => sum + f.size, 0)
+  const fileCount = receivedFiles.length
+
+  const firstSavedTo = Object.values(downloadStates).find((s) => s.savedTo)?.savedTo
+  const saveDir = firstSavedTo ? getParentDir(firstSavedTo) : null
+  const displayDir = saveDir ? shortenHomePath(saveDir) : null
+
+  const successSubtitle = [
+    formatFileSize(totalBytes),
+    displayDir
+      ? t('receive:summary.savedToLocation', { location: displayDir })
+      : t('receive:summary.saved')
+  ].join(' · ')
+
+  return (
+    <div className='flex h-full min-h-0 w-full flex-col gap-3.5'>
+      <div className='glass flex shrink-0 items-center gap-4 overflow-hidden rounded-2xl px-5 py-4'>
+        <div className='flex h-[76px] w-[84px] shrink-0 items-center justify-center'>
+          <SuccessBurst
+            size={56}
+            icon={<Mascot pose='parcel' width={92} />}
+            markColor='transparent'
+            tones={[c.colorInfo, c.colorAccent, c.colorSuccess, c.colorMarkTint]}
+          />
+        </div>
+        <div className='min-w-0 flex-1'>
+          <p className='m-0 text-[16px] font-semibold tracking-[-0.2px] text-text-primary'>
+            {t('receive:page.completed.title', { count: fileCount })}
+          </p>
+          <p className='m-0 mt-0.5 truncate text-[13px] text-text-muted'>{successSubtitle}</p>
+        </div>
+        {saveDir ? (
+          <Button
+            icon={<FolderIcon size={13} />}
+            onClick={() =>
+              bridgeApi.showInFolder(saveDir).catch((err) => {
+                console.error('Failed to show in folder', saveDir, err)
+              })
+            }
+            size='sm'
+            variant='secondary'
+          >
+            {t(
+              bridgeApi.platform() === 'darwin'
+                ? 'receive:actions.showInFinder'
+                : 'receive:actions.showInFolder'
+            )}
+          </Button>
+        ) : null}
+      </div>
+
+      <div className='flex min-h-0 flex-1 flex-col overflow-hidden'>
+        <div className='min-h-0 flex-1 overflow-y-auto'>
+          {receivedFiles.map((file, index) => {
+            const state = downloadStates[getOfferKey(file)]
+            const savedTo = state?.savedTo
+            const shortPath = savedTo ? shortenHomePath(getParentDir(savedTo)) : null
+            const description = [shortPath, formatFileSize(file.size)].filter(Boolean).join(' · ')
+
+            return (
+              <LinkRow
+                key={getOfferKey(file)}
+                file
+                bare
+                compact
+                isFirst={index === 0}
+                label={file.name}
+                description={description}
+                trailing={
+                  savedTo ? (
+                    <Button
+                      onClick={() => openFileWithLogging(savedTo)}
+                      size='sm'
+                      variant='secondary'
+                    >
+                      {t('receive:actions.open')}
+                    </Button>
+                  ) : undefined
+                }
+              />
+            )
+          })}
+        </div>
+
+        <div className='flex shrink-0 items-center justify-end gap-2.5 px-6 py-4'>
+          <Button onClick={clearSession} size='sm' variant='primary'>
+            {t('common:actions.done')}
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}

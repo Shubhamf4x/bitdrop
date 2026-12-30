@@ -1,0 +1,166 @@
+{
+  "title": "設定",
+  "languageTitle": "語言",
+  "sections": {
+    "general": "一般",
+    "support": "支援",
+    "about": "關於"
+  },
+  "appearance": {
+    "title": "外觀",
+    "light": "淺色",
+    "dark": "深色",
+    "system": "跟隨系統"
+  },
+  "systemTray": {
+    "label": "在系統匣中執行",
+    "description": "關閉視窗後讓 Bitdrop 繼續執行。",
+    "open": "開啟 Bitdrop",
+    "quit": "結束 Bitdrop",
+    "changeFailed": "無法變更系統匣設定"
+  },
+  "relay": {
+    "mode": {
+      "builtin": {
+        "label": "Bitdrop 中繼",
+        "caption": "當直連失敗時，傳輸會透過 Bitdrop 的中繼進行。檔案仍維持端對端加密。"
+      },
+      "custom": {
+        "label": "自架中繼",
+        "caption": "使用你自己的中繼伺服器。"
+      },
+      "off": {
+        "label": "不使用中繼",
+        "caption": "僅使用直連。當兩台裝置都位於嚴格的 NAT 之後時，傳輸可能失敗。"
+      }
+    },
+    "selfhost": {
+      "label": "中繼代碼",
+      "placeholder": "relay:2a036b9536083d4df79068c18f555aba122c14983df45978570e049c9de75655@203.0.113.7",
+      "invalid": "這看起來不像中繼代碼",
+      "failed": "無法套用中繼，請重試",
+      "description": "中繼啟動時會顯示一個代碼。",
+      "fallback": {
+        "title": "備援方案",
+        "stay": {
+          "label": "只用我的中繼",
+          "caption": "如果無法連上你的中繼，傳輸將等待。"
+        },
+        "builtin": {
+          "label": "必要時使用 Bitdrop 中繼",
+          "caption": "你的中繼無法使用時，傳輸仍能繼續。"
+        }
+      },
+      "testOk": "中繼可連上（{{ms}} ms）",
+      "apply": "儲存並測試",
+      "unreachable": "無法連上中繼",
+      "clear": "移除中繼"
+    },
+    "direct": {
+      "label": "直接連線",
+      "caption": "檔案在裝置之間直接傳輸。某些限制嚴格的網路可能會阻擋。"
+    }
+  },
+  "rows": {
+    "connection": "中繼",
+    "license": "開放原始碼授權",
+    "privacy": "隱私權政策"
+  },
+  "pairing": {
+    "pairNewDevice": "配對新裝置",
+    "pairedDevices": "已配對裝置",
+    "autoAccept": {
+      "label": "自動接受已配對裝置",
+      "description": "已配對裝置可直接發起傳輸，無需確認。"
+    },
+    "noPairedDevices": "尚無已配對裝置",
+    "noPairedDevicesHint": "配對裝置即可免代碼傳送。",
+    "showQrCode": "顯示 QR 碼",
+    "scanQrCode": "掃描 QR 碼",
+    "enterCode": "輸入代碼",
+    "codeLabel": "配對碼",
+    "codePlaceholder": "輸入配對碼",
+    "codeError": "代碼無效 — 請檢查後重試。",
+    "joinButton": "加入",
+    "pairingInProgress": "正在配對...",
+    "orShareCode": "或分享邀請碼",
+    "generating": "正在產生...",
+    "discard": "捨棄",
+    "removeDevice": "移除裝置",
+    "renameDevice": "重新命名裝置",
+    "removeConfirmTitle": "移除 {{name}}？",
+    "removeConfirmMessage": "若要免代碼傳送，需要重新配對此裝置。",
+    "nameLabel": "裝置名稱",
+    "namePlaceholder": "輸入裝置名稱",
+    "pairANewDevice": "配對新裝置",
+    "couldNotJoin": "無法連線到裝置",
+    "couldNotJoinHint": "請確認邀請碼仍然有效。",
+    "couldNotJoinQrHint": "請確認另一台裝置上的 QR 碼仍開啟。",
+    "unsupportedQr": "不支援的 QR 碼",
+    "unsupportedQrHint": "請掃描 Bitdrop 配對碼。",
+    "noQrFound": "找不到 QR 碼",
+    "noQrFoundHint": "請選擇包含 Bitdrop 配對碼的圖片。",
+    "importFromImage": "從圖片匯入",
+    "cameraAccessNeeded": "需要相機權限",
+    "cameraAccessText": "請允許相機權限以掃描配對 QR 碼。",
+    "allowCamera": "允許相機",
+    "connecting": "正在連線...",
+    "devicePaired": "裝置已配對",
+    "pairFailed": "配對失敗 — 請重試",
+    "deviceRemoved": "已移除配對裝置",
+    "removeFailed": "無法移除配對裝置",
+    "deviceRenamed": "已重新命名裝置",
+    "renameFailed": "無法重新命名裝置",
+    "deviceActions": "裝置操作",
+    "pairingDevice": "正在配對裝置",
+    "couldNotReadImage": "無法讀取圖片",
+    "copyShareLabel": "複製並分享邀請碼",
+    "pasteCodeLabel": "貼上邀請碼"
+  },
+  "downloads": {
+    "autoSaveLabel": "儲存至資料夾",
+    "change": "變更…",
+    "chooseFolder": "選擇資料夾…",
+    "changeFailed": "無法儲存下載資料夾",
+    "mediaToPhotosLabel": "將照片和影片儲存到「照片」",
+    "mediaToGalleryLabel": "將照片和影片儲存到相簿",
+    "destinationPhotos": "照片和影片儲存到「照片」",
+    "destinationFiles": "照片和影片儲存到「檔案」",
+    "mediaToPhotosDescription": "關閉後，將儲存到「檔案」中的 Bitdrop 資料夾。",
+    "mediaToGalleryDescription": "關閉後，將儲存到下載資料夾。",
+    "destinationGallery": "照片和影片儲存到相簿",
+    "destinationDownloads": "照片和影片儲存到下載"
+  },
+  "shareMenu": {
+    "label": "分享選單",
+    "description": "將 Bitdrop 加入 macOS 分享選單"
+  },
+  "reduceMotion": {
+    "label": "減少動態效果",
+    "description": "關閉波浪、漂浮和慶祝動畫。"
+  },
+  "plus": {
+    "summary": "更多群組、主題和應用程式圖示",
+    "groups": "群組上限從 {{count}} 個提升到 {{max}} 個",
+    "themes": "額外四種色彩主題",
+    "icons": "額外四種應用程式圖示",
+    "free": "傳送檔案一律免費且不限量。",
+    "once": "一次付費，無需訂閱。",
+    "active": "Plus 已啟用，謝謝！",
+    "pending": "正在處理付款，完成後將啟用 Plus。",
+    "failed": "無法連線至 Google Play，請再試一次。",
+    "unavailable": "此裝置目前無法使用 Plus。",
+    "buy": "以 {{price}} 購買 Plus",
+    "restore": "恢復購買",
+    "themeTitle": "色彩主題",
+    "iconTitle": "應用程式圖示",
+    "iconChanged": "應用程式圖示已變更",
+    "colors": {
+      "violet": "紫羅蘭",
+      "ocean": "海洋",
+      "forest": "森林",
+      "ember": "餘燼",
+      "rose": "玫瑰"
+    }
+  }
+}

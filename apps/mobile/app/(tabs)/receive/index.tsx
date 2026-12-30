@@ -1,0 +1,152 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { Button } from '@bitdrop/components'
+import { QrCodeIcon } from '@bitdrop/components/icons'
+import { useTranslation } from '@bitdrop/locales'
+import { useFocusEffect, useRouter } from 'expo-router'
+import {
+  extractGroupLink,
+  extractJoinCode,
+  getDisplayError,
+  getConnectFailureCode,
+  getReceivePageCopy,
+  isConnectFailure,
+  isSessionOverStep,
+  offerGroupLink,
+  useReceiveDownloads,
+  useReceiveStep,
+  useTransferStore
+} from '@bitdrop/domain'
+import { clearSession, joinSession } from '@bitdrop/domain'
+import { ReceiveInterruptedView, ReceiveJoinView } from '@/src/transfer/receive'
+import { useErrorToast } from '@/src/transfer/receive/utils/useErrorToast'
+import { errorTap } from '@/src/haptics'
+import { Layout, Planet, useTabBarHeight } from '@/src/components'
+
+export default function ReceiveScreen() {
+  const { t } = useTranslation(['receive', 'common', 'errors'])
+  const router = useRouter()
+  const tabBarHeight = useTabBarHeight()
+  const errorCode = useTransferStore((s) => s.errorCode)
+  const role = useTransferStore((s) => s.role)
+
+  const [joinCode, setJoinCode] = useState('')
+  const [showValidation, setShowValidation] = useState(false)
+  const [isJoining, setIsJoining] = useState(false)
+
+  const trimmedJoinCode = joinCode.trim()
+  const parsedJoinCode = extractJoinCode(joinCode)
+  const isValidJoinCode = parsedJoinCode !== null
+
+  const joinCodeError = useMemo(() => {
+    if (!showValidation || isValidJoinCode || trimmedJoinCode.length === 0) {
+      return undefined
+    }
+    return t('receive:errors.invalidCode')
+  }, [isValidJoinCode, showValidation, t, trimmedJoinCode.length])
+
+  const handleJoinCodeChange = (value: string) => {
+    setJoinCode(value)
+    if (showValidation) setShowValidation(false)
+  }
+
+  const submitJoin = async () => {
+    const groupLink = extractGroupLink(joinCode)
+    if (groupLink) {
+      setJoinCode('')
+      offerGroupLink(groupLink)
+      return
+    }
+    if (isJoining || role !== null) return
+    setShowValidation(true)
+    if (parsedJoinCode === null) {
+      if (trimmedJoinCode.length > 0) {
+        errorTap()
+      }
+      return
+    }
+    try {
+      setIsJoining(true)
+      await joinSession(parsedJoinCode)
+    } catch (err) {
+      console.warn('ReceiveScreen: joinSession failed', err)
+      setIsJoining(false)
+    }
+  }
+
+  const downloads = useReceiveDownloads()
+  const step = useReceiveStep(downloads)
+  const { totals, fileOffers, textOffers } = downloads
+  const connectFailure = getConnectFailureCode(step, errorCode) !== null
+
+  useFocusEffect(
+    useCallback(() => {
+      if (step === 'incoming_transfer') {
+        router.push('/receive/incoming')
+        return
+      }
+      if (step === 'connecting' || connectFailure) {
+        router.push('/receive/connecting')
+      }
+    }, [step, connectFailure, router])
+  )
+
+  useEffect(() => {
+    if (step === 'join') {
+      setJoinCode('')
+      setShowValidation(false)
+      setIsJoining(false)
+    }
+  }, [step])
+
+  const copy = getReceivePageCopy(t, step, fileOffers.length, textOffers.length, totals.totalBytes)
+  const isSessionOver = isSessionOverStep(step)
+
+  const displayError = getDisplayError(t, errorCode)
+  useErrorToast(
+    isSessionOver || isConnectFailure(errorCode) ? null : displayError,
+    t('receive:errors.transferIssue')
+  )
+
+  if (isSessionOver) {
+    return (
+      <ReceiveInterruptedView
+        title={copy.title}
+        description={copy.description}
+        bottomInset={tabBarHeight}
+        footer={
+          <Button onClick={clearSession} size='lg' variant='primary' width='full'>
+            {t('common:actions.done')}
+          </Button>
+        }
+      />
+    )
+  }
+
+  return (
+    <Layout
+      title={t('receive:page.join.title')}
+      description={t('receive:page.join.mobileDescription')}
+      onMenuPress={() => router.push('/settings')}
+      planet={
+        <Planet pose='parcel' dome={166} inset={tabBarHeight}>
+          <Button
+            onClick={() => router.push('/receive/scan')}
+            size='lg'
+            variant='primary'
+            icon={<QrCodeIcon size={18} />}
+          >
+            {t('receive:actions.scanOrImportQr')}
+          </Button>
+        </Planet>
+      }
+    >
+      <ReceiveJoinView
+        joinCode={joinCode}
+        onJoinCodeChange={handleJoinCodeChange}
+        joinCodeError={joinCodeError}
+        isLoading={isJoining}
+        onConnect={() => void submitJoin()}
+      />
+    </Layout>
+  )
+}

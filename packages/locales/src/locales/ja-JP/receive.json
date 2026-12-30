@@ -1,0 +1,178 @@
+{
+  "page": {
+    "tabTitle": "受信",
+    "join": {
+      "title": "ファイルを受信",
+      "description": "送信側の64文字の接続コードを入力してファイルを受信します。",
+      "mobileDescription": "送信側のQRをスキャンまたは画像から読み込むか、64文字のコードを貼り付けて受信を開始します。"
+    },
+    "connecting": {
+      "title": "接続中"
+    },
+    "incomingTransfer": {
+      "title": "ファイルがあります",
+      "description": "{{count}} {{fileLabel}} · {{size}}",
+      "description_one": "{{count}} 個のファイル · {{size}}",
+      "description_other": "{{count}} 個のファイル · {{size}}"
+    },
+    "completed": {
+      "title_one": "ファイルを受信しました",
+      "title_other": "ファイルを受信しました",
+      "downloadsComplete": "ダウンロード完了"
+    },
+    "reconnecting": {
+      "title": "再接続中",
+      "description": "セッションに再接続しています。リンクが復旧するとファイルを再び利用できます。"
+    },
+    "interrupted": {
+      "title": "転送未完了"
+    },
+    "senderEnded": {
+      "title": "セッション終了"
+    },
+    "handshake": {
+      "title": "接続処理中",
+      "description": "送信側との安全なハンドシェイクを完了しています。",
+      "label": "保護中"
+    },
+    "searching": {
+      "title": "送信者を探しています",
+      "description": "相手のデバイスで Bitdrop が開いていることを確認してください。最大で1分ほどかかることがあります。",
+      "label": "検索中"
+    },
+    "reaching": {
+      "title": "送信者が見つかりました",
+      "description": "相手のデバイスと安全な接続を確立しています…",
+      "label": "検出済み"
+    },
+    "relaying": {
+      "title": "リレー経由で接続しています",
+      "description": "ネットワークが直接接続をブロックしているため、Bitdrop のリレーを使っています。ファイルはエンドツーエンドで暗号化されたままです。",
+      "label": "リレー経由"
+    },
+    "relayOff": {
+      "title": "直接接続がブロックされています",
+      "description": "ネットワークが直接接続をブロックしていて、リレーがオフになっています。設定 → リレー でオンにしてください。",
+      "label": "リレーオフ"
+    },
+    "relayBusy": {
+      "title": "接続を続けています…",
+      "description": "現在リレーが混雑しているため、直接接続を試しています。最大で1分ほどかかることがあります。",
+      "label": "リレー混雑"
+    },
+    "sessionEnded": {
+      "title": "セッション終了",
+      "description": "戻って新しい転送を開始してください。"
+    }
+  },
+  "form": {
+    "codeLabel": "接続コード",
+    "codePlaceholder": "コードを貼り付け…"
+  },
+  "actions": {
+    "allowCamera": "カメラを許可",
+    "downloadAll": "すべてダウンロード",
+    "view": "表示",
+    "play": "再生",
+    "open": "開く",
+    "downloadingPercent": "ダウンロード中 {{percent}}%",
+    "downloadAllWithSize": "すべてダウンロード（{{size}}）",
+    "showInFolder": "フォルダーで表示",
+    "showInFinder": "Finder で表示",
+    "backToHome": "ホームに戻る",
+    "viewPhotos": "写真を表示",
+    "scanOrImportQr": "QRをスキャンまたは読み込み",
+    "importImage": "画像を読み込む",
+    "importFromImage": "画像から読み込む",
+    "resume": "再開",
+    "stop": "停止",
+    "resumeAll": "すべて再開",
+    "openRelaySettings": "リレー設定",
+    "useAnotherCode": "別のコードを使う"
+  },
+  "errors": {
+    "invalidCode": "有効な64文字の16進コードを入力してください。",
+    "invalidKey": "有効な64文字の16進キーを入力してください。",
+    "unsupportedQrTitle": "対応していないQRコード",
+    "unsupportedQrHint": "Bitdrop の接続コードをスキャンしてください。",
+    "mobileJoinFailedTitle": "セッションに参加できませんでした",
+    "mobileJoinFailedHint": "もう一度スキャンするかコードを貼り付けてください。",
+    "cameraCouldNotStart": "カメラを開始できませんでした。コードを貼り付けてください。",
+    "didntArrive": "未着",
+    "transferIssue": "転送の問題",
+    "imageNoQrTitle": "QRコードが見つかりません",
+    "imageNoQrHint": "Bitdrop のQRコードが写っている画像を選択してください。",
+    "imageUnsupportedQrHint": "この画像は Bitdrop の接続コードではありません。",
+    "imageReadFailedTitle": "画像を読み取れませんでした"
+  },
+  "camera": {
+    "preparingTitle": "カメラを準備中",
+    "preparingDescription": "送信側のQRコードをスキャンできるようカメラ権限を確認しています。",
+    "accessNeededTitle": "カメラアクセスが必要です",
+    "accessNeededDescription": "送信側の接続QRコードをスキャンするにはカメラを許可してください。",
+    "blockedTitle": "カメラアクセスがブロックされています",
+    "blockedHint": "システム設定で Bitdrop のカメラアクセスを許可してから再試行してください。コード貼り付けも使えます。",
+    "noneTitle": "カメラが見つかりません",
+    "noneHint": "Webカメラを接続するか、接続コードを貼り付けてください。",
+    "unavailableTitle": "カメラを利用できません",
+    "starting": "カメラを起動中…",
+    "enableTitle": "カメラアクセスを有効にする",
+    "usePastedCode": "代わりに貼り付けたコードを使う",
+    "joiningDescription": "送信者のセッションに参加しています。",
+    "scanImportTitle": "QRをスキャンまたは読み込み",
+    "scanImportDescription": "送信側のQRを枠内に合わせるか、保存済み画像を読み込んでください。Bitdrop が自動で接続します。",
+    "desktopImportHint": "送信側のQRを枠内に合わせるか、保存済み画像を読み込んでください。Bitdrop が自動で接続します。",
+    "enableImportDescription": "カメラはQRをスキャンするためだけに使用します。保存済み画像の読み込みやコードの貼り付けもできます。"
+  },
+  "status": {
+    "saved": "保存済み",
+    "paused": "一時停止中",
+    "resuming": "再開中…",
+    "waiting": "待機中…",
+    "percent": "{{percent}}%",
+    "waitingForFiles": "送信者からのファイルを待機中…"
+  },
+  "summary": {
+    "savedToPhotos_one": "写真に保存しました",
+    "savedToPhotos_other": "{{count}} 個を写真に保存しました",
+    "savedInFiles_one": "ファイルに保存しました",
+    "savedInFiles_other": "{{count}} 個をファイルに保存しました",
+    "tapToView": "タップして表示",
+    "saved": "保存済み",
+    "savedToLocation": "{{location}} に保存済み",
+    "filesSaved_one": "{{count}} 個のファイルを保存済み",
+    "filesSaved_other": "{{count}} 個のファイルを保存済み"
+  },
+  "connectFailure": {
+    "peerUnreachable": {
+      "label": "見つかりません",
+      "title": "送信者が見つかりませんでした",
+      "description": "コードを確認し、相手のデバイスで Bitdrop が開いていることを確かめてください。"
+    },
+    "directBlocked": {
+      "label": "ブロック",
+      "title": "接続がブロックされました",
+      "description": "送信者は見つかりましたが、ネットワークが接続をブロックしました。VPN をオフにするか、モバイルデータなど別のネットワークに切り替えると改善することがよくあります。"
+    },
+    "relayOff": {
+      "label": "リレーオフ",
+      "title": "直接接続がブロックされています",
+      "description": "送信者は見つかりましたが、ネットワークが直接接続をブロックしていて、リレーがオフです。リレーをオンにしてから、もう一度お試しください。"
+    },
+    "relayBusy": {
+      "label": "リレー混雑",
+      "title": "接続できませんでした",
+      "description": "直接接続できず、リレーも混雑しています。どちらかのデバイスで別のネットワークを試してください。"
+    }
+  },
+  "relayLimit": {
+    "free": "リレーは {{limit}} まで無料",
+    "locked": "無料のリレー上限を超えています",
+    "downloadSome": "{{files}}（{{size}}）をダウンロード",
+    "directTitle": "直接接続するには",
+    "directSameWifi": "両方のデバイスを同じ Wi-Fi に接続する",
+    "directVpn": "または両方で VPN をオフにする",
+    "directFree": "直接転送は無料で、容量制限もありません。",
+    "directOwnRelay": "リレー設定で、自分のリレーを使うか、リレーをオフにすることもできます。"
+  }
+}

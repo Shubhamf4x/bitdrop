@@ -1,0 +1,178 @@
+{
+  "page": {
+    "tabTitle": "Receive",
+    "join": {
+      "title": "Receive files",
+      "description": "Enter a 64-character connection code from the sender to stream their files.",
+      "mobileDescription": "Scan or import a sender's QR, or paste their 64-character code to start streaming."
+    },
+    "connecting": {
+      "title": "Connecting"
+    },
+    "incomingTransfer": {
+      "title": "Files available",
+      "description": "{{count}} {{fileLabel}} · {{size}}",
+      "description_one": "{{count}} file · {{size}}",
+      "description_other": "{{count}} files · {{size}}"
+    },
+    "completed": {
+      "title_one": "File received",
+      "title_other": "Files received",
+      "downloadsComplete": "Downloads complete"
+    },
+    "reconnecting": {
+      "title": "Reconnecting",
+      "description": "Reconnecting to the session. Files will be available again as soon as the link is restored."
+    },
+    "interrupted": {
+      "title": "Transfer incomplete"
+    },
+    "senderEnded": {
+      "title": "Session ended"
+    },
+    "handshake": {
+      "title": "Connection in progress",
+      "description": "Completing the secure handshake with the sender.",
+      "label": "Securing"
+    },
+    "searching": {
+      "title": "Looking for the sender",
+      "description": "Make sure Bitdrop is open on their device. This can take up to a minute.",
+      "label": "Searching"
+    },
+    "reaching": {
+      "title": "Sender found",
+      "description": "Setting up a secure connection to their device…",
+      "label": "Found"
+    },
+    "relaying": {
+      "title": "Connecting through the relay",
+      "description": "Your networks block a direct connection, so Bitdrop is using its relay. Files stay end-to-end encrypted.",
+      "label": "Via relay"
+    },
+    "relayOff": {
+      "title": "Direct connection blocked",
+      "description": "Your networks block a direct connection and the relay is off. Turn it on in Settings → Relay.",
+      "label": "Relay off"
+    },
+    "relayBusy": {
+      "title": "Still connecting…",
+      "description": "The relay is busy right now, so we're trying a direct connection. This can take up to a minute.",
+      "label": "Relay busy"
+    },
+    "sessionEnded": {
+      "title": "Session ended",
+      "description": "Return to start a new transfer."
+    }
+  },
+  "form": {
+    "codeLabel": "Connection code",
+    "codePlaceholder": "Paste the code…"
+  },
+  "actions": {
+    "allowCamera": "Allow camera",
+    "downloadAll": "Download all",
+    "view": "View",
+    "play": "Play",
+    "open": "Open",
+    "downloadingPercent": "Downloading {{percent}}%",
+    "downloadAllWithSize": "Download all ({{size}})",
+    "showInFolder": "Show in folder",
+    "showInFinder": "Show in Finder",
+    "backToHome": "Back to home",
+    "viewPhotos": "View Photos",
+    "scanOrImportQr": "Scan or import QR",
+    "importImage": "Import image",
+    "importFromImage": "Import from image",
+    "resume": "Resume",
+    "stop": "Stop",
+    "resumeAll": "Resume all",
+    "openRelaySettings": "Relay settings",
+    "useAnotherCode": "Use another code"
+  },
+  "errors": {
+    "invalidCode": "Enter a valid 64-character hex code.",
+    "invalidKey": "Enter a valid 64-character hex key.",
+    "unsupportedQrTitle": "Unsupported QR code",
+    "unsupportedQrHint": "Scan a Bitdrop connection code.",
+    "mobileJoinFailedTitle": "Couldn’t join session",
+    "mobileJoinFailedHint": "Try scanning again or paste the code manually.",
+    "cameraCouldNotStart": "The camera could not be started. Paste the connection code instead.",
+    "didntArrive": "Didn't arrive",
+    "transferIssue": "Transfer issue",
+    "imageNoQrTitle": "No QR code found",
+    "imageNoQrHint": "Pick an image that shows a Bitdrop QR code.",
+    "imageUnsupportedQrHint": "That image isn’t a Bitdrop connection code.",
+    "imageReadFailedTitle": "Couldn’t read that image"
+  },
+  "camera": {
+    "preparingTitle": "Preparing camera",
+    "preparingDescription": "Checking camera access so you can scan the sender’s QR code.",
+    "accessNeededTitle": "Camera access needed",
+    "accessNeededDescription": "Allow camera access to scan a sender’s connection QR code.",
+    "blockedTitle": "Camera access blocked",
+    "blockedHint": "Allow camera access for Bitdrop in your system settings, then try again. You can also paste the code instead.",
+    "noneTitle": "No camera found",
+    "noneHint": "Connect a webcam to scan, or paste the connection code instead.",
+    "unavailableTitle": "Camera unavailable",
+    "starting": "Starting camera…",
+    "enableTitle": "Enable camera access",
+    "usePastedCode": "Use pasted code instead",
+    "joiningDescription": "Joining the sender's session.",
+    "scanImportTitle": "Scan or import QR",
+    "scanImportDescription": "Centre the sender’s QR in the frame, or import a saved image. Bitdrop connects automatically.",
+    "desktopImportHint": "Centre the sender’s QR in the frame, or import a saved image. Bitdrop connects automatically.",
+    "enableImportDescription": "The camera is only needed to scan a QR. You can also import a saved image or paste the code manually."
+  },
+  "status": {
+    "saved": "Saved",
+    "paused": "Paused",
+    "resuming": "Resuming…",
+    "waiting": "Waiting…",
+    "percent": "{{percent}}%",
+    "waitingForFiles": "Waiting for files from sender…"
+  },
+  "summary": {
+    "savedToPhotos_one": "Saved to Photos",
+    "savedToPhotos_other": "{{count}} saved to Photos",
+    "savedInFiles_one": "Saved in Files",
+    "savedInFiles_other": "{{count}} saved in Files",
+    "tapToView": "Tap to view",
+    "saved": "saved",
+    "savedToLocation": "saved to {{location}}",
+    "filesSaved_one": "{{count}} file saved",
+    "filesSaved_other": "{{count}} files saved"
+  },
+  "connectFailure": {
+    "peerUnreachable": {
+      "label": "Not found",
+      "title": "Couldn't find the sender",
+      "description": "Check the code, and make sure Bitdrop is open on their device."
+    },
+    "directBlocked": {
+      "label": "Blocked",
+      "title": "Connection blocked",
+      "description": "Found the sender, but your networks blocked the connection. Turning off a VPN or switching networks, for example to mobile data, usually helps."
+    },
+    "relayOff": {
+      "label": "Relay off",
+      "title": "Direct connection blocked",
+      "description": "Found the sender, but your networks block direct connections and the relay is off. Turn the relay on, then try again."
+    },
+    "relayBusy": {
+      "label": "Relay busy",
+      "title": "Couldn't connect",
+      "description": "A direct connection didn't work and the relay is busy. Try a different network on either device."
+    }
+  },
+  "relayLimit": {
+    "free": "Relay is free up to {{limit}}",
+    "locked": "Over the free relay limit",
+    "downloadSome": "Download {{files}} ({{size}})",
+    "directTitle": "Get a direct connection",
+    "directSameWifi": "Put both devices on the same Wi-Fi",
+    "directVpn": "Or turn off VPN on both",
+    "directFree": "Direct transfers are free with no limit.",
+    "directOwnRelay": "You can also run your own relay, or turn the relay off, in Relay settings."
+  }
+}

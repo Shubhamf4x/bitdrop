@@ -1,0 +1,166 @@
+{
+  "title": "Settings",
+  "languageTitle": "Language",
+  "sections": {
+    "general": "General",
+    "support": "Support",
+    "about": "About"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "systemTray": {
+    "label": "Run in system tray",
+    "description": "Keep Bitdrop running when you close the window.",
+    "open": "Open Bitdrop",
+    "quit": "Quit Bitdrop",
+    "changeFailed": "Couldn't change the system tray setting"
+  },
+  "relay": {
+    "mode": {
+      "builtin": {
+        "label": "Bitdrop relay",
+        "caption": "When a direct connection fails, the transfer falls back to Bitdrop's relay. Files stay end-to-end encrypted."
+      },
+      "custom": {
+        "label": "Self-hosted relay",
+        "caption": "Use your own relay server."
+      },
+      "off": {
+        "label": "No relay",
+        "caption": "Direct connections only. Transfers can fail when both devices are behind strict NATs."
+      }
+    },
+    "selfhost": {
+      "label": "Relay code",
+      "placeholder": "relay:2a036b9536083d4df79068c18f555aba122c14983df45978570e049c9de75655@203.0.113.7",
+      "invalid": "That doesn't look like a relay code",
+      "failed": "Couldn't apply the relay — try again",
+      "description": "Your relay prints a code when it starts.",
+      "fallback": {
+        "title": "Fallback",
+        "stay": {
+          "label": "Stay on my relay",
+          "caption": "If your relay is unreachable, the transfer waits."
+        },
+        "builtin": {
+          "label": "Use Bitdrop's relay if needed",
+          "caption": "Keeps transfers working when your relay is down."
+        }
+      },
+      "testOk": "Relay reachable ({{ms}} ms)",
+      "apply": "Save and test",
+      "unreachable": "Couldn't reach the relay",
+      "clear": "Remove relay"
+    },
+    "direct": {
+      "label": "Direct connection",
+      "caption": "Files go straight between devices. Some strict networks can block this."
+    }
+  },
+  "rows": {
+    "connection": "Relay",
+    "license": "Open-source licence",
+    "privacy": "Privacy policy"
+  },
+  "pairing": {
+    "pairNewDevice": "Pair new device",
+    "pairedDevices": "Paired Devices",
+    "autoAccept": {
+      "label": "Auto-accept from paired devices",
+      "description": "Paired devices can start a transfer without asking."
+    },
+    "noPairedDevices": "No paired devices yet",
+    "noPairedDevicesHint": "Pair a device to send without a code.",
+    "showQrCode": "Show QR Code",
+    "scanQrCode": "Scan QR Code",
+    "enterCode": "Enter Code",
+    "codeLabel": "Pairing Code",
+    "codePlaceholder": "Enter pairing code",
+    "codeError": "Invalid code — check and try again.",
+    "joinButton": "Join",
+    "pairingInProgress": "Pairing...",
+    "orShareCode": "or share the invite code",
+    "generating": "Generating...",
+    "discard": "Discard",
+    "removeDevice": "Remove device",
+    "renameDevice": "Rename device",
+    "removeConfirmTitle": "Remove {{name}}?",
+    "removeConfirmMessage": "You’ll need to pair this device again to send without a code.",
+    "nameLabel": "Device name",
+    "namePlaceholder": "Enter device name",
+    "pairANewDevice": "Pair a new device",
+    "couldNotJoin": "Could not join device",
+    "couldNotJoinHint": "Make sure the invite code is still active.",
+    "couldNotJoinQrHint": "Make sure the QR code is still open on the other device.",
+    "unsupportedQr": "Unsupported QR code",
+    "unsupportedQrHint": "Scan a Bitdrop pairing code.",
+    "noQrFound": "No QR code found",
+    "noQrFoundHint": "Choose an image with a Bitdrop pairing code.",
+    "importFromImage": "Import From Image",
+    "cameraAccessNeeded": "Camera access needed",
+    "cameraAccessText": "Allow camera access to scan a pairing QR code.",
+    "allowCamera": "Allow Camera",
+    "connecting": "Connecting...",
+    "devicePaired": "Device paired",
+    "pairFailed": "Couldn’t pair — try again",
+    "deviceRemoved": "Paired device removed",
+    "removeFailed": "Could not remove paired device",
+    "deviceRenamed": "Device renamed",
+    "renameFailed": "Could not rename device",
+    "deviceActions": "Device actions",
+    "pairingDevice": "Pairing Device",
+    "couldNotReadImage": "Could not read image",
+    "copyShareLabel": "Copy and share invite code",
+    "pasteCodeLabel": "Paste invite code"
+  },
+  "downloads": {
+    "autoSaveLabel": "Save files to a folder",
+    "change": "Change…",
+    "chooseFolder": "Choose a folder…",
+    "changeFailed": "Couldn't save the download folder",
+    "mediaToPhotosLabel": "Save photos & videos to Photos",
+    "mediaToGalleryLabel": "Save photos & videos to Gallery",
+    "destinationPhotos": "Photos & videos to Photos",
+    "destinationFiles": "Photos & videos to Files",
+    "mediaToPhotosDescription": "When off, they're saved to the Bitdrop folder in Files.",
+    "mediaToGalleryDescription": "When off, they're saved to your Downloads folder.",
+    "destinationGallery": "Photos & videos to Gallery",
+    "destinationDownloads": "Photos & videos to Downloads"
+  },
+  "shareMenu": {
+    "label": "Share menu",
+    "description": "Add Bitdrop to the macOS Share menu"
+  },
+  "reduceMotion": {
+    "label": "Reduce motion",
+    "description": "Turn off waves, floating and celebration animations."
+  },
+  "plus": {
+    "summary": "More groups, themes and app icons",
+    "groups": "Up to {{max}} groups instead of {{count}}",
+    "themes": "Four extra colour themes",
+    "icons": "Four extra app icons",
+    "free": "Sending files stays free and unlimited.",
+    "once": "Pay once. No subscription.",
+    "active": "Plus is active. Thank you!",
+    "pending": "Your payment is being processed. Plus unlocks when it is done.",
+    "failed": "Google Play could not be reached. Please try again.",
+    "unavailable": "Plus is not available on this device yet.",
+    "buy": "Get Plus for {{price}}",
+    "restore": "Restore purchase",
+    "themeTitle": "Colour theme",
+    "iconTitle": "App icon",
+    "iconChanged": "App icon changed",
+    "colors": {
+      "violet": "Violet",
+      "ocean": "Ocean",
+      "forest": "Forest",
+      "ember": "Ember",
+      "rose": "Rose"
+    }
+  }
+}

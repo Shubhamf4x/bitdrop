@@ -1,0 +1,41 @@
+{
+  "name": "@bitdrop/domain",
+  "version": "1.4.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "Bitdrop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shubhamf4x/bitdrop.git"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@bitdrop/core": "1.4.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "19.2.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.8",
+    "zustand": "^5.0.12"
+  }
+}

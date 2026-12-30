@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../dist",
+    "rootDir": ".",
+    "paths": {
+      "@bitdrop/core": ["../../../packages/core/dist"],
+      "@bitdrop/domain": ["../../../packages/domain/dist"],
+      "@bitdrop/components": ["../../../packages/components/dist"],
+      "@bitdrop/components/icons": ["../../../packages/components/dist/icons"],
+      "@bitdrop/components/theme": ["../../../packages/components/dist/theme"],
+      "@bitdrop/components/theme/raw": ["../../../packages/components/dist/theme/tokens.raw"]
+    }
+  },
+  "include": ["./electron/**/*", "./workers/**/*", "./types.d.ts"]
+}

@@ -1,0 +1,25 @@
+import type { IncomingFileOffer } from '@bitdrop/core'
+import { NATIVE_RELAY_MAX_BYTES } from '../constants/transfer'
+import type { TransferConnectionType, TransferSessionState } from '../transfer/types'
+
+type ReceiveRelayState = Pick<
+  TransferSessionState,
+  'connectionTypes' | 'transferPeerKey' | 'incomingFileOffers'
+>
+
+export function isRelayLimited(
+  connection: TransferConnectionType | null | undefined,
+  totalBytes: number
+): boolean {
+  return connection === 'relay' && totalBytes > NATIVE_RELAY_MAX_BYTES
+}
+
+function offeredBytes(offers: IncomingFileOffer[]): number {
+  return offers.reduce((sum, offer) => sum + (offer.kind === 'file' ? offer.size : 0), 0)
+}
+
+export function isReceiveRelayLimited(state: ReceiveRelayState): boolean {
+  const peerKey = state.transferPeerKey
+  if (!peerKey) return false
+  return isRelayLimited(state.connectionTypes[peerKey], offeredBytes(state.incomingFileOffers))
+}

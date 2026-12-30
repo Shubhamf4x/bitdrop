@@ -1,0 +1,137 @@
+{
+  "app": {
+    "name": "Bitdrop",
+    "loadingTagline": "Файлы передаются напрямую между вашими устройствами.\nБез серверов, без копий, без посредников."
+  },
+  "actions": {
+    "back": "Назад",
+    "continue": "Продолжить",
+    "getStarted": "Начать",
+    "cancel": "Отмена",
+    "clear": "Очистить",
+    "close": "Закрыть",
+    "copied": "Скопировано",
+    "connect": "Подключиться",
+    "connecting": "Подключение…",
+    "done": "Готово",
+    "save": "Сохранить",
+    "endSession": "Завершить сеанс",
+    "tryAgain": "Повторить",
+    "openSettings": "Открыть настройки",
+    "downloadAll": "Скачать всё",
+    "paste": "Вставить",
+    "copyText": "Скопировать текст",
+    "copyAllTexts": "Скопировать все тексты",
+    "add": "Добавить",
+    "showMore": "Показать ещё",
+    "showLess": "Свернуть"
+  },
+  "labels": {
+    "settings": "Настройки",
+    "collapseSidebar": "Свернуть боковую панель",
+    "expandSidebar": "Развернуть боковую панель",
+    "language": "Язык",
+    "systemDefault": "Системный язык",
+    "camera": "Камера",
+    "statusBar": "Строка состояния",
+    "transferMode": "Режим передачи",
+    "version": "Версия",
+    "desktop": "Компьютер",
+    "send": "Отправить",
+    "receive": "Получить"
+  },
+  "files": {
+    "folder": "Папка",
+    "count_one": "{{count}} файл",
+    "count_other": "{{count}} файла",
+    "photos": "Фото",
+    "files": "Файлы",
+    "downloads": "Файлы › Загрузки",
+    "photosAndApp": "Фото + папка Bitdrop",
+    "appFolder": "Папка Bitdrop",
+    "text": "Текст",
+    "items_one": "{{count}} элемент",
+    "items_other": "{{count}} элемента",
+    "texts_one": "{{count}} текст",
+    "texts_other": "{{count}} текста",
+    "filesGeneric": "файлы"
+  },
+  "update": {
+    "ready": "Обновление готово",
+    "available": "Доступно обновление",
+    "restart": "Перезапустить",
+    "restartFailed": "Не удалось перезапустить — закройте и откройте приложение вручную",
+    "description": "Доступна новая версия с последними исправлениями и улучшениями.",
+    "updateNow": "Обновить сейчас",
+    "notNow": "Не сейчас",
+    "check": "Проверить обновления",
+    "checking": "Проверка обновлений…",
+    "upToDate": "У вас последняя версия",
+    "versionAvailable": "Доступна версия {{version}}",
+    "checkFailed": "Не удалось проверить. Повторите.",
+    "downloading": "Загрузка обновления…",
+    "downloadFailed": "Не удалось загрузить обновление. Повторите попытку.",
+    "install": "Установить",
+    "installMessage": "Android попросит подтверждение. При запросе разрешите Bitdrop устанавливать приложения.",
+    "installFailed": "Не удалось открыть установщик. Повторите попытку.",
+    "restartMessage": "Bitdrop закроется и снова откроется с новой версией.",
+    "finishTransfer": "Сначала завершите текущую передачу, затем обновите приложение."
+  },
+  "whatsNew": {
+    "heading": "Что нового в Bitdrop {{version}}",
+    "subtitle_one": "Одно, что стоит знать.",
+    "subtitle_other": "{{count}} вещи, о которых стоит знать.",
+    "releases": {
+      "v1_1_0": {
+        "groups": {
+          "title": "Группы",
+          "description": "Делитесь файлами в закрытой группе. Все участники могут их скачать, и ничего не нужно сканировать каждый раз."
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "Подключено",
+    "wantsToSend": "хочет отправить вам {{label}}{{size}}",
+    "connectedViaRelay": "Подключено через ретранслятор",
+    "connectedViaOwnRelay": "Подключено через ваш ретранслятор"
+  },
+  "confirm": {
+    "leaveShareSession": "Выход завершит активный сеанс отправки. Продолжить?",
+    "leaveReceiveSession": "Выход завершит активный сеанс получения. Продолжить?"
+  },
+  "units": {
+    "chars_one": "{{count}} символ",
+    "chars_other": "{{count}} символа"
+  },
+  "transfer": {
+    "timeLeft": "осталось {{duration}}",
+    "durationSeconds": "{{seconds}} с",
+    "durationMinutes": "{{minutes}} мин",
+    "durationMinutesSeconds": "{{minutes}} мин {{seconds}} с",
+    "durationHours": "{{hours}} ч",
+    "durationHoursMinutes": "{{hours}} ч {{minutes}} мин",
+    "speed": "Скорость",
+    "remaining": "Осталось",
+    "transferred": "Передано",
+    "files": "Файлы",
+    "progressLabel": "Ход передачи",
+    "saved": "Все файлы сохранены",
+    "delivered": "Все файлы доставлены"
+  },
+  "backgroundTransfer": {
+    "channelName": "Передача файлов",
+    "sending": "Отправка файлов",
+    "receiving": "Получение файлов",
+    "preparing": "Подготовка файлов",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "Ожидание получателя",
+    "devicesConnected_one": "{{count}} устройство подключено",
+    "devicesConnected_other": "{{count}} устройства подключено",
+    "devicesReceived_one": "{{count}} устройство получило · ожидание",
+    "devicesReceived_other": "{{count}} устройства получили · ожидание",
+    "sentTo": "Файлы отправлены на {{device}}",
+    "someDevice": "устройство",
+    "received": "Файлы получены"
+  }
+}

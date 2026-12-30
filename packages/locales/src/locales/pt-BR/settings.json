@@ -1,0 +1,166 @@
+{
+  "title": "Configurações",
+  "languageTitle": "Idioma",
+  "sections": {
+    "general": "Geral",
+    "support": "Suporte",
+    "about": "Sobre"
+  },
+  "appearance": {
+    "title": "Aparência",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "systemTray": {
+    "label": "Executar na bandeja do sistema",
+    "description": "Mantenha o Bitdrop em execução ao fechar a janela.",
+    "open": "Abrir Bitdrop",
+    "quit": "Sair do Bitdrop",
+    "changeFailed": "Não foi possível alterar a configuração da bandeja do sistema"
+  },
+  "relay": {
+    "mode": {
+      "builtin": {
+        "label": "Retransmissor da Bitdrop",
+        "caption": "Quando a conexão direta falha, a transferência passa pelo retransmissor da Bitdrop. Os arquivos permanecem criptografados de ponta a ponta."
+      },
+      "custom": {
+        "label": "Retransmissor auto-hospedado",
+        "caption": "Use o seu próprio servidor retransmissor."
+      },
+      "off": {
+        "label": "Sem retransmissor",
+        "caption": "Somente conexões diretas. As transferências podem falhar se os dois dispositivos estiverem atrás de NATs restritivos."
+      }
+    },
+    "selfhost": {
+      "label": "Código do retransmissor",
+      "placeholder": "relay:2a036b9536083d4df79068c18f555aba122c14983df45978570e049c9de75655@203.0.113.7",
+      "invalid": "Isso não parece um código de retransmissor",
+      "failed": "Não foi possível aplicar o retransmissor — tente novamente",
+      "description": "Seu retransmissor mostra um código ao iniciar.",
+      "fallback": {
+        "title": "Reserva",
+        "stay": {
+          "label": "Ficar no meu retransmissor",
+          "caption": "Se o seu retransmissor estiver inacessível, a transferência aguarda."
+        },
+        "builtin": {
+          "label": "Usar o retransmissor da Bitdrop se preciso",
+          "caption": "As transferências continuam se o seu retransmissor cair."
+        }
+      },
+      "testOk": "Retransmissor acessível ({{ms}} ms)",
+      "apply": "Salvar e testar",
+      "unreachable": "Não foi possível conectar ao retransmissor",
+      "clear": "Remover retransmissor"
+    },
+    "direct": {
+      "label": "Conexão direta",
+      "caption": "Os arquivos vão direto entre os dispositivos. Algumas redes restritas podem bloquear."
+    }
+  },
+  "rows": {
+    "connection": "Retransmissor",
+    "license": "Licença de código aberto",
+    "privacy": "Política de privacidade"
+  },
+  "pairing": {
+    "pairNewDevice": "Emparelhar novo dispositivo",
+    "pairedDevices": "Dispositivos emparelhados",
+    "autoAccept": {
+      "label": "Aceitar automaticamente de dispositivos emparelhados",
+      "description": "Dispositivos emparelhados podem iniciar transferências sem perguntar."
+    },
+    "noPairedDevices": "Ainda não há dispositivos emparelhados",
+    "noPairedDevicesHint": "Emparelhe um dispositivo para enviar sem código.",
+    "showQrCode": "Mostrar código QR",
+    "scanQrCode": "Escanear código QR",
+    "enterCode": "Inserir código",
+    "codeLabel": "Código de emparelhamento",
+    "codePlaceholder": "Inserir código de emparelhamento",
+    "codeError": "Código inválido — verifique e tente novamente.",
+    "joinButton": "Entrar",
+    "pairingInProgress": "Emparelhando...",
+    "orShareCode": "ou compartilhe o código de convite",
+    "generating": "Gerando...",
+    "discard": "Descartar",
+    "removeDevice": "Remover dispositivo",
+    "renameDevice": "Renomear dispositivo",
+    "removeConfirmTitle": "Remover {{name}}?",
+    "removeConfirmMessage": "Você precisará emparelhar este dispositivo novamente para enviar sem código.",
+    "nameLabel": "Nome do dispositivo",
+    "namePlaceholder": "Digite o nome do dispositivo",
+    "pairANewDevice": "Emparelhar um novo dispositivo",
+    "couldNotJoin": "Não foi possível conectar ao dispositivo",
+    "couldNotJoinHint": "Verifique se o código de convite ainda está ativo.",
+    "couldNotJoinQrHint": "Verifique se o código QR ainda está aberto no outro dispositivo.",
+    "unsupportedQr": "Código QR não suportado",
+    "unsupportedQrHint": "Escaneie um código de emparelhamento do Bitdrop.",
+    "noQrFound": "Nenhum código QR encontrado",
+    "noQrFoundHint": "Escolha uma imagem com um código de emparelhamento do Bitdrop.",
+    "importFromImage": "Importar da imagem",
+    "cameraAccessNeeded": "Acesso à câmera necessário",
+    "cameraAccessText": "Permita o acesso à câmera para escanear um código QR de emparelhamento.",
+    "allowCamera": "Permitir câmera",
+    "connecting": "Conectando...",
+    "devicePaired": "Dispositivo emparelhado",
+    "pairFailed": "Não foi possível emparelhar — tente novamente",
+    "deviceRemoved": "Dispositivo emparelhado removido",
+    "removeFailed": "Não foi possível remover o dispositivo emparelhado",
+    "deviceRenamed": "Dispositivo renomeado",
+    "renameFailed": "Não foi possível renomear o dispositivo",
+    "deviceActions": "Ações do dispositivo",
+    "pairingDevice": "Emparelhando dispositivo",
+    "couldNotReadImage": "Não foi possível ler a imagem",
+    "copyShareLabel": "Copiar e compartilhar código de convite",
+    "pasteCodeLabel": "Colar código de convite"
+  },
+  "downloads": {
+    "autoSaveLabel": "Salvar arquivos em uma pasta",
+    "change": "Alterar…",
+    "chooseFolder": "Escolher uma pasta…",
+    "changeFailed": "Não foi possível salvar a pasta de downloads",
+    "mediaToPhotosLabel": "Salvar fotos e vídeos em Fotos",
+    "mediaToGalleryLabel": "Salvar fotos e vídeos na Galeria",
+    "destinationPhotos": "Fotos e vídeos em Fotos",
+    "destinationFiles": "Fotos e vídeos em Arquivos",
+    "mediaToPhotosDescription": "Se desativado, são salvos na pasta Bitdrop em Arquivos.",
+    "mediaToGalleryDescription": "Se desativado, são salvos na sua pasta Downloads.",
+    "destinationGallery": "Fotos e vídeos na Galeria",
+    "destinationDownloads": "Fotos e vídeos em Downloads"
+  },
+  "shareMenu": {
+    "label": "Menu Compartilhar",
+    "description": "Adicione o Bitdrop ao menu Compartilhar do macOS"
+  },
+  "reduceMotion": {
+    "label": "Reduzir movimento",
+    "description": "Desativa as animações de ondas, flutuação e comemoração."
+  },
+  "plus": {
+    "summary": "Mais grupos, temas e ícones",
+    "groups": "Até {{max}} grupos em vez de {{count}}",
+    "themes": "Quatro temas de cores extras",
+    "icons": "Quatro ícones de app extras",
+    "free": "Enviar arquivos continua grátis e ilimitado.",
+    "once": "Pague uma vez. Sem assinatura.",
+    "active": "O Plus está ativo. Obrigado!",
+    "pending": "Seu pagamento está sendo processado. O Plus será liberado em seguida.",
+    "failed": "Não foi possível acessar o Google Play. Tente de novo.",
+    "unavailable": "O Plus ainda não está disponível neste dispositivo.",
+    "buy": "Obter Plus por {{price}}",
+    "restore": "Restaurar compra",
+    "themeTitle": "Tema de cores",
+    "iconTitle": "Ícone do app",
+    "iconChanged": "Ícone do app alterado",
+    "colors": {
+      "violet": "Violeta",
+      "ocean": "Oceano",
+      "forest": "Floresta",
+      "ember": "Brasa",
+      "rose": "Rosa"
+    }
+  }
+}

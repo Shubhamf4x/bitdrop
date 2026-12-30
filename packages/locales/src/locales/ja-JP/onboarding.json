@@ -1,0 +1,20 @@
+{
+  "steps": {
+    "welcome": {
+      "title": "どんなファイルも、誰にでも",
+      "description": "サイズも場所も問いません。アカウントもクラウド保存も不要。"
+    },
+    "receive": {
+      "title": "相手にアカウントは不要",
+      "description": "コードまたは QR を共有します。相手が Bitdrop で読み取ると転送が始まります。"
+    },
+    "private": {
+      "title": "あなたから相手へ直接",
+      "description": "途中で何も保存されないので、完了するまでBitdropを開いたままにしてください。"
+    },
+    "network": {
+      "title": "どんなネットワークでも",
+      "description": "Wi-FiやVPNが直接接続をブロックしても、リレーが暗号化したまま届けます。"
+    }
+  }
+}

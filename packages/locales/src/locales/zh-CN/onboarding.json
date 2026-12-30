@@ -1,0 +1,20 @@
+{
+  "steps": {
+    "welcome": {
+      "title": "任何文件，发给任何人",
+      "description": "任意大小，随时随地。无需账号，不用云存储。"
+    },
+    "receive": {
+      "title": "对方无需账号",
+      "description": "分享代码或二维码。对方打开 Bitdrop 扫描后即可开始传输。"
+    },
+    "private": {
+      "title": "从你直接到对方",
+      "description": "中间不存储任何内容，所以请保持 Bitdrop 打开直到完成。"
+    },
+    "network": {
+      "title": "任何网络都能用",
+      "description": "如果 Wi-Fi 或 VPN 阻止直连，我们的中继会传送文件，依然加密。"
+    }
+  }
+}

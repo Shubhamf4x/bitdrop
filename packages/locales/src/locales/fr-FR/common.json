@@ -1,0 +1,137 @@
+{
+  "app": {
+    "name": "Bitdrop",
+    "loadingTagline": "Les fichiers passent directement entre vos appareils.\nAucun serveur, aucune copie, aucun intermédiaire."
+  },
+  "actions": {
+    "back": "Retour",
+    "continue": "Continuer",
+    "getStarted": "Commencer",
+    "cancel": "Annuler",
+    "clear": "Effacer",
+    "close": "Fermer",
+    "copied": "Copié",
+    "connect": "Connecter",
+    "connecting": "Connexion…",
+    "done": "Terminé",
+    "save": "Enregistrer",
+    "endSession": "Terminer la session",
+    "tryAgain": "Réessayer",
+    "openSettings": "Ouvrir les paramètres",
+    "downloadAll": "Téléchargez tout",
+    "paste": "Coller",
+    "copyText": "Copier le texte",
+    "copyAllTexts": "Copier tous les textes",
+    "add": "Ajouter",
+    "showMore": "Afficher plus",
+    "showLess": "Afficher moins"
+  },
+  "labels": {
+    "settings": "Paramètres",
+    "collapseSidebar": "Réduire la barre latérale",
+    "expandSidebar": "Développer la barre latérale",
+    "language": "Langue",
+    "systemDefault": "Système",
+    "camera": "Caméra",
+    "statusBar": "Barre d’état",
+    "transferMode": "Mode de transfert",
+    "version": "Version de l’app",
+    "desktop": "Ordinateur",
+    "send": "Envoyer",
+    "receive": "Recevoir"
+  },
+  "files": {
+    "folder": "Dossier",
+    "count_one": "{{count}} fichier",
+    "count_other": "{{count}} fichiers",
+    "photos": "Photothèque",
+    "files": "Fichiers",
+    "downloads": "Fichiers › Téléchargements",
+    "photosAndApp": "Photos + dossier Bitdrop",
+    "appFolder": "Dossier Bitdrop",
+    "text": "Texte",
+    "items_one": "{{count}} élément",
+    "items_other": "{{count}} éléments",
+    "texts_one": "{{count}} texte",
+    "texts_other": "{{count}} textes",
+    "filesGeneric": "des fichiers"
+  },
+  "update": {
+    "ready": "Mise à jour prête",
+    "available": "Mise à jour disponible",
+    "restart": "Redémarrer",
+    "restartFailed": "Échec du redémarrage : veuillez quitter et rouvrir",
+    "description": "Une nouvelle version est disponible avec les derniers correctifs et améliorations.",
+    "updateNow": "Mettre à jour maintenant",
+    "notNow": "Plus tard",
+    "check": "Rechercher des mises à jour",
+    "checking": "Recherche de mises à jour…",
+    "upToDate": "Vous utilisez la dernière version",
+    "versionAvailable": "La version {{version}} est disponible",
+    "checkFailed": "Échec de la recherche. Réessayez.",
+    "downloading": "Téléchargement de la mise à jour…",
+    "downloadFailed": "Impossible de télécharger la mise à jour. Veuillez réessayer.",
+    "install": "Installer",
+    "installMessage": "Android vous demandera de confirmer. Si nécessaire, autorisez Bitdrop à installer des applications.",
+    "installFailed": "Impossible d'ouvrir le programme d'installation. Veuillez réessayer.",
+    "restartMessage": "Bitdrop va se fermer puis se rouvrir avec la nouvelle version.",
+    "finishTransfer": "Terminez ou arrêtez d'abord le transfert en cours, puis mettez à jour."
+  },
+  "whatsNew": {
+    "heading": "Nouveautés de Bitdrop {{version}}",
+    "subtitle_one": "Une chose à savoir.",
+    "subtitle_other": "{{count}} choses à savoir.",
+    "releases": {
+      "v1_1_0": {
+        "groups": {
+          "title": "Groupes",
+          "description": "Partagez des fichiers dans un groupe privé. Tous les membres peuvent les télécharger, sans rien scanner à chaque fois."
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "Connecté",
+    "wantsToSend": "veut vous envoyer {{label}}{{size}}",
+    "connectedViaRelay": "Connecté via relais",
+    "connectedViaOwnRelay": "Connecté via votre relais"
+  },
+  "confirm": {
+    "leaveShareSession": "Quitter mettra fin à votre session de partage active. Continuer ?",
+    "leaveReceiveSession": "Quitter mettra fin à votre session de réception active. Continuer ?"
+  },
+  "units": {
+    "chars_one": "{{count}} caractère",
+    "chars_other": "{{count}} caractères"
+  },
+  "transfer": {
+    "timeLeft": "il reste {{duration}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "durationHours": "{{hours}} h",
+    "durationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "speed": "Vitesse",
+    "remaining": "Temps restant",
+    "transferred": "Transféré",
+    "files": "Fichiers",
+    "progressLabel": "Progression du transfert",
+    "saved": "Tous les fichiers sont enregistrés",
+    "delivered": "Tous les fichiers ont été reçus"
+  },
+  "backgroundTransfer": {
+    "channelName": "Transferts de fichiers",
+    "sending": "Envoi des fichiers",
+    "receiving": "Réception des fichiers",
+    "preparing": "Préparation des fichiers",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "En attente du destinataire",
+    "devicesConnected_one": "{{count}} appareil connecté",
+    "devicesConnected_other": "{{count}} appareils connectés",
+    "devicesReceived_one": "{{count}} appareil a reçu · en attente",
+    "devicesReceived_other": "{{count}} appareils ont reçu · en attente",
+    "sentTo": "Fichiers envoyés à {{device}}",
+    "someDevice": "un appareil",
+    "received": "Fichiers reçus"
+  }
+}
