@@ -1,7 +1,7 @@
 {
   "name": "@bitdrop/desktop",
   "productName": "Bitdrop",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Peer-to-peer file transfer. No servers, no accounts.",
   "license": "Apache-2.0",
   "author": "Bitdrop",
@@ -21,15 +21,15 @@
     "dist:mac:x64": "npx electron-builder --mac --x64 -c electron-builder.mac.json --publish never",
     "dist:mac:arm64:dev": "SKIP_NOTARIZE=true CSC_IDENTITY_AUTO_DISCOVERY=false npm run dist:mac:arm64",
     "dist:mac:x64:dev": "SKIP_NOTARIZE=true CSC_IDENTITY_AUTO_DISCOVERY=false npm run dist:mac:x64",
-    "dist:win:x64": "electron-forge make --platform=win32 --arch=x64",
+    "dist:win:x64": "electron-forge make --platform=win32 --arch=x64 && node scripts/make-installer.mjs",
     "dist:win:arm64": "electron-forge make --platform=win32 --arch=arm64",
     "dist:linux:x64": "npx electron-builder --linux --x64 -c electron-builder.linux.json --publish never",
     "dist:linux:arm64": "npx electron-builder --linux --arm64 -c electron-builder.linux.json --publish never",
     "test": "vitest run"
   },
   "dependencies": {
-    "@bitdrop/components": "1.4.2",
-    "@bitdrop/core": "1.4.2",
+    "@bitdrop/components": "1.4.3",
+    "@bitdrop/core": "1.4.3",
     "b4a": "^1.8.0",
     "bare-rpc": "^1.2.0",
     "electron-squirrel-startup": "^1.0.1",
@@ -41,8 +41,8 @@
     "which-runtime": "^1.3.2"
   },
   "devDependencies": {
-    "@bitdrop/domain": "1.4.2",
-    "@bitdrop/locales": "1.4.2",
+    "@bitdrop/domain": "1.4.3",
+    "@bitdrop/locales": "1.4.3",
     "@electron-forge/cli": "^8.1.2",
     "@electron-forge/maker-dmg": "^8.1.2",
     "@electron-forge/maker-squirrel": "^8.1.2",
