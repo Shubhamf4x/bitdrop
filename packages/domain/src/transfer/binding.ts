@@ -13,7 +13,7 @@ export interface TransferApi {
   onTransferEvent: (cb: (message: RendererTransferEvent) => void) => () => void
 }
 
-export type ErrorHandler = (context: string, error: unknown) => void
+type ErrorHandler = (context: string, error: unknown) => void
 
 export interface BindTransferApiOptions {
   onError?: ErrorHandler

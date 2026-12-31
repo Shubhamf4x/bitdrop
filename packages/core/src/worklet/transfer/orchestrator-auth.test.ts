@@ -31,9 +31,6 @@ vi.mock('./swarm', () => ({
       get sessions() {
         return [...sessions.values()]
       },
-      get peerCount() {
-        return sessions.size
-      },
       generateKey: () => {
         const { publicKey, secretKey } = crypto.keyPair()
         fake.hostSecretKey = secretKey

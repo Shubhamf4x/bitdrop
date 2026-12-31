@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { GroupFileView, GroupView, IncomingFileOffer, TransferRPC } from '@bitdrop/core'
 import { formatFileSize } from '../format'
-import { groupStore, putGroup, resetGroups } from '../groups/groupStore'
+import { groupStore, putGroup } from '../groups/groupStore'
 import { getGroupActivity } from '../groups/groupUi'
 import { applyDownloadMessage, getDownloadRowDisplay } from '../receive/downloadModel'
 import {
@@ -51,7 +51,7 @@ const offer = (id: string): IncomingFileOffer => ({
 beforeEach(() => {
   transferStore.setState(initialTransferSessionState)
   dismissJoinOffer()
-  resetGroups()
+  groupStore.setState(groupStore.getInitialState(), true)
 })
 
 describe('numbers', () => {

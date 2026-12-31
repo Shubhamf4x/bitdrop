@@ -84,13 +84,5 @@ export const styles = css.create({
   },
   triggerLabelSm: {
     fontSize: tokens.fontSizeMd
-  },
-  content: {
-    display: 'flex',
-    flex: 1,
-    flexDirection: 'column',
-    minHeight: 0,
-    minWidth: 0,
-    outline: 'none'
   }
 })

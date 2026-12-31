@@ -1,23 +1,18 @@
 import { describe, it, expect } from 'vitest'
 import b4a from 'b4a'
 import crypto from 'hypercore-crypto'
-import {
-  deriveRendezvousTopic,
-  RENDEZVOUS_TOPIC_LEN,
-  DEVICE_PUBKEY_LEN,
-  HANDSHAKE_HASH_LEN
-} from './rendezvous'
+import { deriveRendezvousTopic, DEVICE_PUBKEY_LEN } from './rendezvous'
 
 const pubA = crypto.keyPair().publicKey
 const pubB = crypto.keyPair().publicKey
 const pubC = crypto.keyPair().publicKey
-const hash1 = crypto.randomBytes(HANDSHAKE_HASH_LEN)
-const hash2 = crypto.randomBytes(HANDSHAKE_HASH_LEN)
+const hash1 = crypto.randomBytes(64)
+const hash2 = crypto.randomBytes(64)
 
 describe('deriveRendezvousTopic', () => {
   it('produces a 32-byte topic', () => {
     const topic = deriveRendezvousTopic(pubA, pubB, hash1)
-    expect(topic.byteLength).toBe(RENDEZVOUS_TOPIC_LEN)
+    expect(topic.byteLength).toBe(32)
   })
 
   it('is deterministic for the same inputs', () => {
@@ -51,8 +46,7 @@ describe('deriveRendezvousTopic', () => {
   })
 
   it('accepts the real 64-byte Noise handshake hash', () => {
-    expect(HANDSHAKE_HASH_LEN).toBe(64)
     const topic = deriveRendezvousTopic(pubA, pubB, b4a.alloc(64, 7))
-    expect(topic.byteLength).toBe(RENDEZVOUS_TOPIC_LEN)
+    expect(topic.byteLength).toBe(32)
   })
 })

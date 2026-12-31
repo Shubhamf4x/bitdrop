@@ -7,7 +7,7 @@ export function getTransferDebugMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
 
-export function isTransferErrorCode(value: unknown): value is TransferErrorCode {
+function isTransferErrorCode(value: unknown): value is TransferErrorCode {
   return typeof value === 'string' && TRANSFER_ERROR_CODE_SET.has(value)
 }
 

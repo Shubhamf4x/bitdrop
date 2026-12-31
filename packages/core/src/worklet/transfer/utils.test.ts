@@ -7,7 +7,6 @@ import {
   isSafeFileName,
   isSafeRelativePath,
   isValidHexKey,
-  shortKey,
   toRelativePath
 } from './utils'
 
@@ -249,23 +248,5 @@ describe('toRelativePath', () => {
 
   it('leaves an already-relative path unchanged', () => {
     expect(toRelativePath('img.png')).toBe('img.png')
-  })
-})
-
-describe('shortKey', () => {
-  it('returns the first 8 chars of a hex key', () => {
-    expect(shortKey('abcdef1234567890')).toBe('abcdef12')
-  })
-
-  it('returns "(none)" for null', () => {
-    expect(shortKey(null)).toBe('(none)')
-  })
-
-  it('returns "(none)" for undefined', () => {
-    expect(shortKey(undefined)).toBe('(none)')
-  })
-
-  it('returns "(none)" for empty string', () => {
-    expect(shortKey('')).toBe('(none)')
   })
 })

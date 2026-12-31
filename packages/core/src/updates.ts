@@ -1,4 +1,4 @@
-export const UPDATE_REPOSITORY_URL = 'https://github.com/Shubhamf4x/bitdrop'
+const UPDATE_REPOSITORY_URL = 'https://github.com/Shubhamf4x/bitdrop'
 export const UPDATE_MANIFEST_URL = `${UPDATE_REPOSITORY_URL}/releases/latest/download/latest.json`
 
 const RELEASE_VERSION = /^\d{1,4}\.\d{1,4}\.\d{1,4}$/

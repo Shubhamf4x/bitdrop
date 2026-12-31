@@ -1,1 +1,1 @@
-export { OnboardingArt, type OnboardingArtProps } from './OnboardingArt'
+export { OnboardingArt } from './OnboardingArt'

@@ -28,7 +28,6 @@ export interface LocaleOption {
   preference: LocalePreference
   label: string
   nativeName?: string
-  resolvedCode?: SupportedLocaleCode
 }
 
 export const SUPPORTED_LOCALES: SupportedLocale[] = [
@@ -106,8 +105,7 @@ export const LOCALE_OPTIONS: LocaleOption[] = [
   ...SUPPORTED_LOCALES.map((locale) => ({
     preference: locale.code,
     label: locale.englishName,
-    nativeName: locale.nativeName,
-    resolvedCode: locale.code
+    nativeName: locale.nativeName
   }))
 ]
 

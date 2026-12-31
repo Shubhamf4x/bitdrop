@@ -1,4 +1,3 @@
-import React from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTheme } from '@bitdrop/components'

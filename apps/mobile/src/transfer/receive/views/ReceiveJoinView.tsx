@@ -1,4 +1,3 @@
-import React from 'react'
 import { StyleSheet, View } from 'react-native'
 import * as Clipboard from 'expo-clipboard'
 import { Button, Input } from '@bitdrop/components'

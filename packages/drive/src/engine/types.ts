@@ -40,7 +40,7 @@ export type ControlMessage =
   | AckMessage
   | CancelMessage
 
-export interface StartMessage {
+interface StartMessage {
   type: 'start'
   transferId: string
   name: string
@@ -54,18 +54,18 @@ export interface NeedMessage {
   indices: number[]
 }
 
-export interface CompleteMessage {
+interface CompleteMessage {
   type: 'complete'
   transferId: string
 }
 
-export interface AckMessage {
+interface AckMessage {
   type: 'ack'
   transferId: string
   savedTo: string
 }
 
-export interface CancelMessage {
+interface CancelMessage {
   type: 'cancel'
   transferId: string
   reason?: string

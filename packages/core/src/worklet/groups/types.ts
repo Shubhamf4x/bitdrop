@@ -7,7 +7,7 @@ export const MAX_GROUPS = 20
 
 export type GroupStatus = 'active' | 'removed' | 'expired'
 
-export type GroupFileState = 'none' | 'waiting' | 'downloading' | 'checking' | 'saved' | 'failed'
+type GroupFileState = 'none' | 'waiting' | 'downloading' | 'checking' | 'saved' | 'failed'
 
 export type GroupFileFailure = 'save' | 'mismatch' | 'transfer'
 

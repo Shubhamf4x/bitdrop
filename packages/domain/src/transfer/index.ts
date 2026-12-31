@@ -6,14 +6,7 @@ export * from './commands'
 export * from './externalFiles'
 export * from './useExternalFileHandoff'
 export * from './sessionUi'
-export {
-  bindTransferApi,
-  loadPeers,
-  whenTransferReady,
-  type TransferApi,
-  type BindTransferApiOptions,
-  type ErrorHandler
-} from './binding'
+export { bindTransferApi, loadPeers } from './binding'
 export * from './rate'
 export * from './summary'
 export * from './activity'

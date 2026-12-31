@@ -78,12 +78,12 @@ export function normalizeSelectedFiles(
   })
 }
 
-export interface SelectedFileRow {
+interface SelectedFileRow {
   kind: 'file'
   file: SelectedFile
 }
 
-export interface SelectedFolderRow {
+interface SelectedFolderRow {
   kind: 'folder'
   name: string
   files: SelectedFile[]

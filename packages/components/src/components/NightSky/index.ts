@@ -1,1 +1,1 @@
-export { NightSky, type NightSkyProps } from './NightSky'
+export { NightSky } from './NightSky'

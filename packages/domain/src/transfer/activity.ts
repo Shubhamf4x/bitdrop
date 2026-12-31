@@ -4,7 +4,7 @@ import type { SenderUploadItem } from '../send/draftTypes'
 import { toProgressPercent } from './rate'
 import type { TransferRole, TransferSessionState } from './types'
 
-export type TransferPhase = 'preparing' | 'waiting' | 'transferring'
+type TransferPhase = 'preparing' | 'waiting' | 'transferring'
 
 export interface TransferActivity {
   active: boolean

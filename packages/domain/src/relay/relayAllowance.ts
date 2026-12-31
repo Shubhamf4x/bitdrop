@@ -12,7 +12,7 @@ export interface RelayAllowance {
   lockedRows: ReceiveRow[]
 }
 
-export function receiveRowOffers(row: ReceiveRow): ReceiveFileRow['offer'][] {
+function receiveRowOffers(row: ReceiveRow): ReceiveFileRow['offer'][] {
   return row.kind === 'file' ? [row.offer] : row.offers
 }
 

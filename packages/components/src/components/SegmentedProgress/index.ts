@@ -1,1 +1,1 @@
-export { SegmentedProgress, type SegmentedProgressProps } from './SegmentedProgress'
+export { SegmentedProgress } from './SegmentedProgress'

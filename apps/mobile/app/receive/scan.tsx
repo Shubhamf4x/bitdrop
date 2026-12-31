@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native'
 import {
   CameraView,
@@ -459,24 +459,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 20
-  },
-  helperCard: {
-    borderRadius: 16,
-    borderWidth: 1,
-    padding: 18,
-    gap: 8
-  },
-  helperTitle: {
-    fontSize: 15,
-    fontWeight: '600'
-  },
-  helperText: {
-    fontSize: 13,
-    lineHeight: 19
-  },
-  errorText: {
-    fontSize: 13,
-    lineHeight: 18,
-    marginTop: 2
   }
 })

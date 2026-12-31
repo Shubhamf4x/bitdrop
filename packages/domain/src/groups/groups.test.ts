@@ -16,7 +16,6 @@ import {
   onGroupFileSaved,
   openGroup,
   putGroup,
-  resetGroups,
   setGroups,
   shareToGroup
 } from '.'
@@ -86,7 +85,7 @@ beforeEach(() => {
 
 afterEach(() => {
   unbind()
-  resetGroups()
+  groupStore.setState(groupStore.getInitialState(), true)
 })
 
 describe('reporting', () => {
@@ -117,7 +116,7 @@ describe('group store', () => {
   })
 
   it('ignores group changes until the first list has arrived', () => {
-    resetGroups()
+    groupStore.setState(groupStore.getInitialState(), true)
     applyGroupEvent({ type: 'group-changed', group: group() })
     expect(groupStore.getState().groups).toEqual([])
   })
@@ -189,7 +188,7 @@ describe('loading groups', () => {
   beforeEach(async () => {
     vi.useFakeTimers()
     await vi.advanceTimersByTimeAsync(0)
-    resetGroups()
+    groupStore.setState(groupStore.getInitialState(), true)
   })
 
   afterEach(() => {

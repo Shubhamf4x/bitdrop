@@ -47,10 +47,6 @@ export function onGroupFileSaved(listener: (file: SavedGroupFile) => void): () =
   }
 }
 
-export function resetGroups(): void {
-  groupStore.setState(initialState, true)
-}
-
 function byCreation(a: GroupView, b: GroupView): number {
   return b.createdAt - a.createdAt || a.id.localeCompare(b.id)
 }

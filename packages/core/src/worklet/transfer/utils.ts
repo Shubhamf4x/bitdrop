@@ -67,10 +67,6 @@ export function toRelativePath(drivePath: string): string {
   return drivePath.replace(/\\/g, '/').replace(/^\/+/, '')
 }
 
-export function shortKey(hex: string | null | undefined): string {
-  return hex ? hex.slice(0, 8) : '(none)'
-}
-
 const HEX_KEY_RE = /^[0-9a-f]{64}$/i
 export const MAX_DISPLAY_NAME_LEN = 256
 

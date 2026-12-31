@@ -1,1 +1,1 @@
-export { AppearancePicker, type AppearancePickerProps } from './AppearancePicker'
+export { AppearancePicker } from './AppearancePicker'

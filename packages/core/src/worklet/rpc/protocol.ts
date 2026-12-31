@@ -22,7 +22,6 @@ import type { TransferMethod } from './commands'
 
 export { API, API_BY_VALUE }
 export type { TransferErrorCode, TransferRole, TransferMethod }
-export type { DeviceSecretInit }
 
 export interface DownloadFileRequest {
   transferId: string

@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { findUpdate, type AppUpdate, type UpdatePlatform } from './manifest'
 
-export type UpdatePhase =
+type UpdatePhase =
   | 'idle'
   | 'checking'
   | 'upToDate'
@@ -10,7 +10,7 @@ export type UpdatePhase =
   | 'ready'
   | 'installing'
 
-export type UpdatePrompt = 'closed' | 'auto' | 'manual'
+type UpdatePrompt = 'closed' | 'auto' | 'manual'
 
 export type UpdateFailure = 'check' | 'download' | 'install'
 

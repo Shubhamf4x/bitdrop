@@ -13,13 +13,7 @@ import {
   TRANSFER_ERROR_CODES,
   type TransferIPCMessage
 } from '../rpc/events'
-import {
-  BadRequestError,
-  type HostReply,
-  type JoinReply,
-  type RememberVoteInput,
-  type RememberVoteReply
-} from '../rpc/protocol'
+import { BadRequestError, type HostReply, type JoinReply } from '../rpc/protocol'
 
 const FAREWELL_MS = 1_500
 
@@ -112,10 +106,6 @@ export class PairingCoordinator {
   async destroy(): Promise<void> {
     this.close()
     await this.swarm.destroy()
-  }
-
-  vote(input: RememberVoteInput): Promise<RememberVoteReply> {
-    return this.remember.vote(input)
   }
 
   private onPeerConnected(session: PeerSession): void {

@@ -7,7 +7,7 @@ import { ReceiverSession } from '../engine/receiver'
 import { DiskReader } from '../adapters/disk-reader'
 import { DiskWriter } from '../adapters/disk-writer'
 
-const { basename, join } = nodePath
+const { basename } = nodePath
 
 function onAbort(signal: AbortLike | undefined, cancel: () => void): () => void {
   if (!signal) return () => {}
@@ -80,20 +80,4 @@ export function receiveFile(
     receiver.cancel()
   })
   return receiver.receive().finally(release)
-}
-
-export class Drive {
-  private readonly receiveDir: string
-
-  constructor(receiveDir: string) {
-    this.receiveDir = receiveDir
-  }
-
-  send(filePath: string, channel: DriveChannel, opts: SendFileOptions = {}): Promise<string> {
-    return sendFile(filePath, channel, opts)
-  }
-
-  receive(name: string, channel: DriveChannel, opts: ReceiveFileOptions = {}): Promise<string> {
-    return receiveFile(join(this.receiveDir, name), channel, opts)
-  }
 }

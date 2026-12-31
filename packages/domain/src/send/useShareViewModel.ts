@@ -29,7 +29,7 @@ const COPY_TOPIC_ID = 'topic'
 
 const PEER_JOIN_TOAST_DELAY_MS = 600
 
-export type SubtitleTone = 'muted' | 'success' | 'danger' | 'info' | 'warning'
+type SubtitleTone = 'muted' | 'success' | 'danger' | 'info' | 'warning'
 
 type ConnectionBadge = TransferConnectionType | 'relay-limited'
 
@@ -63,10 +63,9 @@ export interface ConnectedDeviceRow {
   progressPercent?: number
   status?: DeviceRowStatus
   action: 'pair' | 'pair-requested' | 'pair-done' | 'none'
-  connection: TransferConnectionType | null
 }
 
-export interface OfflineDeviceRow {
+interface OfflineDeviceRow {
   kind: 'offline'
   peerKey: string
   name: string
@@ -76,7 +75,7 @@ export interface OfflineDeviceRow {
   action: 'invite' | 'inviting' | 'invite-sent' | 'invite-offline'
 }
 
-export type DeviceRow = ConnectedDeviceRow | OfflineDeviceRow
+type DeviceRow = ConnectedDeviceRow | OfflineDeviceRow
 
 export interface FileRow {
   path: string
@@ -336,8 +335,7 @@ export function useShareViewModel(
       subtitleTone,
       progressPercent: entry.status === 'downloading' ? entry.progressPercent : undefined,
       status: connectedDeviceStatus(entry, peerRates[entry.peerKey], t),
-      action: connectedAction(entry, isOutdated),
-      connection
+      action: connectedAction(entry, isOutdated)
     }
   })
 

@@ -1,18 +1,7 @@
-export { SenderSession, type SenderOptions } from './engine/sender'
-export { ReceiverSession, type ReceiverOptions } from './engine/receiver'
-export { IntegrityError, SOURCE_CHANGED_REASON } from './engine/errors'
-export { PEER_SILENCE_TIMEOUT_MS } from './engine/constants'
+export { SenderSession } from './engine/sender'
+export { ReceiverSession } from './engine/receiver'
+export { SOURCE_CHANGED_REASON } from './engine/errors'
+
 export { Bitmap } from './engine/bitmap'
-export { selectChunkSize, chunkCount, chunkRange, type ChunkRange } from './engine/chunker'
-export type {
-  ChunkReader,
-  ChunkWriter,
-  DriveChannel,
-  ChunkHeader,
-  ControlMessage,
-  StartMessage,
-  NeedMessage,
-  CompleteMessage,
-  AckMessage,
-  CancelMessage
-} from './engine/types'
+
+export type { DriveChannel, ChunkHeader, ControlMessage } from './engine/types'

@@ -41,7 +41,7 @@ export function isRelayEnabled(): boolean {
   }
 }
 
-export function setRelayEnabledStorage(value: boolean): void {
+function setRelayEnabledStorage(value: boolean): void {
   try {
     writeRelayFile(MARKER_FILENAME, value ? null : '')
   } catch (err) {
@@ -59,7 +59,7 @@ export function getCustomRelay(): CustomRelayInput | null {
   }
 }
 
-export function setCustomRelayStorage(value: CustomRelayInput | null): void {
+function setCustomRelayStorage(value: CustomRelayInput | null): void {
   try {
     writeRelayFile(CUSTOM_FILENAME, value ? formatCustomRelayString(value) : null)
   } catch (err) {
@@ -77,7 +77,7 @@ export function getCustomRelayFallback(): boolean {
   }
 }
 
-export function setCustomRelayFallbackStorage(value: boolean): void {
+function setCustomRelayFallbackStorage(value: boolean): void {
   try {
     writeRelayFile(FALLBACK_FILENAME, value ? '' : null)
   } catch (err) {

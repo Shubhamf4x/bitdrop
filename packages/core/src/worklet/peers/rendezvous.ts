@@ -2,8 +2,6 @@ import b4a from 'b4a'
 import crypto from 'hypercore-crypto'
 
 export const DEVICE_PUBKEY_LEN = 32
-export const RENDEZVOUS_TOPIC_LEN = 32
-export const HANDSHAKE_HASH_LEN = 64
 const MIN_HANDSHAKE_HASH_LEN = 32
 
 const RENDEZVOUS_CONTEXT = b4a.from('bitdrop-rendezvous-v1')

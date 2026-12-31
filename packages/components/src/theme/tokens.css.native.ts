@@ -118,5 +118,3 @@ export const fontTokens = css.defineVars({
   fontFamilyMono: nativeFontFamily.fontFamilyMono,
 });
 
-export type Tokens = typeof tokens;
-export type FontTokens = typeof fontTokens;

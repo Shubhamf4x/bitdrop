@@ -64,7 +64,6 @@ export interface DesktopRuntime {
   getPear: () => PearRuntimeInstance
   startWorker: () => Promise<boolean>
   invokeWorker: (method: TransferMethod, ...args: unknown[]) => Promise<unknown>
-  disconnectWorker: () => boolean
   restartApp: () => void
   forwardDeepLink: (url: string) => void
   takeDeepLinks: (listener: WebContents) => string[]
@@ -261,13 +260,6 @@ export function createDesktopRuntime({ broadcast }: { broadcast: Broadcast }): D
     return (runtime.client[method] as (...a: unknown[]) => Promise<unknown>)(...args)
   }
 
-  function disconnectWorker() {
-    if (!current) return false
-    current.worker.destroy()
-    current = null
-    return true
-  }
-
   function restartApp() {
     if (isMac) {
       app.relaunch()
@@ -312,7 +304,6 @@ export function createDesktopRuntime({ broadcast }: { broadcast: Broadcast }): D
     getPear,
     startWorker,
     invokeWorker,
-    disconnectWorker,
     restartApp,
     forwardDeepLink,
     takeDeepLinks

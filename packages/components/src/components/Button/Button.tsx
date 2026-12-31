@@ -9,7 +9,7 @@ import { styles } from './styles'
 
 type ButtonElementProps = Parameters<typeof html.button>[0]
 
-export type ButtonVariant =
+type ButtonVariant =
   | 'primary'
   | 'secondary'
   | 'surface'
@@ -18,7 +18,7 @@ export type ButtonVariant =
   | 'light'
   | 'danger'
   | 'success'
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg'
+type ButtonSize = 'xs' | 'sm' | 'md' | 'lg'
 
 export interface ButtonProps extends Omit<ButtonElementProps, 'children' | 'style'> {
   children?: ReactNode

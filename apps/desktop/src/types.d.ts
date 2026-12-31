@@ -70,7 +70,6 @@ declare global {
     pkg: () => { version: string }
     platform: NodeJS.Platform
     startP2P: () => Promise<boolean>
-    disconnectP2P: () => Promise<boolean>
     invokeTransfer: <T extends TransferMethod>(
       method: T,
       ...args: TransferMethodArgs<T>

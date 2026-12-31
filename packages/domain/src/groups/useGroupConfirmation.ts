@@ -26,7 +26,7 @@ export interface GroupConfirmCopy {
   destructive: boolean
 }
 
-export function getGroupConfirmCopy(
+function getGroupConfirmCopy(
   t: Translate,
   group: GroupView,
   question: GroupQuestion

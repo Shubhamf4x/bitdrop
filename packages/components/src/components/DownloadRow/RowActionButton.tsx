@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Button } from '../Button'
 import { ArrowUpRightIcon, PauseIcon, PlayIcon } from '../../icons'
 
-export type RowActionKind = 'resume' | 'pause' | 'open'
+type RowActionKind = 'resume' | 'pause' | 'open'
 
 const ICONS: Record<RowActionKind, ReactNode> = {
   resume: <PlayIcon size={14} />,

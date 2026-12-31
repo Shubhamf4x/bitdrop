@@ -5,7 +5,6 @@ contextBridge.exposeInMainWorld('bridge', {
   platform: process.platform,
 
   startP2P: () => ipcRenderer.invoke('pear:startWorker'),
-  disconnectP2P: () => ipcRenderer.invoke('pear:disconnectWorker'),
   invokeTransfer: (method, ...args) => ipcRenderer.invoke('pear:worker:invoke', method, ...args),
 
   onTransferEvent: (cb) => {

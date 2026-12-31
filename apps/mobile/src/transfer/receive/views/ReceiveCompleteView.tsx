@@ -1,4 +1,3 @@
-import React from 'react'
 import { StyleSheet, View } from 'react-native'
 import { LinkRow, SuccessBurst, useTheme } from '@bitdrop/components'
 import { formatFileSize, getOfferKey, useTransferStore } from '@bitdrop/domain'

@@ -57,8 +57,6 @@ export const fontTokens = css.defineVars({
 ${fontFamilyEntries.map(([key, value]) => `  ${key}: ${JSON.stringify(value)},`).join('\n')}
 });
 
-export type Tokens = typeof tokens;
-export type FontTokens = typeof fontTokens;
 `
 
 const tokensCssNativeTs = `import { Platform } from 'react-native';
@@ -91,8 +89,6 @@ export const fontTokens = css.defineVars({
   fontFamilyMono: nativeFontFamily.fontFamilyMono,
 });
 
-export type Tokens = typeof tokens;
-export type FontTokens = typeof fontTokens;
 `
 
 const tokensRawTs = `export const rawTokens = {
@@ -127,7 +123,6 @@ ${fontFamilyEntries.map(([key, value]) => `    ${key}: ${JSON.stringify(value)},
   },
 } as const;
 
-export type RawTokens = typeof rawTokens;
 `
 
 const darkThemeTs = `import type { Theme } from '../types';

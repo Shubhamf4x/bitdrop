@@ -107,7 +107,7 @@ export const reconnectSession = async (): Promise<void> => {
   })
 }
 
-export const shareFiles = async (files: ShareFileRequest[]): Promise<ShareFilesReply> => {
+const shareFiles = async (files: ShareFileRequest[]): Promise<ShareFilesReply> => {
   dispatchToTransferStore({ type: 'share_requested' })
   try {
     return await getTransferApi().worker.shareFiles(files)
@@ -257,7 +257,7 @@ export const inviteDevice = async (
   }
 }
 
-export const respondToInvite = async (input: InviteResponseInput): Promise<boolean> => {
+const respondToInvite = async (input: InviteResponseInput): Promise<boolean> => {
   try {
     const { delivered } = await getTransferApi().worker.respondToInvite(input)
     return delivered
@@ -267,7 +267,7 @@ export const respondToInvite = async (input: InviteResponseInput): Promise<boole
   }
 }
 
-export const dismissInvite = (): void => {
+const dismissInvite = (): void => {
   dispatchToTransferStore({ type: 'dismiss_invite' })
 }
 

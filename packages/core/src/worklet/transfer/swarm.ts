@@ -324,14 +324,6 @@ export class TransferSwarm {
     return this.getSession(peerKey)?.handshakeHash ?? null
   }
 
-  get peerCount(): number {
-    return this.peerSessions.size
-  }
-
-  hasConnectedPeers(): boolean {
-    return this.peerSessions.size > 0
-  }
-
   async destroy(): Promise<void> {
     this.lookupRetry?.stop()
     for (const conn of this.peerSessions.keys()) {

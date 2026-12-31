@@ -10,15 +10,7 @@ export * from './send/draftModel'
 export * from './send/shareModel'
 export * from './send/peerListUi'
 export { useShareViewModel } from './send/useShareViewModel'
-export type {
-  ShareViewModel,
-  DeviceRow,
-  ConnectedDeviceRow,
-  OfflineDeviceRow,
-  FileRow,
-  TextRow,
-  SubtitleTone
-} from './send/useShareViewModel'
+export type { ConnectedDeviceRow, FileRow, TextRow } from './send/useShareViewModel'
 export * from './send/pageUi'
 export * from './receive/pageUi'
 export * from './receive/joinCode'

@@ -7,7 +7,7 @@ export interface ConnectedPeer {
   disconnectedAt?: number
 }
 
-export type PeerDownloadState = 'started' | 'progress' | 'completed' | 'failed' | 'paused'
+type PeerDownloadState = 'started' | 'progress' | 'completed' | 'failed' | 'paused'
 
 export interface PeerDownloadEvent {
   id: string

@@ -16,7 +16,7 @@ export function connectedStatusLabel(
   return t(connection ? CONNECTED_STATUS_KEYS[connection] : 'common:status.connected')
 }
 
-export interface RelayModeLabel {
+interface RelayModeLabel {
   label: string
   caption: string
 }

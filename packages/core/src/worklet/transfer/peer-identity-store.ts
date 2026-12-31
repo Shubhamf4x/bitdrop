@@ -76,25 +76,6 @@ export class PeerIdentityStore {
     })
   }
 
-  async delete(topicHex: string): Promise<void> {
-    const key = normalizeTopic(topicHex)
-    await this.run(async () => {
-      const file = await this.load()
-      if (!(key in file.topics)) return
-      const remaining: Record<string, SerializedKeyPair> = {}
-      for (const [k, v] of Object.entries(file.topics)) {
-        if (k !== key) remaining[k] = v
-      }
-      await this.save({ version: 1, topics: remaining })
-    })
-  }
-
-  async clear(): Promise<void> {
-    await this.run(async () => {
-      await this.save({ version: 1, topics: {} })
-    })
-  }
-
   private run<T>(fn: () => Promise<T>): Promise<T> {
     const next = this.opQueue.catch(() => undefined).then(fn)
     this.opQueue = next

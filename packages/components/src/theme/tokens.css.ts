@@ -87,5 +87,3 @@ export const fontTokens = css.defineVars({
   fontFamilyMono: "ui-monospace, \"SFMono-Regular\", \"Menlo\", \"Monaco\", \"Consolas\", \"Liberation Mono\", \"Courier New\", monospace",
 });
 
-export type Tokens = typeof tokens;
-export type FontTokens = typeof fontTokens;

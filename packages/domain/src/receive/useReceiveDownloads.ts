@@ -24,7 +24,7 @@ import {
 export type ReceiveFileOffer = Extract<IncomingFileOffer, { kind: 'file' }>
 export type ReceiveTextOffer = Extract<IncomingFileOffer, { kind: 'text' }>
 
-export function useDownloadRates(
+function useDownloadRates(
   states: Record<string, DownloadItemState>,
   { bytesTransferred, totalBytes }: DownloadTotals,
   enabled: boolean

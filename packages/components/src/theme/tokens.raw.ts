@@ -142,4 +142,3 @@ export const rawTokens = {
   },
 } as const;
 
-export type RawTokens = typeof rawTokens;

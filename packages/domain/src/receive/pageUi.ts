@@ -89,7 +89,7 @@ export function getConnectingStatusKey({
   return stage ?? 'searching'
 }
 
-export type ConnectStatusTone = 'neutral' | 'success' | 'info' | 'warning'
+type ConnectStatusTone = 'neutral' | 'success' | 'info' | 'warning'
 
 export interface ConnectStatus {
   tone: ConnectStatusTone

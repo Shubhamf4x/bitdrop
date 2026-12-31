@@ -5,7 +5,7 @@ import { addSelectedFiles, clearSession, continueShare, replaceSelectedFiles } f
 import { transferStore } from './store'
 import type { SelectedFile } from '../send/draftTypes'
 
-export type ExternalShareStatus = 'shared' | 'selected' | 'blocked' | 'ignored'
+type ExternalShareStatus = 'shared' | 'selected' | 'blocked' | 'ignored'
 
 export interface ExternalShareResult {
   status: ExternalShareStatus

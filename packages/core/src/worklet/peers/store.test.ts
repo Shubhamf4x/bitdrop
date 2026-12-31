@@ -61,7 +61,6 @@ describe('RememberedPeerStore (hyperdb)', () => {
     const store = tmpStore()
     await store.remember(makePeer())
     expect((await store.rename(KEY_A, 'New Name'))?.displayName).toBe('New Name')
-    expect((await store.setBlocked(KEY_A, true))?.blocked).toBe(true)
     expect(await store.rename(KEY_B, 'Nope')).toBeNull()
     await store.close()
   })
@@ -74,14 +73,12 @@ describe('RememberedPeerStore (hyperdb)', () => {
     await store.close()
   })
 
-  it('forgets one peer and clears all', async () => {
+  it('forgets one peer and keeps the other', async () => {
     const store = tmpStore()
     await store.remember(makePeer({ remoteDevicePubkey: KEY_A }))
     await store.remember(makePeer({ remoteDevicePubkey: KEY_B }))
     await store.forget(KEY_A)
     expect(await store.list()).toHaveLength(1)
-    await store.clear()
-    expect(await store.list()).toHaveLength(0)
     await store.close()
   })
 

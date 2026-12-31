@@ -88,38 +88,12 @@ export class RememberedPeerStore {
     })
   }
 
-  async clear(): Promise<void> {
-    await this.run(async () => {
-      const db = await this.ensureOpen()
-      if (!db) return
-      const keys: string[] = []
-      for await (const record of db.find(COLLECTION, {})) {
-        const key = (record as { remoteDevicePubkey?: unknown }).remoteDevicePubkey
-        if (typeof key === 'string') keys.push(key)
-      }
-      for (const remoteDevicePubkey of keys) await db.delete(COLLECTION, { remoteDevicePubkey })
-      await db.flush()
-    })
-  }
-
-  setBlocked(pubkeyHex: string, blocked: boolean): Promise<RememberedPeer | null> {
-    return this.patch(pubkeyHex, { blocked })
-  }
-
   rename(pubkeyHex: string, displayName: string): Promise<RememberedPeer | null> {
     const trimmed = displayName.trim()
     if (trimmed.length === 0) {
       throw new Error('RememberedPeerStore: displayName must not be empty')
     }
     return this.patch(pubkeyHex, { displayName: trimmed })
-  }
-
-  setMine(pubkeyHex: string, isMine: boolean): Promise<RememberedPeer | null> {
-    return this.patch(pubkeyHex, { isMine })
-  }
-
-  setAutoAccept(pubkeyHex: string, autoAccept: boolean): Promise<RememberedPeer | null> {
-    return this.patch(pubkeyHex, { autoAccept })
   }
 
   touch(pubkeyHex: string, lastSeenAt: number): Promise<RememberedPeer | null> {

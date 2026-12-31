@@ -4,7 +4,7 @@ import { useTheme } from '../../theme'
 import { LiquidProgress } from '../LiquidProgress'
 import { styles } from './styles'
 
-export interface TransferStat {
+interface TransferStat {
   key: string
   label: string
   value: string

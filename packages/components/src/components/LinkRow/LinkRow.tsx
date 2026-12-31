@@ -7,8 +7,8 @@ import { FileKindIcon, getFileKind } from './fileKinds'
 import { styles } from './styles'
 import { formatFileSize } from '@bitdrop/domain'
 
-export type LinkRowStatusTone = 'muted' | 'active' | 'success'
-export type LinkRowProgressState = 'waiting' | 'uploading' | 'completed'
+type LinkRowStatusTone = 'muted' | 'active' | 'success'
+type LinkRowProgressState = 'waiting' | 'uploading' | 'completed'
 
 export interface LinkRowStatus {
   label: string

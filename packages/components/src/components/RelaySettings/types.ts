@@ -8,7 +8,7 @@ import type {
   RelayTestState
 } from '@bitdrop/domain'
 
-export interface RelaySettingsFormState {
+interface RelaySettingsFormState {
   selected: RelayMode
   applied: CustomRelayInput | null
   fallback: boolean

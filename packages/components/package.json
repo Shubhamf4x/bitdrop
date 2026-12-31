@@ -1,6 +1,6 @@
 {
   "name": "@bitdrop/components",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "private": true,
   "type": "module",
   "description": "Shared Bitdrop UI theme and React Strict DOM setup",
@@ -71,7 +71,7 @@
     }
   },
   "dependencies": {
-    "@bitdrop/domain": "1.4.4",
+    "@bitdrop/domain": "1.4.5",
     "react-strict-dom": "^0.0.55"
   },
   "devDependencies": {

@@ -66,8 +66,6 @@ export function registerIpcHandlers(
 
   ipcMain.handle('pear:startWorker', () => runtime.startWorker())
 
-  ipcMain.handle('pear:disconnectWorker', () => runtime.disconnectWorker())
-
   ipcMain.handle('app:pickFiles', async (evt, mode?: PickMode) => {
     const parentWindow = BrowserWindow.fromWebContents(evt.sender) ?? undefined
     const dialogOptions: OpenDialogOptions = { properties: PICK_PROPERTIES[mode ?? 'combined'] }

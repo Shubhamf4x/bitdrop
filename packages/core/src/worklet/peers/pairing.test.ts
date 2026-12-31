@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import b4a from 'b4a'
 import crypto from 'hypercore-crypto'
 import { buildPairingInfo, computePendingPairing, verifyPairingInfo } from './pairing'
-import { deriveRendezvousTopic, HANDSHAKE_HASH_LEN } from './rendezvous'
+import { deriveRendezvousTopic } from './rendezvous'
 import type { DeviceIdentity } from '../identity/device-identity-store'
 
 function makeIdentity(overrides: Partial<DeviceIdentity> = {}): DeviceIdentity {
@@ -20,7 +20,7 @@ function makeIdentity(overrides: Partial<DeviceIdentity> = {}): DeviceIdentity {
 describe('buildPairingInfo', () => {
   it('serializes the device identity into a wire-safe card', () => {
     const id = makeIdentity()
-    const handshakeHash = crypto.randomBytes(HANDSHAKE_HASH_LEN)
+    const handshakeHash = crypto.randomBytes(64)
     const info = buildPairingInfo(id, handshakeHash, { canBackground: false })
     expect(info.type).toBe('pairing-info')
     expect(info.devicePubkey).toBe(b4a.toString(id.publicKey, 'hex'))
@@ -33,7 +33,7 @@ describe('buildPairingInfo', () => {
 
 describe('verifyPairingInfo', () => {
   const id = makeIdentity()
-  const handshakeHash = crypto.randomBytes(HANDSHAKE_HASH_LEN)
+  const handshakeHash = crypto.randomBytes(64)
   const info = buildPairingInfo(id, handshakeHash, { canBackground: false })
 
   it('accepts a signature made for this handshake', () => {
@@ -41,7 +41,7 @@ describe('verifyPairingInfo', () => {
   })
 
   it('rejects a signature from a different handshake (no replay)', () => {
-    const otherHandshake = crypto.randomBytes(HANDSHAKE_HASH_LEN)
+    const otherHandshake = crypto.randomBytes(64)
     expect(verifyPairingInfo(info, otherHandshake)).toBe(false)
   })
 
@@ -55,7 +55,7 @@ describe('verifyPairingInfo', () => {
 describe('computePendingPairing', () => {
   const local = makeIdentity()
   const remote = makeIdentity({ displayName: "Denis's iPhone", deviceType: 'phone' })
-  const handshakeHash = crypto.randomBytes(HANDSHAKE_HASH_LEN)
+  const handshakeHash = crypto.randomBytes(64)
   const remoteInfo = buildPairingInfo(remote, handshakeHash, { canBackground: true })
 
   it('carries the remote advertised info through', () => {

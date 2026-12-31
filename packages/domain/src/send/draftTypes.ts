@@ -10,7 +10,7 @@ export interface SelectedFile {
 
 export type SendComposeMode = 'files' | 'text'
 
-export type SenderUploadStatus = 'waiting' | 'uploading' | 'completed'
+type SenderUploadStatus = 'waiting' | 'uploading' | 'completed'
 
 export interface SenderUploadItem extends SelectedFile {
   status: SenderUploadStatus

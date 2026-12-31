@@ -44,7 +44,7 @@ interface TabsContextValue {
   value: string
 }
 
-export type TabsSize = 'sm' | 'md'
+type TabsSize = 'sm' | 'md'
 
 const TabsContext = createContext<TabsContextValue | null>(null)
 
@@ -66,11 +66,6 @@ export interface TabsTriggerProps extends Omit<
 > {
   children: ReactNode
   onClick?: ButtonElementProps['onClick']
-  value: string
-}
-
-export interface TabsContentProps extends Omit<DivElementProps, 'style'> {
-  children: ReactNode
   value: string
 }
 
@@ -306,28 +301,5 @@ export function TabsTrigger({ children, onClick, value, ...props }: TabsTriggerP
         {children}
       </html.span>
     </html.button>
-  )
-}
-
-export function TabsContent({ children, value, ...props }: TabsContentProps) {
-  const context = useTabsContext('TabsContent')
-  const triggerId = `${context.baseId}-trigger-${sanitizeValue(value)}`
-  const panelId = `${context.baseId}-panel-${sanitizeValue(value)}`
-
-  if (context.value !== value) {
-    return null
-  }
-
-  return (
-    <html.div
-      {...props}
-      aria-labelledby={triggerId}
-      id={panelId}
-      role='tabpanel'
-      style={styles.content}
-      tabIndex={0}
-    >
-      {children}
-    </html.div>
   )
 }

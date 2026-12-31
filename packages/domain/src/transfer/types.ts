@@ -18,7 +18,7 @@ import type { ConnectedPeer, PeerDownloadEvent } from '../send/shareModel'
 import type { SelectedFile, SenderUploadItem } from '../send/draftTypes'
 import type { SendDraftPhase } from '../send/pageUi'
 
-export type { ConnectReason, ConnectStage, TransferRole }
+export type { ConnectReason, TransferRole }
 export { TRANSFER_ERROR_CODES }
 export type { TransferErrorCode }
 
@@ -26,7 +26,7 @@ export type ConnectionState = 'disconnected' | 'joining' | 'joined' | 'peer-conn
 
 export type TransferConnectionType = 'direct' | 'relay' | 'own-relay'
 
-export type PeerPairStatus = 'requested' | 'paired'
+type PeerPairStatus = 'requested' | 'paired'
 
 export interface IncomingPairRequest {
   transferId: string
@@ -45,14 +45,14 @@ export interface IncomingInvite {
   totalSize?: number
 }
 
-export interface InviteResponse {
+interface InviteResponse {
   remoteDevicePubkey: string
   topic: string
   response: 'declined'
   receivedAt: number
 }
 
-export interface RememberState {
+interface RememberState {
   pairStatus: Record<string, PeerPairStatus>
   peerDisplayNames: Record<string, string>
   incomingRequest: IncomingPairRequest | null

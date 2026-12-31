@@ -50,11 +50,6 @@ export interface ReadyEvent {
   type: 'ready'
 }
 
-interface TopicEvent {
-  type: 'topic'
-  key: string
-}
-
 export interface StatusEvent {
   type: 'status'
   state: TransferStatus
@@ -76,7 +71,6 @@ export interface StatusEvent {
   connectionType?: 'direct' | 'relay' | 'own-relay'
   connectStage?: ConnectStage
   connectReason?: ConnectReason | null
-  client?: 'web'
 }
 
 export interface RoleEvent {
@@ -135,7 +129,6 @@ export interface PairingPeerConnectedEvent {
 
 export type TransferIPCMessage =
   | ReadyEvent
-  | TopicEvent
   | StatusEvent
   | RoleEvent
   | ErrorEvent

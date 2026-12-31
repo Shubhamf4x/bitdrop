@@ -47,8 +47,7 @@
         "pear-runtime-updater",
         "@electron-forge/maker-dmg",
         "@electron-forge/maker-squirrel",
-        "@electron-forge/maker-zip",
-        "app-builder-lib"
+        "@electron-forge/maker-zip"
       ],
       "ignoreBinaries": ["electron-builder.mac.json", "electron-builder.linux.json"]
     },

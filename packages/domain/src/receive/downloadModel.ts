@@ -14,7 +14,7 @@ import {
   type TransferRate
 } from '../transfer/rate'
 
-export type DownloadStatus = 'idle' | 'downloading' | 'completed' | 'failed'
+type DownloadStatus = 'idle' | 'downloading' | 'completed' | 'failed'
 
 export type SaveDestination = 'filesystem' | 'photos' | 'downloads'
 
@@ -40,7 +40,7 @@ export function isAutoResumable(state: DownloadItemState | undefined): boolean {
   return state?.pausedByUser !== true && state?.retriesExhausted !== true
 }
 
-export type DownloadRowStatusTone = 'muted' | 'active' | 'success'
+type DownloadRowStatusTone = 'muted' | 'active' | 'success'
 
 export interface DownloadRowDisplay {
   description: string | undefined
@@ -204,7 +204,7 @@ export function getDownloadRowDisplay(
   }
 }
 
-export function getDownloadStatusKey(row: DownloadRowDisplay): string | null {
+function getDownloadStatusKey(row: DownloadRowDisplay): string | null {
   switch (row.status.kind) {
     case 'saved':
       return 'receive:status.saved'
@@ -478,7 +478,7 @@ export interface ReceiveFileRow {
   offer: FileOffer
 }
 
-export interface ReceiveFolderRow {
+interface ReceiveFolderRow {
   kind: 'folder'
   name: string
   offers: FileOffer[]

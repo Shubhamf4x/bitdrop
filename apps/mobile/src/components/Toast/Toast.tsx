@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Animated, Easing, Platform } from 'react-native'
 import { ToastIos } from './ToastIos'
 import { ToastAndroid } from './ToastAndroid'

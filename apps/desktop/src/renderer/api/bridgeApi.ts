@@ -37,9 +37,6 @@ export const bridgeApi = {
   startP2P() {
     return requireBridge().startP2P()
   },
-  disconnectP2P() {
-    return requireBridge().disconnectP2P()
-  },
   onTransferEvent(cb: (message: RendererTransferEvent) => void) {
     return requireBridge().onTransferEvent(cb)
   },

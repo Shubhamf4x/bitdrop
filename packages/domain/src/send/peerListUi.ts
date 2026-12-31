@@ -2,7 +2,7 @@ import type { ConnectedPeer, PeerDownloadEvent, PeerListStatus, PeerStatusData }
 import { derivePeerStatus } from './shareModel'
 import type { TransferProgress } from '../transfer/rate'
 
-export type PeerListEntryDetail =
+type PeerListEntryDetail =
   | { type: 'failed-file'; fileName: string }
   | { type: 'completed-files'; count: number }
   | { type: 'completed-done'; count: number }

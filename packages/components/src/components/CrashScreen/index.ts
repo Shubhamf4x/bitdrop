@@ -1,1 +1,1 @@
-export { CrashScreen, type CrashScreenProps } from './CrashScreen'
+export { CrashScreen } from './CrashScreen'

@@ -1,1 +1,1 @@
-export { LiquidProgress, type LiquidProgressProps } from './LiquidProgress'
+export { LiquidProgress } from './LiquidProgress'

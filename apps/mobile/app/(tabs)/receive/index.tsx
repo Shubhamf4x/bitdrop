@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Button } from '@bitdrop/components'
 import { QrCodeIcon } from '@bitdrop/components/icons'
 import { useTranslation } from '@bitdrop/locales'

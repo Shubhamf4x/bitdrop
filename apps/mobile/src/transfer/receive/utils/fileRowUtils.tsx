@@ -1,4 +1,3 @@
-import React from 'react'
 import { Platform, Pressable, StyleSheet } from 'react-native'
 import { getFileKind, useTheme } from '@bitdrop/components'
 import { formatFileSize, type DownloadItemState } from '@bitdrop/domain'

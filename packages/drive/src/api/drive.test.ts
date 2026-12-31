@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest'
 import { mkdtemp, writeFile, readFile, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { sendFile, receiveFile, Drive } from './drive'
+import { sendFile, receiveFile } from './drive'
 import { createChannelPair } from '../../test/support'
 
 let dir: string | null = null
@@ -73,24 +73,5 @@ describe('sendFile / receiveFile end-to-end', () => {
 
     expect(savedTo).toBe(dstPath)
     expect(Buffer.from(await readFile(dstPath)).equals(Buffer.from(input))).toBe(true)
-  })
-})
-
-describe('Drive (rooted helper)', () => {
-  it('receives by name under the configured root', async () => {
-    dir = await mkdtemp(join(tmpdir(), 'drive-'))
-    const srcPath = join(dir, 'source.bin')
-    const input = new Uint8Array(200 * 1024).map((_, i) => (i * 17 + 3) & 0xff)
-    await writeFile(srcPath, input)
-
-    const drive = new Drive(dir)
-    const [senderChannel, receiverChannel] = createChannelPair()
-    const [savedTo] = await Promise.all([
-      drive.receive('received.bin', receiverChannel),
-      drive.send(srcPath, senderChannel)
-    ])
-
-    expect(savedTo).toBe(join(dir, 'received.bin'))
-    expect(Buffer.from(await readFile(savedTo)).equals(Buffer.from(input))).toBe(true)
   })
 })
