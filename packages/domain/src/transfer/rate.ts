@@ -1,5 +1,6 @@
 const WINDOW_MS = 6000
 const MIN_SPAN_MS = 750
+export const OVERALL_RATE_KEY = 'overall'
 const MAX_ETA_SECONDS = 24 * 60 * 60
 
 export interface RateSample {
@@ -19,7 +20,17 @@ export interface TransferProgress {
 
 export function toProgressPercent(bytesTransferred: number, totalBytes: number): number {
   if (totalBytes <= 0) return 0
-  return Math.max(0, Math.min(100, Math.round((bytesTransferred / totalBytes) * 100)))
+  if (bytesTransferred >= totalBytes) return 100
+  return Math.max(0, Math.min(99, Math.round((bytesTransferred / totalBytes) * 100)))
+}
+
+export function keepRecentSamples(
+  samples: Record<string, RateSample[]>,
+  now: number
+): Record<string, RateSample[]> {
+  return Object.fromEntries(
+    Object.entries(samples).filter(([, list]) => (list.at(-1)?.at ?? 0) >= now - WINDOW_MS)
+  )
 }
 
 export function pushRateSample(samples: RateSample[], bytes: number, at: number): RateSample[] {

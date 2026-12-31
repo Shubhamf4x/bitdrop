@@ -1,6 +1,7 @@
 import type { ChunkReader, DriveChannel, ControlMessage } from './types'
 import { selectChunkSize, chunkCount, chunkRange } from './chunker'
 import { PEER_SILENCE_TIMEOUT_MS, PROGRESS_STEP_BYTES } from './constants'
+import { SOURCE_CHANGED_REASON } from './errors'
 import { Timeout } from './timeout'
 
 interface CancelOptions {
@@ -13,6 +14,7 @@ export interface SenderOptions {
   highWaterMark?: number
   ackTimeoutMs?: number
   progressStepBytes?: number
+  isUnchanged?: () => Promise<boolean>
   onProgress?: (sentBytes: number, totalBytes: number) => void
 }
 
@@ -60,6 +62,7 @@ export class SenderSession {
     this.started = true
 
     try {
+      if (!(await this.sourceIsUnchanged())) throw new Error(SOURCE_CHANGED_REASON)
       this.size = await this.reader.size()
       this.chunkSize = selectChunkSize(this.size)
       this.totalChunks = chunkCount(this.size, this.chunkSize)
@@ -79,6 +82,10 @@ export class SenderSession {
     }
 
     return this.done
+  }
+
+  private async sourceIsUnchanged(): Promise<boolean> {
+    return (await this.opts.isUnchanged?.()) ?? true
   }
 
   private onMessage(message: ControlMessage): void {
@@ -146,6 +153,7 @@ export class SenderSession {
         }
       }
 
+      if (!(await this.sourceIsUnchanged())) throw new Error(SOURCE_CHANGED_REASON)
       if (this.settled) return
       this.channel.send({
         type: 'complete',
@@ -193,7 +201,11 @@ export class SenderSession {
     this.ackTimeout.stop()
     if (notifyPeer) {
       try {
-        this.channel.send({ type: 'cancel', transferId: this.opts.transferId })
+        this.channel.send({
+          type: 'cancel',
+          transferId: this.opts.transferId,
+          ...(err.message === SOURCE_CHANGED_REASON ? { reason: SOURCE_CHANGED_REASON } : {})
+        })
       } catch {}
     }
     this.settle.reject(err)

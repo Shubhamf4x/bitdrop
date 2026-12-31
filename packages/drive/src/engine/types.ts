@@ -21,7 +21,7 @@ export interface DriveChannel {
   send(message: ControlMessage): void
   sendChunk(header: ChunkHeader, data: Uint8Array): void
   onMessage(handler: (message: ControlMessage) => void): void
-  onChunk(handler: (header: ChunkHeader, data: Uint8Array) => void): void
+  onChunk(handler: (header: ChunkHeader, data: Uint8Array) => void | Promise<void>): void
   bufferedAmount(): number
   whenWritable?(): Promise<void>
   pace?(bytes: number): Promise<void>

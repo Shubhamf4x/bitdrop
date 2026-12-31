@@ -1,12 +1,19 @@
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { createHash, randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import Hyperswarm, { type NoiseKeyPair } from 'hyperswarm'
+import b4a from 'b4a'
+import crypto from 'hypercore-crypto'
 import createTestnet from 'hyperdht/testnet'
 import { GroupService } from './group-service'
+import { signRecord, type SignedRecord } from './records'
 import type { GroupEvent, GroupFileView, GroupView } from './types'
+
+interface FloodTarget {
+  authedSessions(): { send(message: { t: 'records'; records: SignedRecord[] }): void }[]
+}
 
 const WAIT_MS = 20_000
 
@@ -371,5 +378,54 @@ describe('GroupService', { timeout: 60_000 }, () => {
     })
     await ben.service.resume()
     await fileOf(ben)
+  })
+  it('survives one member flooding the group with fake people', async () => {
+    const [ana, ben, bad] = [person('Ana'), person('Ben'), person('Bad')]
+    await join(ana, ben, bad)
+    const { id: groupId } = await ana.group()
+    const groups = (bad.service as unknown as { groups: Map<string, FloodTarget> }).groups
+    const fakes = Array.from({ length: 1_500 }, () => {
+      const keyPair = crypto.keyPair()
+      const signer = b4a.toString(keyPair.publicKey, 'hex')
+      return signRecord(
+        groupId,
+        { kind: 'member', signer, name: 'Ana', deviceType: 'phone', left: false, at: Date.now() },
+        keyPair
+      ).signed
+    })
+    for (const session of groups.get(groupId)!.authedSessions()) {
+      for (let i = 0; i < fakes.length; i += 100) {
+        session.send({ t: 'records', records: fakes.slice(i, i + 100) })
+      }
+    }
+    await until(async () => (await ana.group()).members.length > 100, 'the flood')
+    await new Promise((resolve) => setTimeout(resolve, 500))
+    expect((await ana.group()).members.length).toBeLessThanOrEqual(500)
+
+    const badKey = (await ana.group()).members.find((m) => m.name === 'Bad')!.key
+    await ana.service.groupRemoveMember({ groupId, memberKey: badKey })
+    await until(async () => (await bad.group()).status === 'removed', 'Bad to be told')
+    await everyoneSees(2, ana, ben)
+    for (const one of [ana, ben]) {
+      expect((await one.group()).members.map((m) => m.name).sort()).toEqual(['Ana', 'Ben'])
+    }
+    const cleo = person('Cleo')
+    await cleo.service.groupJoin({ link: (await ana.group()).link, memberName: 'Cleo' })
+    await everyoneSees(3, ana, ben, cleo)
+  })
+
+  it('marks people who use the same name and renames after the clock moved back', async () => {
+    const [ana, ben] = [person('Ana'), person('Ben')]
+    const { link, id: groupId } = await ana.service.groupCreate({ name: 'Trip', memberName: 'Ana' })
+    await ben.service.groupJoin({ link, memberName: 'ana' })
+    await everyoneSees(2, ana, ben)
+    const names = (await ana.group()).members.map((m) => m.name)
+    expect(names[0]).toBe('Ana')
+    expect(names[1]).toMatch(/^ana #[0-9a-f]{4}$/)
+
+    const now = vi.spyOn(Date, 'now').mockReturnValue(Date.now() - 86_400_000)
+    await ana.service.groupRename({ groupId, name: 'Holiday' })
+    now.mockRestore()
+    expect((await ana.group()).name).toBe('Holiday')
   })
 })

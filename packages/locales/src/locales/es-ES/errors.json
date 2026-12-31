@@ -18,6 +18,7 @@
     "directBlocked": "Se ha encontrado al remitente, pero tus redes han bloqueado la conexión. Desactivar la VPN o cambiar de red, por ejemplo a datos móviles, suele ayudar.",
     "relayOff": "Se ha encontrado al remitente, pero tus redes bloquean las conexiones directas y el relé está desactivado. Activa el relé y vuelve a intentarlo.",
     "transferFailed": "La transferencia ha fallado. Inténtalo de nuevo.",
-    "downloadFailed": "La descarga ha fallado. Inténtalo de nuevo."
+    "downloadFailed": "La descarga ha fallado. Inténtalo de nuevo.",
+    "filesUnreadable": "No se han podido leer algunos archivos. Puede que se hayan movido o eliminado."
   }
 }

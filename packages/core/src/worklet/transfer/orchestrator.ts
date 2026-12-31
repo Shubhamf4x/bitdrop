@@ -46,7 +46,13 @@ import {
   type TransferStart
 } from './control-channel'
 import { MAX_FILES_PER_TRANSFER } from './control-validation'
-import { TOPIC_AUTH_VERSION, topicProof, type TopicAuthRole } from './topic-auth'
+import {
+  hostProof,
+  isHostProof,
+  TOPIC_AUTH_VERSION,
+  topicProof,
+  type TopicAuthRole
+} from './topic-auth'
 import {
   createDownloadCompleteMessage,
   createDownloadFailedMessage,
@@ -118,8 +124,10 @@ const SESSION_END_FLUSH_MS = 150
 export class TransferOrchestrator implements SessionRPC {
   private readonly emitIPC: (message: TransferIPCMessage | PeerControlMessage) => void
   private readonly sender = new TransferSender()
-  private readonly receiver = new TransferReceiver()
+  private readonly receiver: TransferReceiver
   private readonly offerPeers = new Map<string, string>()
+  private offeringPeer: string | null = null
+  private hostProven = false
 
   private readonly swarm: TransferSwarm
 
@@ -150,6 +158,8 @@ export class TransferOrchestrator implements SessionRPC {
     identityDefaults: DeviceIdentityDefaults = {}
   ) {
     this.emitIPC = emitIPC
+    this.receiver = new TransferReceiver(`${identityRoot}/downloads.json`)
+    void this.receiver.cleanUp()
     this.deviceIdentityStore = new DeviceIdentityStore(identityRoot, identityDefaults)
     this.rememberedStore = new RememberedPeerStore(identityRoot)
     const identityStore = new PeerIdentityStore(identityRoot)
@@ -159,9 +169,9 @@ export class TransferOrchestrator implements SessionRPC {
           if (this.suspended) return
           this.onPeerConnected(session)
         },
-        onPeerDisconnected: (peerKey, count) => {
+        onPeerDisconnected: (peerKey) => {
           if (this.suspended) return
-          this.onPeerDisconnected(peerKey, count)
+          this.onPeerDisconnected(peerKey)
         },
         onControlMessage: (message, session) => {
           if (this.suspended) return
@@ -180,7 +190,7 @@ export class TransferOrchestrator implements SessionRPC {
           this.sendStatus('connect-progress', { connectStage: stage, connectReason: reason })
         }
       },
-      { identityStore, drive: true }
+      { identityStore, drive: true, isConnected: () => this.authedPeers.size > 0 }
     )
     this.discovery = new DiscoveryCoordinator({
       deviceIdentityStore: this.deviceIdentityStore,
@@ -226,20 +236,26 @@ export class TransferOrchestrator implements SessionRPC {
     return this.pairing.join(topic)
   }
 
+  async stopPairing(): Promise<void> {
+    this.pairing.stop()
+  }
+
   private onPeerConnected(session: PeerSession): void {
-    this.sendStatus('peer-connected', { peer: session.peerKey, peers: this.swarm.peerCount })
     this.recognition.onPeerConnected(session.peerKey)
-    if (!this.role) return
+    this.challenge(session)
+  }
+
+  private challenge(session: PeerSession): void {
+    if (!this.role || this.pendingNonce.has(session.peerKey)) return
+    if (this.authedPeers.has(session.peerKey)) return
     const nonce = crypto.randomBytes(32).toString('hex')
     this.pendingNonce.set(session.peerKey, nonce)
     session.controlChannel.send({ type: 'challenge', nonce, authVersion: TOPIC_AUTH_VERSION })
-    if (this.role !== 'sender') return
     this.authTimers.set(
       session.peerKey,
       setTimeout(() => {
         this.authTimers.delete(session.peerKey)
-        if (this.authedPeers.has(session.peerKey)) return
-        this.sendStatus('peer-unauthenticated', { peer: session.peerKey })
+        if (!this.authedPeers.has(session.peerKey)) session.socket.destroy()
       }, AUTH_TIMEOUT_MS)
     )
   }
@@ -298,7 +314,8 @@ export class TransferOrchestrator implements SessionRPC {
     return this.discovery.respondToInvite(input.remoteDevicePubkey, input.topic, input.response)
   }
 
-  private onPeerDisconnected(peerKey: string | null, remainingCount: number): void {
+  private onPeerDisconnected(peerKey: string | null): void {
+    const wasConnected = peerKey !== null && this.authedPeers.has(peerKey)
     if (peerKey) {
       this.pendingNonce.delete(peerKey)
       this.pendingServes.delete(peerKey)
@@ -306,9 +323,11 @@ export class TransferOrchestrator implements SessionRPC {
       this.clearAuthTimer(peerKey)
       this.recognition.onPeerDisconnected(peerKey)
       this.remember.onPeerDisconnected(peerKey)
-      this.sendStatus('peer-disconnected', { peer: peerKey, peers: remainingCount })
     }
-    this.sendStatus(remainingCount > 0 ? 'peer-connected' : 'joined', { peers: remainingCount })
+    if (!wasConnected) return
+    const peers = this.authedPeers.size
+    this.sendStatus('peer-disconnected', { peer: peerKey, peers })
+    this.sendStatus(peers > 0 ? 'peer-connected' : 'joined', { peers })
   }
 
   private onControlMessage(message: PeerControlMessage, session: PeerSession): void {
@@ -347,14 +366,8 @@ export class TransferOrchestrator implements SessionRPC {
         console.warn(`TransferOrchestrator: dropping ${message.type} from unauthenticated peer`)
         return
       }
-      if (message.type === 'transfer-ready') {
-        this.offerPeers.set(message.transferId, session.peerKey)
-      }
-      this.emitIPC(
-        message.type === 'transfer-ready'
-          ? { ...message, files: message.files.map(withCleanName), peer: session.peerKey }
-          : message
-      )
+      if (message.type === 'transfer-ready') this.acceptOffer(message, session)
+      else if (this.mayOffer(session)) this.emitIPC(message)
       return
     }
 
@@ -384,6 +397,41 @@ export class TransferOrchestrator implements SessionRPC {
     }
   }
 
+  private mayOffer(session: PeerSession): boolean {
+    const current = this.offeringPeer
+    if (current === null || current === session.peerKey) return true
+    return !this.hostProven && !this.authedPeers.has(current)
+  }
+
+  private acceptOffer(message: TransferReady, session: PeerSession): void {
+    const { transferId, files } = message
+    const proven =
+      message.hostProof !== undefined &&
+      session.handshakeHash !== null &&
+      this.currentTopic !== null &&
+      isHostProof(message.hostProof, session.handshakeHash, this.currentTopic)
+    if (!proven && !this.mayOffer(session)) {
+      console.warn('TransferOrchestrator: ignoring offers from a second sender')
+      return
+    }
+
+    const replacesOffers = proven && !this.hostProven && this.offeringPeer !== null
+    if (replacesOffers) {
+      for (const fileId of this.receiver.activeDownloadIds()) this.receiver.pause(fileId)
+      this.offerPeers.clear()
+    }
+    if (proven) this.hostProven = true
+    this.offeringPeer = session.peerKey
+    this.offerPeers.set(transferId, session.peerKey)
+    this.emitIPC({
+      type: 'transfer-ready',
+      transferId,
+      files: files.map(withCleanName),
+      peer: session.peerKey,
+      ...(replacesOffers ? { replacesOffers } : {})
+    })
+  }
+
   private serve(message: DownloadRequest, session: PeerSession): void {
     if (!this.authedPeers.has(session.peerKey)) {
       if (!this.pendingNonce.has(session.peerKey)) {
@@ -402,7 +450,9 @@ export class TransferOrchestrator implements SessionRPC {
     this.forwardPeerDownloadStatus('peer-download-started', message, session)
     if (!session.drive) return
     session.drive
-      .serve(message.fileId, message.fileName, this.sender.localPath(message.fileId))
+      .serve(message.fileId, message.fileName, this.sender.localPath(message.fileId), () =>
+        this.sender.isUnchanged(message.fileId)
+      )
       .catch((err) =>
         console.warn(
           'TransferOrchestrator: drive send stopped',
@@ -461,6 +511,12 @@ export class TransferOrchestrator implements SessionRPC {
     this.pendingServes.clear()
   }
 
+  private forgetOffers(): void {
+    this.offerPeers.clear()
+    this.offeringPeer = null
+    this.hostProven = false
+  }
+
   private onDownloadStart(event: DownloadLifecycleEvent): void {
     this.sendStatus('downloading', createDownloadStartEvent(event))
     this.sendToAuthed(createDownloadRequestMessage(event))
@@ -516,7 +572,7 @@ export class TransferOrchestrator implements SessionRPC {
     }
     if (this.currentTopic === topic) {
       await this.swarm.join(topic)
-      this.sendStatus('joined', { peers: this.swarm.peerCount })
+      this.sendStatus('joined', { peers: this.authedPeers.size })
       return { state: 'joined' }
     }
     if (this.currentTopic) {
@@ -525,14 +581,15 @@ export class TransferOrchestrator implements SessionRPC {
 
     this.setRole('receiver')
     this.sendStatus('joining')
+    this.currentTopic = topic
     try {
       await this.swarm.join(topic)
     } catch (err) {
+      this.currentTopic = null
       this.setRole(null)
       this.sendStatus('disconnected')
       throw err
     }
-    this.currentTopic = topic
     this.sendStatus('joined')
     return { state: 'joined' }
   }
@@ -555,15 +612,16 @@ export class TransferOrchestrator implements SessionRPC {
       const fileRequests = requests.filter((r) => r.kind !== 'text')
       const textRequests = requests.filter((r) => r.kind === 'text')
 
-      const { files, totalBytes, errors } = await this.sender.scanFiles(fileRequests)
+      const { files, totalBytes, errors, failedPaths } = await this.sender.scanFiles(fileRequests)
       for (const error of errors) this.sendError(error)
 
       if (files.length === 0 && textRequests.length === 0) {
         this.sendError('No valid items were selected to share.')
-        return { acceptedFiles: 0 }
+        return { acceptedFiles: 0, failedPaths }
       }
 
       this.setRole('sender')
+      for (const session of this.swarm.sessions) this.challenge(session)
 
       const transferId = createTransferId()
       this.activeTransfer = {
@@ -592,7 +650,7 @@ export class TransferOrchestrator implements SessionRPC {
       this.activeTransferReady = { type: 'transfer-ready', transferId, files: offers }
       for (const session of this.swarm.sessions) this.offerTo(session)
 
-      return { acceptedFiles: offers.length }
+      return { acceptedFiles: offers.length, failedPaths }
     } catch (err) {
       this.activeTransfer = null
       this.activeTransferReady = null
@@ -612,10 +670,14 @@ export class TransferOrchestrator implements SessionRPC {
     })
   }
 
-  private expectedProof(message: TopicAuth, nonce: string, session: PeerSession): string | null {
+  private expectedProof(
+    message: TopicAuth,
+    nonce: string,
+    session: PeerSession,
+    prover: TopicAuthRole
+  ): string | null {
     if (!this.currentTopic || !session.handshakeHash) return null
     if (message.authVersion !== TOPIC_AUTH_VERSION) return null
-    const prover: TopicAuthRole = this.role === 'sender' ? 'receiver' : 'sender'
     return topicProof(this.currentTopic, nonce, session.handshakeHash, prover)
   }
 
@@ -623,30 +685,33 @@ export class TransferOrchestrator implements SessionRPC {
     if (!this.role) return
     const nonce = this.pendingNonce.get(session.peerKey)
     if (!nonce) return
-    const expected = this.expectedProof(message, nonce, session)
-    if (!expected) return
+    const prover: TopicAuthRole = this.role === 'sender' ? 'receiver' : 'sender'
+    const expected = this.expectedProof(message, nonce, session, prover)
+    if (!expected) {
+      if (this.role === 'sender') this.sendStatus('peer-unauthenticated', { peer: session.peerKey })
+      return
+    }
     if (message.proof !== expected) {
-      if (this.role === 'receiver') return
-      console.warn('TransferOrchestrator: peer failed topic auth', session.peerKey)
       this.clearAuthTimer(session.peerKey)
-      session.socket.destroy()
+      if (message.proof === this.expectedProof(message, nonce, session, this.role)) return
+      console.warn('TransferOrchestrator: peer failed topic auth', session.peerKey)
+      if (session.refuse) session.refuse()
+      else session.socket.destroy()
       return
     }
 
     this.pendingNonce.delete(session.peerKey)
-    if (this.role === 'receiver') {
-      this.authedPeers.add(session.peerKey)
-      return
-    }
     this.clearAuthTimer(session.peerKey)
+    if (this.authedPeers.has(session.peerKey)) return
+    this.authedPeers.add(session.peerKey)
+    this.sendStatus('peer-connected', { peer: session.peerKey, peers: this.authedPeers.size })
+    if (this.role === 'receiver') return
 
     this.sendStatus('peer-authenticated', { peer: session.peerKey })
     this.releaseOffers(session)
   }
 
   private releaseOffers(session: PeerSession): void {
-    if (this.authedPeers.has(session.peerKey)) return
-    this.authedPeers.add(session.peerKey)
     if (this.activeTransfer) session.controlChannel.send(this.activeTransfer)
     this.offerTo(session)
 
@@ -657,7 +722,14 @@ export class TransferOrchestrator implements SessionRPC {
 
   private offerTo(session: PeerSession): void {
     if (!this.authedPeers.has(session.peerKey)) return
-    if (this.activeTransferReady) session.controlChannel.send(this.activeTransferReady)
+    if (!this.activeTransferReady) return
+    const hostSecretKey = this.swarm.hostSecretKey
+    session.controlChannel.send({
+      ...this.activeTransferReady,
+      ...(hostSecretKey && session.handshakeHash
+        ? { hostProof: hostProof(session.handshakeHash, hostSecretKey) }
+        : {})
+    })
   }
 
   async downloadFiles(files: DownloadFileRequest[]): Promise<DownloadFilesReply> {
@@ -724,7 +796,7 @@ export class TransferOrchestrator implements SessionRPC {
       this.activeTransfer = null
       this.activeTransferReady = null
       this.currentTopic = null
-      this.offerPeers.clear()
+      this.forgetOffers()
       this.resetPeerAuth()
       this.interruptedDownloads = []
 
@@ -746,7 +818,7 @@ export class TransferOrchestrator implements SessionRPC {
     this.recognition.reset()
     this.remember.reset()
     this.currentTopic = null
-    this.offerPeers.clear()
+    this.forgetOffers()
     this.resetPeerAuth()
     this.interruptedDownloads = []
     await this.swarm.endSession()
@@ -780,6 +852,8 @@ export class TransferOrchestrator implements SessionRPC {
       this.suspended = true
       this.interruptedDownloads = this.receiver.activeDownloadIds()
       this.abortInFlight()
+      for (const peer of this.authedPeers) this.sendStatus('peer-disconnected', { peer, peers: 0 })
+      this.resetPeerAuth()
       this.recognition.reset()
       this.remember.reset()
 
@@ -807,7 +881,7 @@ export class TransferOrchestrator implements SessionRPC {
 
       if (!this.currentTopic) return
 
-      this.sendStatus('joined', { peers: this.swarm.peerCount })
+      this.sendStatus('joined', { peers: this.authedPeers.size })
 
       try {
         await this.swarm.join(this.currentTopic)

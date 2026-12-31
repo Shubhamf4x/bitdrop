@@ -18,6 +18,7 @@
     "directBlocked": "Expéditeur trouvé, mais vos réseaux ont bloqué la connexion. Désactiver un VPN ou changer de réseau, par exemple pour les données mobiles, aide généralement.",
     "relayOff": "Expéditeur trouvé, mais vos réseaux bloquent les connexions directes et le relais est désactivé. Activez le relais, puis réessayez.",
     "transferFailed": "Le transfert a échoué. Réessayez.",
-    "downloadFailed": "Le téléchargement a échoué. Réessayez."
+    "downloadFailed": "Le téléchargement a échoué. Réessayez.",
+    "filesUnreadable": "Certains fichiers n’ont pas pu être lus. Ils ont peut-être été déplacés ou supprimés."
   }
 }

@@ -86,6 +86,7 @@ if (squirrelStartup) {
 
     app.whenReady().then(async () => {
       await systemTray.initialize()
+      takeDeepLinkArg(cliArgs)
       takeFileArgs(cliArgs)
       showOrCreateMainWindow(() => systemTray.shouldHideOnClose()).catch((err) => {
         console.error('Failed to create window:', err)

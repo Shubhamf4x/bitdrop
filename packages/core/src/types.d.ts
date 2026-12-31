@@ -48,6 +48,7 @@ declare module 'hyperswarm' {
   }
   export interface PeerInfo {
     publicKey: Uint8Array
+    ban(banned: boolean): void
   }
   export interface PeerSocket {
     handshakeHash: Uint8Array | null
@@ -55,6 +56,8 @@ declare module 'hyperswarm' {
     on(event: 'drain', cb: () => void): this
     off(event: 'drain', cb: () => void): this
     on(event: 'error', cb: (err: Error) => void): this
+    pause(): void
+    resume(): void
     destroy(err?: Error): void
   }
   export interface SwarmDiscoverySession {
@@ -220,6 +223,7 @@ declare module 'bare-fs' {
       length: number,
       position: number
     ): Promise<{ bytesRead: number }>
+    sync(): Promise<void>
     close(): Promise<void>
   }
 
@@ -238,6 +242,7 @@ declare module 'bare-fs' {
     rename(from: string, to: string): Promise<void>
     mkdir(path: string, opts?: MkdirOptions): Promise<void>
     stat(path: string): Promise<Stats>
+    statfs(path: string): Promise<{ bavail: number; bsize: number }>
     readdir(path: string): Promise<string[]>
     open(path: string, flags: string): Promise<FileHandle>
   }

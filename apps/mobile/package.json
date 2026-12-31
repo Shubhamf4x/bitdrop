@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "@bitdrop/mobile",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Bitdrop mobile app (React Native / Expo)",
   "main": "index.ts",
   "scripts": {
@@ -33,10 +33,10 @@
   },
   "homepage": "https://github.com/Shubhamf4x/bitdrop#readme",
   "dependencies": {
-    "@bitdrop/components": "1.4.3",
-    "@bitdrop/core": "1.4.3",
-    "@bitdrop/domain": "1.4.3",
-    "@bitdrop/locales": "1.4.3",
+    "@bitdrop/components": "1.4.4",
+    "@bitdrop/core": "1.4.4",
+    "@bitdrop/domain": "1.4.4",
+    "@bitdrop/locales": "1.4.4",
     "@expo/ui": "~56.0.25",
     "b4a": "^1.6.7",
     "expo": "~56.0.18",

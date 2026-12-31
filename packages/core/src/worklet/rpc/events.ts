@@ -26,6 +26,8 @@ export type TransferStatus =
 
 export type TransferRole = 'sender' | 'receiver'
 
+export type DownloadFailureReason = 'no-space' | 'source-changed'
+
 export type ConnectStage = 'searching' | 'reaching' | 'relaying'
 
 export type ConnectReason = 'unreachable' | 'blocked' | 'relay-off'
@@ -38,7 +40,8 @@ export const TRANSFER_ERROR_CODES = {
   invalidTopic: 'invalid_topic',
   joinFailed: 'join_failed',
   transferFailed: 'transfer_failed',
-  downloadFailed: 'download_failed'
+  downloadFailed: 'download_failed',
+  filesUnreadable: 'files_unreadable'
 } as const
 
 export type TransferErrorCode = (typeof TRANSFER_ERROR_CODES)[keyof typeof TRANSFER_ERROR_CODES]
@@ -69,6 +72,7 @@ export interface StatusEvent {
   cancelled?: boolean
   pausable?: boolean
   paused?: boolean
+  failure?: DownloadFailureReason
   connectionType?: 'direct' | 'relay' | 'own-relay'
   connectStage?: ConnectStage
   connectReason?: ConnectReason | null

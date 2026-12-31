@@ -39,7 +39,7 @@ function getPreparingActivity(items: SenderUploadItem[]): TransferActivity {
     phase: 'preparing',
     deviceCount: 0,
     receivedPeers: [],
-    percent: items.length > 0 ? Math.round((completed / items.length) * 100) : 0,
+    percent: items.length > 0 ? toProgressPercent(completed, items.length) : 0,
     bytesTransferred: 0,
     totalBytes: 0
   }
@@ -80,6 +80,7 @@ function getSenderActivity(state: TransferSessionState): TransferActivity {
   const busyPeers = new Set<string>()
   for (const event of events) {
     if (event.state === 'failed' || received.has(event.peerKey)) continue
+    if (state.connectedPeers[event.peerKey]?.disconnectedAt !== undefined) continue
 
     const doneWithUnknownTotal = event.state === 'completed' && expectedFiles === 0
     if (doneWithUnknownTotal) continue

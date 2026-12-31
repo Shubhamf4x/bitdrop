@@ -67,6 +67,14 @@ export const joinPairingSession = async (topic: string): Promise<JoinReply> => {
   }
 }
 
+export const stopPairingSession = async (): Promise<void> => {
+  try {
+    await getTransferApi().worker.stopPairing()
+  } catch (error) {
+    reportError('stopPairingSession', error)
+  }
+}
+
 export const joinSession = async (topic: string): Promise<JoinReply> => {
   dispatchToTransferStore({ type: 'join_requested', topic })
   try {
@@ -328,9 +336,18 @@ export const continueShare = async (files: SelectedFile[]): Promise<void> => {
 
   try {
     await startSendSession()
-    await shareFiles(fileRequests)
-    dispatchToTransferStore({ type: 'complete_all_uploads' })
+    const { acceptedFiles, failedPaths } = await shareFiles(fileRequests)
+    if (acceptedFiles === 0) {
+      await clearSession()
+      replaceSelectedFiles(files)
+      setError(TRANSFER_ERROR_CODES.filesUnreadable, new Error('No file could be read'))
+      return
+    }
+    dispatchToTransferStore({ type: 'complete_all_uploads', failedPaths })
     dispatchToTransferStore({ type: 'set_draft_phase', phase: 'ready' })
+    if (failedPaths.length > 0) {
+      setError(TRANSFER_ERROR_CODES.filesUnreadable, new Error('Some files could not be read'))
+    }
   } catch (error) {
     dispatchToTransferStore({ type: 'reset_uploading_items' })
     dispatchToTransferStore({

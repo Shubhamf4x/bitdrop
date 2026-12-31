@@ -130,7 +130,9 @@
     "resuming": "Ripresa…",
     "waiting": "In attesa…",
     "percent": "{{percent}}%",
-    "waitingForFiles": "In attesa dei file dal mittente…"
+    "waitingForFiles": "In attesa dei file dal mittente…",
+    "noSpace": "Spazio libero insufficiente",
+    "sourceChanged": "Modificato dal mittente. Chiedi di inviarlo di nuovo."
   },
   "summary": {
     "savedToPhotos_one": "Salvato in Foto",
@@ -174,5 +176,9 @@
     "directVpn": "Oppure disattiva la VPN su entrambi",
     "directFree": "I trasferimenti diretti sono gratuiti e senza limiti.",
     "directOwnRelay": "Puoi anche usare un tuo relay, oppure disattivare il relay, nelle impostazioni del relay."
+  },
+  "linkOffer": {
+    "title": "Connettersi a questo mittente?",
+    "message": "Un link vuole connetterti a qualcuno che sta inviando file. Continua solo se te lo aspettavi."
   }
 }

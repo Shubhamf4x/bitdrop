@@ -97,7 +97,8 @@ export function isValidControlMessage(x: unknown): x is PeerControlMessage {
         isBoundedString(v.transferId, MAX_ID_LEN) &&
         Array.isArray(v.files) &&
         v.files.length <= MAX_FILES_PER_TRANSFER &&
-        v.files.every(isValidTransferOffer)
+        v.files.every(isValidTransferOffer) &&
+        (v.hostProof === undefined || isValidSignatureHex(v.hostProof))
       )
     }
     case 'download-request': {

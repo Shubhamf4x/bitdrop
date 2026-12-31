@@ -7,18 +7,20 @@ import type { DeviceType } from '../identity/device-type'
 import { whenRelayConfReady } from '../relay/conf'
 import { BadRequestError } from '../rpc/protocol'
 import { PEER_DISCONNECTED_REASON } from '../transfer/drive'
-import { fileExists } from '../transfer/fs-utils'
+import { fileExists, hasRoomFor } from '../transfer/fs-utils'
+import { markReceived } from '../transfer/web-mark'
 import { cleanFileName } from '../transfer/file-names'
 import { LookupRetry } from '../transfer/lookup-retry'
 import { getFileName, isValidHexKey, joinFilePath } from '../transfer/utils'
 import { hashFile } from './file-hash'
 import { deleteQuietly, describeFile, errorCode, isUnchanged, moveFile } from './group-files'
 import { GroupSession, type GroupMessage } from './group-session'
-import { GroupState, MAX_GROUP_RECORDS } from './group-state'
+import { GroupState, MAX_GROUP_FILES, MAX_GROUP_MEMBERS } from './group-state'
 import type { GroupStore, LocalFile, StoredGroup } from './group-store'
 import { MAX_GROUP_CONNECTIONS, type CreateGroupSwarm, type GroupSwarm } from './group-swarm'
 import { encodeGroupLink } from './invite-link'
 import {
+  MAX_KEYS_PER_RECORD,
   membershipProof,
   secretHashFor,
   signRecord,
@@ -26,6 +28,7 @@ import {
   verifyRecord,
   type EpochContent,
   type KeyPair,
+  type MemberContent,
   type RecordContent,
   type VerifiedRecord
 } from './records'
@@ -51,6 +54,8 @@ const FAREWELL_MS = 300
 const INTRODUCTION_MS = 30_000
 const SHARE_PROGRESS_MS = 200
 const MAX_PENDING_INTRODUCTIONS = 1_000
+const MAX_UNSEEN_PER_MEMBER = 200
+const MANY_UNSEEN = 100
 
 interface Download {
   fileId: string
@@ -105,6 +110,7 @@ export class Group {
   private unread: Set<string>
   private readonly blocked: Set<string>
   private readonly local: Map<string, LocalFile>
+  private readonly introducedBy: Map<string, string>
   private readonly held = new Set<string>()
   private readonly downloads = new Map<string, Download>()
   private readonly failures = new Map<string, GroupFileFailure>()
@@ -128,7 +134,8 @@ export class Group {
     this.unread = new Set(stored.unread)
     this.blocked = new Set(stored.blocked)
     this.local = new Map(Object.entries(stored.files))
-    this.state = new GroupState(stored.id, stored.ownerKey)
+    this.introducedBy = new Map(Object.entries(stored.introducedBy ?? {}))
+    this.state = new GroupState(stored.id, stored.ownerKey, stored.publicKey)
     for (const record of stored.records) this.state.applyRaw(record)
   }
 
@@ -246,7 +253,12 @@ export class Group {
 
   rename(name: string): void {
     this.requireOwner()
-    this.publish({ kind: 'info', signer: this.myKey, name, at: this.stamp() })
+    this.publish({
+      kind: 'info',
+      signer: this.myKey,
+      name,
+      at: this.stamp(this.state.renamedAt)
+    })
   }
 
   private requireOwner(): void {
@@ -447,7 +459,10 @@ export class Group {
 
   private async rotate(removing: string[]): Promise<void> {
     const current = this.state.epoch?.content
-    const removed = Array.from(new Set([...(current?.removed ?? []), ...removing]))
+    const removed = Array.from(new Set([...(current?.removed ?? []), ...removing])).slice(
+      -MAX_KEYS_PER_RECORD
+    )
+    this.dropUnseen(removing)
     const members = Array.from(this.state.members.values())
       .filter(({ content }) => !content.left && !removed.includes(content.signer))
       .map(({ content }) => content.signer)
@@ -465,11 +480,31 @@ export class Group {
       },
       this.keyPair
     )
+    if (!verifyRecord(this.id, record.signed)) {
+      throw new BadRequestError('This group could not be changed')
+    }
     this.changeSecret(secret)
     this.state.apply(record)
+    this.dropOutsiders()
     await this.saveNow()
     this.greetAgain()
     this.changed()
+  }
+
+  private dropUnseen(removing: string[]): void {
+    const suspicious = this.introducedBy.size > MANY_UNSEEN
+    for (const [key, source] of Array.from(this.introducedBy)) {
+      if (!suspicious && !removing.includes(source)) continue
+      this.introducedBy.delete(key)
+      for (const fileId of this.state.dropMember(key)) this.forgetFile(fileId)
+    }
+  }
+
+  private dropOutsiders(): void {
+    for (const fileId of this.state.dropOutsiders()) this.forgetFile(fileId)
+    for (const key of Array.from(this.introducedBy.keys())) {
+      if (!this.state.knows(key)) this.introducedBy.delete(key)
+    }
   }
 
   async rejoin(secret: Uint8Array): Promise<void> {
@@ -477,6 +512,8 @@ export class Group {
     if (this.status === 'active' && !neverConnected) return
     if (!b4a.equals(secret, this.secret)) this.changeSecret(secret)
     this.status = 'active'
+    const mine = this.state.members.get(this.myKey)
+    if (mine) this.introduce(mine.content.name)
     await this.saveNow()
     this.greetAgain()
     this.start()
@@ -558,6 +595,7 @@ export class Group {
     if (latest === expected(this.secret)) {
       if (session.authed) return
       session.authed = true
+      this.introducedBy.delete(session.peerKey)
       this.sendSync(session)
       this.introduceOthers(session)
       this.changed()
@@ -676,7 +714,7 @@ export class Group {
       case 'files': {
         if (!isIdList(message.add) || !isIdList(message.drop)) return
         for (const id of message.add) {
-          if (session.files.size >= MAX_GROUP_RECORDS) break
+          if (session.files.size >= MAX_GROUP_FILES) break
           session.files.add(id)
         }
         for (const id of message.drop) session.files.delete(id)
@@ -711,6 +749,7 @@ export class Group {
       }
     }
     this.state.apply(record)
+    this.dropOutsiders()
     void this.saveNow()
     this.greetAgain()
     if (!session.authed) this.evaluate(session)
@@ -725,6 +764,30 @@ export class Group {
     void this.stop()
   }
 
+  private admits(record: VerifiedRecord, session: GroupSession): boolean {
+    const { content } = record
+    if (content.kind === 'file' || content.kind === 'delete')
+      return this.state.knows(content.signer)
+    if (content.kind !== 'member' || this.state.knows(content.signer)) return true
+
+    const met = this.authedSessions().some(({ peerKey }) => peerKey === content.signer)
+    if (met) {
+      if (this.state.members.size >= MAX_GROUP_MEMBERS) this.makeRoom()
+      return true
+    }
+    if (!this.state.belongs(record as VerifiedRecord<MemberContent>)) return false
+    let introduced = 0
+    for (const source of this.introducedBy.values()) if (source === session.peerKey) introduced += 1
+    return introduced < MAX_UNSEEN_PER_MEMBER
+  }
+
+  private makeRoom(): void {
+    const unseen = Array.from(this.introducedBy.keys()).pop()
+    if (!unseen) return
+    this.introducedBy.delete(unseen)
+    for (const fileId of this.state.dropMember(unseen)) this.forgetFile(fileId)
+  }
+
   private onRecords(values: unknown[], session: GroupSession): void {
     const added: VerifiedRecord[] = []
     for (const value of values) {
@@ -732,8 +795,13 @@ export class Group {
       if (!record) continue
       const { content } = record
       if (content.kind === 'epoch' && content.secretHash !== secretHashFor(this.secret)) continue
+      if (!this.admits(record, session)) continue
+      const isNew = content.kind === 'member' && !this.state.knows(content.signer)
       if (this.state.apply(record) !== 'added') continue
       added.push(record)
+      if (isNew && !this.authedSessions().some(({ peerKey }) => peerKey === content.signer)) {
+        this.introducedBy.set(content.signer, session.peerKey)
+      }
       if (
         content.kind === 'file' &&
         content.signer !== this.myKey &&
@@ -743,6 +811,7 @@ export class Group {
       }
       if (content.kind === 'delete') this.forgetFile(content.fileId)
       if (content.kind === 'epoch') {
+        this.dropOutsiders()
         for (const other of Array.from(this.sessions.values())) this.evaluate(other)
       }
     }
@@ -877,7 +946,12 @@ export class Group {
     }
     const alreadyFetched =
       download.fetchedFrom !== null && (await describeFile(download.tempPath))?.size === size
-    if (!alreadyFetched) await this.receiveFrom(download, session, size)
+    if (!alreadyFetched) {
+      if (!download.bitmap && !(await hasRoomFor(download.tempPath, size))) {
+        throw Object.assign(new Error('Not enough free space'), { code: 'ENOSPC' })
+      }
+      await this.receiveFrom(download, session, size)
+    }
 
     download.state = 'checking'
     this.changed()
@@ -899,6 +973,7 @@ export class Group {
       )
       if (download.cancelled) throw new Error('Cancelled')
       await moveFile(download.tempPath, path)
+      await markReceived(path)
       return path
     })
     const saved = await describeFile(finalPath)
@@ -1051,6 +1126,7 @@ export class Group {
       secretKey: hex(this.keyPair.secretKey),
       unread: Array.from(this.unread),
       blocked: Array.from(this.blocked),
+      introducedBy: Object.fromEntries(this.introducedBy),
       records: this.state.serialize(),
       files: Object.fromEntries(this.local)
     }
@@ -1058,13 +1134,14 @@ export class Group {
 
   view(): GroupView {
     const online = new Set(this.authedSessions().map((session) => session.peerKey))
+    const names = this.memberNames()
     const members = Array.from(this.state.members.values())
       .filter(({ content }) => !content.left && !this.state.isRemoved(content.signer))
       .map(({ content }) => {
         const isMe = content.signer === this.myKey
         return {
           key: content.signer,
-          name: content.name,
+          name: names.get(content.signer) ?? content.name,
           deviceType: content.deviceType,
           online: isMe ? this.status === 'active' : online.has(content.signer),
           isOwner: content.signer === this.state.ownerKey,
@@ -1076,7 +1153,7 @@ export class Group {
     const files = this.state
       .files()
       .filter(({ content }) => !this.blocked.has(content.signer))
-      .map((record) => this.fileView(record.id))
+      .map((record) => this.fileView(record.id, names))
       .filter((file): file is GroupFileView => file !== null)
       .sort((a, b) => b.at - a.at || (a.id < b.id ? 1 : -1))
 
@@ -1094,7 +1171,23 @@ export class Group {
     }
   }
 
-  private fileView(fileId: string): GroupFileView | null {
+  private memberNames(): Map<string, string> {
+    const plain = (name: string) => name.normalize('NFKC').toLowerCase()
+    const uses = new Map<string, number>()
+    for (const { content } of this.state.members.values()) {
+      uses.set(plain(content.name), (uses.get(plain(content.name)) ?? 0) + 1)
+    }
+    return new Map(
+      Array.from(this.state.members.values(), ({ content }) => {
+        const { signer, name } = content
+        const isKnown = signer === this.state.ownerKey || signer === this.myKey
+        const isShared = !isKnown && (uses.get(plain(name)) ?? 0) > 1
+        return [signer, isShared ? `${name} #${signer.slice(0, 4)}` : name]
+      })
+    )
+  }
+
+  private fileView(fileId: string, names: Map<string, string>): GroupFileView | null {
     const record = this.state.file(fileId)
     if (!record) return null
     const { content } = record
@@ -1110,7 +1203,7 @@ export class Group {
       size: content.size,
       at: content.at,
       authorKey: content.signer,
-      authorName: this.state.members.get(content.signer)?.content.name ?? '',
+      authorName: names.get(content.signer) ?? '',
       isMine: content.signer === this.myKey,
       sources: this.authedSessions().filter((session) => session.files.has(fileId)).length,
       state: download?.state ?? settled,

@@ -1,10 +1,4 @@
-import {
-  canJoinFromDeepLink,
-  extractGroupLink,
-  extractJoinCode,
-  joinSession,
-  offerGroupLink
-} from '@bitdrop/domain'
+import { extractGroupLink, extractJoinCode, offerGroupLink, offerJoinCode } from '@bitdrop/domain'
 import { bridgeApi, hasBridge } from '../api/bridgeApi'
 
 let started = false
@@ -24,13 +18,9 @@ export function startDeepLinkHandler(): () => void {
     }
     const code = extractJoinCode(url)
     if (!code) return
-    if (!canJoinFromDeepLink(code)) {
+    if (!offerJoinCode(code)) {
       console.warn('deepLinkHandler: ignoring incoming URL — session already active')
-      return
     }
-    void joinSession(code).catch((err) => {
-      console.warn('deepLinkHandler: joinSession failed', err)
-    })
   })
 
   return teardown

@@ -1,6 +1,8 @@
 import type { Translate } from './i18n'
 import type { TransferRate } from './transfer/rate'
 
+const SIZE_UNITS = ['KB', 'MB', 'GB', 'TB']
+
 export type InviteStatus = 'inviting' | 'sent' | 'offline'
 
 export function formatItemsCount(fileCount: number, textCount: number, t: Translate): string {
@@ -19,9 +21,13 @@ export function formatSendButtonLabel(fileCount: number, textCount: number, t: T
 
 export function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 ** 2) return `${(bytes / 1024).toFixed(1)} KB`
-  if (bytes < 1024 ** 3) return `${(bytes / 1024 ** 2).toFixed(1)} MB`
-  return `${(bytes / 1024 ** 3).toFixed(1)} GB`
+  let value = bytes / 1024
+  let unit = 0
+  while (unit < SIZE_UNITS.length - 1 && Number(value.toFixed(1)) >= 1024) {
+    value /= 1024
+    unit += 1
+  }
+  return `${value.toFixed(1)} ${SIZE_UNITS[unit]}`
 }
 
 export function formatTransferSpeed(bytesPerSecond: number): string {

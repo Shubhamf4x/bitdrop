@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import {
   acceptInvite,
+  acceptJoinOffer,
   clearSession,
+  dismissJoinOffer,
   getLeaveSessionMessage,
   useGroupStore,
+  useJoinOffer,
   useTransferStore,
   useUpdateStore,
   useWhatsNew,
@@ -33,7 +36,7 @@ interface PendingTabSwitch {
 }
 
 export default function App() {
-  const { t } = useTranslation(['common'])
+  const { t } = useTranslation(['common', 'receive'])
   const [showOnboarding, setShowOnboarding] = useState(() => !isOnboardingCompleted())
   const [activeTab, setActiveTab] = useState<TransferTab>('send')
   const [pendingSwitch, setPendingSwitch] = useState<PendingTabSwitch | null>(null)
@@ -46,6 +49,7 @@ export default function App() {
     isReturningUser: isOnboardingCompleted
   })
   const groupLinkOffered = useGroupStore((s) => s.pendingLink !== null)
+  const joinOffered = useJoinOffer((s) => s.code !== null)
   const externalFiles = useExternalFiles(() => setActiveTab('send'))
 
   useEffect(() => {
@@ -68,6 +72,11 @@ export default function App() {
 
   const joinInvite = (invite: IncomingInvite): void => {
     acceptInvite(invite).catch((error) => console.error('App: acceptInvite failed', error))
+  }
+
+  const joinFromLink = () => {
+    setActiveTab('receive')
+    acceptJoinOffer().catch((error) => console.error('App: join from link failed', error))
   }
 
   const confirmSwitchTab = () => {
@@ -117,6 +126,15 @@ export default function App() {
         cancelLabel={t('common:actions.cancel')}
         onConfirm={confirmSwitchTab}
         onCancel={() => setPendingSwitch(null)}
+      />
+      <ConfirmDialog
+        open={joinOffered}
+        title={t('receive:linkOffer.title')}
+        message={t('receive:linkOffer.message')}
+        confirmLabel={t('common:actions.connect')}
+        cancelLabel={t('common:actions.cancel')}
+        onConfirm={joinFromLink}
+        onCancel={dismissJoinOffer}
       />
       <ConfirmDialog
         open={externalFiles.pending}

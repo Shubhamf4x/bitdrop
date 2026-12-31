@@ -1,4 +1,4 @@
-import { app, safeStorage } from 'electron'
+import { app, safeStorage, type WebContents } from 'electron'
 import fs from 'fs'
 import os from 'os'
 import path from 'path'
@@ -67,6 +67,7 @@ export interface DesktopRuntime {
   disconnectWorker: () => boolean
   restartApp: () => void
   forwardDeepLink: (url: string) => void
+  takeDeepLinks: (listener: WebContents) => string[]
 }
 
 const cmd = command(
@@ -285,8 +286,19 @@ export function createDesktopRuntime({ broadcast }: { broadcast: Broadcast }): D
     app.exit(0)
   }
 
+  let linkListener: WebContents | null = null
+  let waitingLinks: string[] = []
+
   function forwardDeepLink(url: string) {
-    broadcast('app:deep-link', url)
+    if (linkListener && !linkListener.isDestroyed()) linkListener.send('app:deep-link', url)
+    else waitingLinks = [url]
+  }
+
+  function takeDeepLinks(listener: WebContents): string[] {
+    linkListener = listener
+    const links = waitingLinks
+    waitingLinks = []
+    return links
   }
 
   return {
@@ -302,6 +314,7 @@ export function createDesktopRuntime({ broadcast }: { broadcast: Broadcast }): D
     invokeWorker,
     disconnectWorker,
     restartApp,
-    forwardDeepLink
+    forwardDeepLink,
+    takeDeepLinks
   }
 }

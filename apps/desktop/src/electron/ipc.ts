@@ -85,6 +85,8 @@ export function registerIpcHandlers(
     return expandPaths(result.filePaths)
   })
 
+  ipcMain.handle('app:deepLinksReady', (evt) => runtime.takeDeepLinks(evt.sender))
+
   ipcMain.handle('app:externalFilesReady', (evt) => takeQueuedExternalFiles(evt.sender))
 
   ipcMain.handle('app:shareExtensionState', () => readShareExtensionState())

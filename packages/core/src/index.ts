@@ -37,6 +37,7 @@ export type {
 export { TRANSFER_ERROR_CODES } from './worklet/rpc/events'
 export type {
   ConnectReason,
+  DownloadFailureReason,
   ConnectStage,
   TransferStatus,
   TransferErrorCode

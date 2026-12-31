@@ -63,18 +63,22 @@ export class ReceiverSession {
     })
     this.channel.onChunk((header, data) => {
       this.restartSilenceTimer()
-      this.enqueue(() => this.onChunk(header, data))
+      return this.enqueue(async () => {
+        await this.onChunk(header, data)
+        this.restartSilenceTimer()
+      })
     })
     this.restartSilenceTimer()
   }
 
   private restartSilenceTimer(): void {
-    if (this.settled) return
+    if (this.settled || this.cancelling) return
     this.silence.restart()
   }
 
-  private enqueue(task: () => Promise<void>): void {
+  private enqueue(task: () => Promise<void>): Promise<void> {
     this.tail = this.tail.then(task).catch((err) => this.fail(err))
+    return this.tail
   }
 
   receive(): Promise<string> {

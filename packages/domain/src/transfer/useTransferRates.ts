@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   getTransferRate,
+  keepRecentSamples,
   pushRateSample,
   type RateSample,
   type TransferProgress,
@@ -37,18 +38,17 @@ export function useTransferRates(
 
   useEffect(() => {
     if (!enabled) {
-      samplesRef.current = {}
       setRates((current) => (Object.keys(current).length === 0 ? current : {}))
       return
     }
 
     const tick = () => {
       const now = Date.now()
-      const nextSamples: Record<string, RateSample[]> = {}
+      const nextSamples = keepRecentSamples(samplesRef.current, now)
       const nextRates: Record<string, TransferRate> = {}
 
       for (const [key, item] of Object.entries(progressRef.current)) {
-        const samples = pushRateSample(samplesRef.current[key] ?? [], item.bytesTransferred, now)
+        const samples = pushRateSample(nextSamples[key] ?? [], item.bytesTransferred, now)
         nextSamples[key] = samples
         nextRates[key] = getTransferRate(samples, item)
       }

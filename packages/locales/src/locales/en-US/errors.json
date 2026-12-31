@@ -18,6 +18,7 @@
     "directBlocked": "Found the sender, but your networks blocked the connection. Turning off a VPN or switching networks, for example to mobile data, usually helps.",
     "relayOff": "Found the sender, but your networks block direct connections and the relay is off. Turn the relay on, then try again.",
     "transferFailed": "Transfer failed. Try again.",
-    "downloadFailed": "Download failed. Try again."
+    "downloadFailed": "Download failed. Try again.",
+    "filesUnreadable": "Some files could not be read. They may have been moved or deleted."
   }
 }

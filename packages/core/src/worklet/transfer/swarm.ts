@@ -34,6 +34,7 @@ export interface PeerSession {
   controlChannel: PeerControlChannel
   handshakeHash: Uint8Array | null
   drive: PeerDrive | null
+  refuse?: () => void
 }
 
 export interface TransferSwarmCallbacks {
@@ -48,6 +49,7 @@ export interface TransferSwarmCallbacks {
 export interface TransferSwarmOptions {
   identityStore?: PeerIdentityStore
   drive?: boolean
+  isConnected?: () => boolean
 }
 
 function relayUsable(): boolean {
@@ -61,7 +63,8 @@ export class TransferSwarm {
   private readonly callbacks: TransferSwarmCallbacks
   private readonly identityStore: PeerIdentityStore | null
   private readonly driveEnabled: boolean
-  private hostedTopicHex: string | null
+  private hostKeyPair: NoiseKeyPair | null = null
+  private readonly isConnected: () => boolean
   private joinedAny: boolean
   private readonly progress: ConnectProgress
   private lookupRetry: LookupRetry | null = null
@@ -71,7 +74,7 @@ export class TransferSwarm {
     this.driveEnabled = options.drive ?? false
     this.callbacks = callbacks
     this.peerSessions = new Map()
-    this.hostedTopicHex = null
+    this.isConnected = options.isConnected ?? (() => this.peerSessions.size > 0)
     this.joinedAny = false
     this.swarm = null
     this.progress = new ConnectProgress(
@@ -149,7 +152,11 @@ export class TransferSwarm {
       peerKey,
       controlChannel,
       handshakeHash: socket.handshakeHash ?? null,
-      drive: this.driveEnabled ? PeerDrive.create(socket) : null
+      drive: this.driveEnabled ? PeerDrive.create(socket) : null,
+      refuse: () => {
+        info.ban(true)
+        socket.destroy()
+      }
     }
     this.peerSessions.set(socket, session)
     this.callbacks.onPeerConnected(session)
@@ -224,7 +231,7 @@ export class TransferSwarm {
       this.lookupRetry?.stop()
       this.lookupRetry = new LookupRetry(
         async () => swarm.status(discovery)?.refresh(),
-        () => this.peerSessions.size > 0
+        this.isConnected
       )
       this.lookupRetry.start()
     }
@@ -262,7 +269,7 @@ export class TransferSwarm {
   }
 
   async endSession(): Promise<void> {
-    this.hostedTopicHex = null
+    this.hostKeyPair = null
     await this.suspendTransport()
   }
 
@@ -287,14 +294,15 @@ export class TransferSwarm {
   }
 
   generateKey(): string {
-    if (this.hostedTopicHex) {
-      return this.hostedTopicHex
+    if (!this.hostKeyPair) {
+      this.hostKeyPair = crypto.keyPair()
+      this.joinTopic(this.hostKeyPair.publicKey)
     }
-    const topic = crypto.randomBytes(32)
-    const topicHex = b4a.toString(topic, 'hex')
-    this.joinTopic(topic)
-    this.hostedTopicHex = topicHex
-    return topicHex
+    return b4a.toString(this.hostKeyPair.publicKey, 'hex')
+  }
+
+  get hostSecretKey(): Uint8Array | null {
+    return this.hostKeyPair?.secretKey ?? null
   }
 
   get sessions(): PeerSession[] {

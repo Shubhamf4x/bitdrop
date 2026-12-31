@@ -2,10 +2,12 @@ import {
   receiveFile,
   discardPartial,
   firstFreePath,
+  SOURCE_CHANGED_REASON,
   partialPath,
   type Bitmap,
   type DriveChannel
 } from '@bitdrop/drive'
+import b4a from 'b4a'
 import { cleanRelativePath } from './file-names'
 import {
   type AbortLike,
@@ -18,7 +20,9 @@ import {
   toRelativePath,
   withDisplayName
 } from './utils'
-import { fileExists } from './fs-utils'
+import { fileExists, hasRoomFor } from './fs-utils'
+import { PartialStore } from './partial-store'
+import { markReceived } from './web-mark'
 import { PEER_DISCONNECTED_REASON } from './drive'
 import { PeerLostError } from './peer-lost-error'
 import type { DownloadFileRequest, DownloadFileResult } from '../rpc/protocol'
@@ -28,9 +32,11 @@ import {
   type DownloadFileOutcome
 } from './download-events'
 
+const SAVE_PROGRESS_MS = 5_000
+
 interface PartialDownload {
   finalPath: string
-  bitmap?: Bitmap
+  bits?: Uint8Array
   received: number
   overwrite?: boolean
 }
@@ -44,6 +50,15 @@ export class TransferReceiver {
   private readonly active = new Map<string, AbortController>()
   private readonly queued = new Set<string>()
   private readonly paused = new Set<string>()
+  private readonly saved: PartialStore | null
+
+  constructor(progressPath?: string) {
+    this.saved = progressPath ? new PartialStore(progressPath) : null
+  }
+
+  async cleanUp(): Promise<void> {
+    await this.saved?.load()
+  }
 
   async downloadFiles(
     files: DownloadFileRequest[],
@@ -155,24 +170,48 @@ export class TransferReceiver {
       })
       const progress: PartialDownload = {
         finalPath,
-        bitmap: partial?.bitmap,
+        bits: partial?.bits,
         received: partial?.received ?? 0,
         overwrite
       }
       this.partials.set(file.fileId, progress)
 
-      if (!partial) await discardPartial(finalPath)
+      if (!partial) {
+        await discardPartial(finalPath)
+        if (!(await hasRoomFor(finalPath, file.size ?? 0))) {
+          this.partials.delete(file.fileId)
+          return events.failed('Not enough free space', { failure: 'no-space' })
+        }
+      }
+      let bitmap: Bitmap | null = null
+      let savedAt = Date.now()
+      let saving: Promise<void> = Promise.resolve()
+      const saveProgress = () => {
+        if (!this.saved || !bitmap) return
+        savedAt = Date.now()
+        const store = this.saved
+        const snapshot = {
+          finalPath,
+          overwrite,
+          bits: bitmap.serialize(),
+          received: bitmap.count()
+        }
+        saving = saving
+          .then(() => store.put(file.fileId, snapshot))
+          .catch((err) => console.warn('TransferReceiver: could not remember progress', err))
+      }
 
       const pending = receiveFile(finalPath, channel, {
         transferId: file.fileId,
         expectedSize: file.size,
         signal,
         overwrite,
-        resumeBits: partial?.bitmap?.serialize(),
+        resumeBits: partial?.bits,
         onProgress: (bytesTransferred) => events.progressed(bytesTransferred),
-        onChunkWritten: (bitmap) => {
-          progress.bitmap = bitmap
-          progress.received = bitmap.count()
+        onChunkWritten: (written) => {
+          bitmap = written
+          progress.received = written.count()
+          if (Date.now() - savedAt >= SAVE_PROGRESS_MS) saveProgress()
         }
       })
 
@@ -180,15 +219,26 @@ export class TransferReceiver {
       try {
         const savedTo = await pending
         this.partials.delete(file.fileId)
+        await saving
+        await this.saved?.remove(file.fileId)
+        await markReceived(savedTo)
         events.completed(savedTo)
         return { ok: true, savedTo }
       } catch (err) {
-        const corrupt = err instanceof Error && err.name === 'IntegrityError'
+        const sourceChanged = toMessage(err) === SOURCE_CHANGED_REASON
+        const diskFull = (err as NodeJS.ErrnoException | null)?.code === 'ENOSPC'
+        const corrupt = sourceChanged || (err instanceof Error && err.name === 'IntegrityError')
+        const written = bitmap as Bitmap | null
+        if (written) progress.bits = written.serialize()
+        if (!corrupt) saveProgress()
+        await saving
         if (corrupt) await this.discardPartials([file.fileId])
         const peerLost = toMessage(err) === PEER_DISCONNECTED_REASON
         const hasProgress = (this.partials.get(file.fileId)?.received ?? 0) > 0
         return events.failed(toMessage(err), {
-          resumable: !corrupt && (hasProgress || peerLost),
+          resumable: !corrupt && !diskFull && (hasProgress || peerLost),
+          ...(sourceChanged ? { failure: 'source-changed' as const } : {}),
+          ...(diskFull ? { failure: 'no-space' as const } : {}),
           cancelled: this.paused.delete(file.fileId)
         })
       }
@@ -201,7 +251,7 @@ export class TransferReceiver {
     fileId: string,
     targetPath: string
   ): Promise<PartialDownload | null> {
-    const partial = this.partials.get(fileId)
+    const partial = this.partials.get(fileId) ?? (await this.recall(fileId))
     if (!partial) return null
     const stale =
       partial.received === 0 ||
@@ -211,6 +261,19 @@ export class TransferReceiver {
       await this.discardPartials([fileId])
       return null
     }
+    return partial
+  }
+
+  private async recall(fileId: string): Promise<PartialDownload | null> {
+    const saved = await this.saved?.get(fileId)
+    if (!saved || this.isTargetInUse(saved.finalPath)) return null
+    const partial = {
+      finalPath: saved.finalPath,
+      bits: b4a.from(saved.bits, 'hex'),
+      received: saved.received,
+      overwrite: saved.overwrite
+    }
+    this.partials.set(fileId, partial)
     return partial
   }
 
@@ -237,6 +300,7 @@ export class TransferReceiver {
       if (!partial) continue
       this.partials.delete(id)
       await discardPartial(partial.finalPath)
+      await this.saved?.remove(id)
     }
   }
 

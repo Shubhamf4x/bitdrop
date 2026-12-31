@@ -130,7 +130,9 @@
     "resuming": "Reprise…",
     "waiting": "En attente…",
     "percent": "{{percent}} %",
-    "waitingForFiles": "En attente des fichiers de l’expéditeur…"
+    "waitingForFiles": "En attente des fichiers de l’expéditeur…",
+    "noSpace": "Espace libre insuffisant",
+    "sourceChanged": "Modifié par l’expéditeur. Demandez un nouvel envoi."
   },
   "summary": {
     "savedToPhotos_one": "Enregistré dans Photos",
@@ -174,5 +176,9 @@
     "directVpn": "Ou désactivez le VPN sur les deux",
     "directFree": "Les transferts directs sont gratuits et sans limite.",
     "directOwnRelay": "Vous pouvez aussi utiliser votre propre relais, ou désactiver le relais, dans les réglages du relais."
+  },
+  "linkOffer": {
+    "title": "Se connecter à cet expéditeur ?",
+    "message": "Un lien veut vous connecter à quelqu’un qui envoie des fichiers. Continuez seulement si vous vous y attendiez."
   }
 }

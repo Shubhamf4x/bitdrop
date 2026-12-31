@@ -30,6 +30,8 @@ export interface TransferReady {
   transferId: string
   files: TransferOffer[]
   peer?: string
+  hostProof?: string
+  replacesOffers?: boolean
 }
 
 export interface TransferStart {

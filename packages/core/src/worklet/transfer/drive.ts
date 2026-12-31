@@ -1,7 +1,13 @@
 import Protomux, { type ProtomuxMessage } from 'protomux'
 import c from 'compact-encoding'
 import type { PeerSocket } from 'hyperswarm'
-import { sendFile, type ChunkHeader, type ControlMessage, type DriveChannel } from '@bitdrop/drive'
+import {
+  sendFile,
+  SOURCE_CHANGED_REASON,
+  type ChunkHeader,
+  type ControlMessage,
+  type DriveChannel
+} from '@bitdrop/drive'
 import { DRIVE_PROTOCOL, chunkEncoding, type ChunkFrame } from '@bitdrop/drive/transport'
 import { isOfficialRelayHost } from '../relay/config'
 import { RateLimiter } from './rate-limiter'
@@ -9,7 +15,7 @@ import { remoteHostOf } from './utils'
 
 interface Session {
   onMessage?: (message: ControlMessage) => void
-  onChunk?: (header: ChunkHeader, data: Uint8Array) => void
+  onChunk?: (header: ChunkHeader, data: Uint8Array) => void | Promise<void>
   pendingCancel?: ControlMessage
 }
 
@@ -17,6 +23,8 @@ type ProtomuxChannelLike = NonNullable<ReturnType<Protomux['createChannel']>>
 
 export const PEER_DISCONNECTED_REASON = 'Peer disconnected'
 
+const PAUSE_ABOVE_BYTES = 16 * 1024 ** 2
+const RESUME_BELOW_BYTES = 4 * 1024 ** 2
 const FREE_RELAY_BYTES_PER_SECOND = 1024 ** 2
 
 function cancelForDisconnect(transferId: string): ControlMessage {
@@ -25,7 +33,12 @@ function cancelForDisconnect(transferId: string): ControlMessage {
 
 export function withoutLocalPaths(message: ControlMessage): ControlMessage {
   if (message.type === 'ack') return { ...message, savedTo: '' }
-  if (message.type === 'cancel') return { type: 'cancel', transferId: message.transferId }
+  if (message.type === 'cancel') {
+    const { transferId, reason } = message
+    return reason === SOURCE_CHANGED_REASON
+      ? { type: 'cancel', transferId, reason }
+      : { type: 'cancel', transferId }
+  }
   return message
 }
 
@@ -37,6 +50,8 @@ export class PeerDrive {
   private readonly socket: PeerSocket
   private readonly writable: (() => void)[] = []
   private inFlightBytes = 0
+  private unsavedBytes = 0
+  private readingPaused = false
   private readonly sends = new Map<string, { abort: AbortController; done: Promise<void> }>()
   private destroyed = false
   private readonly relayLimiter: RateLimiter
@@ -59,7 +74,8 @@ export class PeerDrive {
     this.chunk = channel.addMessage<ChunkFrame>({
       encoding: chunkEncoding,
       onmessage: ({ transferId, index, data }) => {
-        this.sessions.get(transferId)?.onChunk?.({ transferId, index }, data)
+        const saving = this.sessions.get(transferId)?.onChunk?.({ transferId, index }, data)
+        if (saving) this.trackUnsaved(data.length, saving)
       }
     })
     channel.open()
@@ -105,6 +121,21 @@ export class PeerDrive {
     }
   }
 
+  private trackUnsaved(bytes: number, saving: Promise<void>): void {
+    this.unsavedBytes += bytes
+    if (!this.readingPaused && this.unsavedBytes > PAUSE_ABOVE_BYTES) {
+      this.readingPaused = true
+      this.socket.pause()
+    }
+    const saved = () => {
+      this.unsavedBytes -= bytes
+      if (!this.readingPaused || this.unsavedBytes > RESUME_BELOW_BYTES) return
+      this.readingPaused = false
+      if (!this.destroyed) this.socket.resume()
+    }
+    saving.then(saved, saved)
+  }
+
   private readonly onDrain = (): void => {
     this.inFlightBytes = 0
     this.releaseWaiters()
@@ -125,7 +156,12 @@ export class PeerDrive {
     return this.inFlightBytes
   }
 
-  async serve(fileId: string, name: string, localPath: string | null): Promise<void> {
+  async serve(
+    fileId: string,
+    name: string,
+    localPath: string | null,
+    isUnchanged?: () => Promise<boolean>
+  ): Promise<void> {
     const previous = this.sends.get(fileId)
     const abort = new AbortController()
     let settle!: () => void
@@ -157,7 +193,8 @@ export class PeerDrive {
         transferId: fileId,
         name,
         signal: abort.signal,
-        notifyPeerOnCancel: false
+        notifyPeerOnCancel: false,
+        isUnchanged
       })
     } finally {
       channel?.close()

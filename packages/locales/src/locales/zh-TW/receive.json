@@ -130,7 +130,9 @@
     "resuming": "正在繼續…",
     "waiting": "等待中…",
     "percent": "{{percent}}%",
-    "waitingForFiles": "正在等待傳送者的檔案…"
+    "waitingForFiles": "正在等待傳送者的檔案…",
+    "noSpace": "可用空間不足",
+    "sourceChanged": "傳送者已變更此檔案，請對方重新傳送。"
   },
   "summary": {
     "savedToPhotos_one": "儲存到照片",
@@ -174,5 +176,9 @@
     "directVpn": "或在兩台裝置上關閉 VPN",
     "directFree": "直接傳輸免費且不限大小。",
     "directOwnRelay": "你也可以在中繼設定中使用自己的中繼，或關閉中繼。"
+  },
+  "linkOffer": {
+    "title": "連線到此傳送者？",
+    "message": "有連結想讓您連線到正在傳送檔案的人。請僅在您知道此事時繼續。"
   }
 }

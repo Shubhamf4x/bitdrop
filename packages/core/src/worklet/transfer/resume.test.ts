@@ -359,3 +359,76 @@ describe('losing the sender', () => {
     expect(errors[0].resumable).toBe(true)
   })
 })
+
+describe('unfinished and changed files', () => {
+  async function setup(size = 8 * 1024 * 1024) {
+    dir = await mkdtemp(join(tmpdir(), 'core-restart-'))
+    const src = join(dir, 'in.bin')
+    const input = new Uint8Array(size)
+    for (let i = 0; i < size; i++) input[i] = (i * 13 + 7) & 0xff
+    await writeFile(src, input)
+    const dst = join(dir, 'out.bin')
+    const request: DownloadFileRequest = {
+      transferId: 't1',
+      fileId: 'f1',
+      path: '/in.bin',
+      name: 'in.bin',
+      size,
+      targetPath: dst
+    }
+    return { src, dst, input, request }
+  }
+
+  async function run(
+    receiver: TransferReceiver,
+    request: DownloadFileRequest,
+    src: string,
+    options: { stopEarly?: boolean; isUnchanged?: () => Promise<boolean> } = {}
+  ) {
+    const [socketA, socketB] = socketPair()
+    const senderSide = PeerDrive.create(socketA)!
+    const receiverSide = PeerDrive.create(socketB)!
+    await senderSide.supported
+    const controller = new AbortController()
+    const { callbacks, errors } = collect()
+    const progress: number[] = []
+    callbacks.onFileStart = () => {
+      senderSide.serve(request.fileId, 'in.bin', src, options.isUnchanged).catch(() => {})
+    }
+    callbacks.onFileProgress = (event) => {
+      progress.push(event.bytesTransferred ?? 0)
+      if (options.stopEarly) controller.abort()
+    }
+    const [result] = await receiver.downloadFiles(
+      [request],
+      callbacks,
+      async () => receiverSide.session(request.fileId),
+      controller.signal
+    )
+    return { result, errors, progress }
+  }
+
+  it('continues after the app was closed', async () => {
+    const { src, dst, input, request } = await setup()
+    const list = join(dir!, 'downloads.json')
+    const first = await run(new TransferReceiver(list), request, src, { stopEarly: true })
+    expect(first.result.ok).toBe(false)
+
+    const second = await run(new TransferReceiver(list), request, src)
+    expect(second.result.ok).toBe(true)
+    expect(second.progress[0]).toBeGreaterThan(first.progress[0])
+    expect(Buffer.from(await readFile(dst)).equals(Buffer.from(input))).toBe(true)
+  })
+
+  it('never saves a file that changed while it was being sent', async () => {
+    const { src, dst, request } = await setup()
+    let checks = 0
+    const { result, errors } = await run(new TransferReceiver(), request, src, {
+      isUnchanged: async () => ++checks < 2
+    })
+    expect(result.ok).toBe(false)
+    expect(errors[0]).toMatchObject({ failure: 'source-changed', resumable: false })
+    await expect(stat(dst)).rejects.toThrow()
+    await expect(stat(`${dst}.bitdrop-part`)).rejects.toThrow()
+  })
+})

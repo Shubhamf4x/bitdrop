@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { joinPairingSession } from '../transfer/commands'
+import { joinPairingSession, stopPairingSession } from '../transfer/commands'
 import { extractJoinCode } from '../receive/joinCode'
 import { usePairingSessionStore } from './pairingStore'
 import { usePairingVotes } from './usePairingVotes'
@@ -25,7 +25,10 @@ export function usePairingJoin(isOpen: boolean): UsePairingJoinResult {
     if (!isOpen) return
 
     startPairing()
-    return () => endPairing()
+    return () => {
+      endPairing()
+      void stopPairingSession()
+    }
   }, [isOpen, startPairing, endPairing])
 
   useEffect(() => {

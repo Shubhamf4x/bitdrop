@@ -31,7 +31,8 @@ export const API = {
     groupRemoveMember: 32,
     groupResetLink: 33,
     groupSeen: 34,
-    groupBlockMember: 35
+    groupBlockMember: 35,
+    stopPairing: 36
   },
   channels: {
     event: 100,

@@ -1,7 +1,7 @@
 {
   "name": "@bitdrop/desktop",
   "productName": "Bitdrop",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Peer-to-peer file transfer. No servers, no accounts.",
   "license": "Apache-2.0",
   "author": "Bitdrop",
@@ -28,8 +28,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@bitdrop/components": "1.4.3",
-    "@bitdrop/core": "1.4.3",
+    "@bitdrop/components": "1.4.4",
+    "@bitdrop/core": "1.4.4",
     "b4a": "^1.8.0",
     "bare-rpc": "^1.2.0",
     "electron-squirrel-startup": "^1.0.1",
@@ -41,8 +41,8 @@
     "which-runtime": "^1.3.2"
   },
   "devDependencies": {
-    "@bitdrop/domain": "1.4.3",
-    "@bitdrop/locales": "1.4.3",
+    "@bitdrop/domain": "1.4.4",
+    "@bitdrop/locales": "1.4.4",
     "@electron-forge/cli": "^8.1.2",
     "@electron-forge/maker-dmg": "^8.1.2",
     "@electron-forge/maker-squirrel": "^8.1.2",

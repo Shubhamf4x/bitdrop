@@ -130,7 +130,9 @@
     "resuming": "Resuming…",
     "waiting": "Waiting…",
     "percent": "{{percent}}%",
-    "waitingForFiles": "Waiting for files from sender…"
+    "waitingForFiles": "Waiting for files from sender…",
+    "noSpace": "Not enough free space",
+    "sourceChanged": "Changed by the sender. Ask them to send it again."
   },
   "summary": {
     "savedToPhotos_one": "Saved to Photos",
@@ -174,5 +176,9 @@
     "directVpn": "Or turn off VPN on both",
     "directFree": "Direct transfers are free with no limit.",
     "directOwnRelay": "You can also run your own relay, or turn the relay off, in Relay settings."
+  },
+  "linkOffer": {
+    "title": "Connect to this sender?",
+    "message": "A link wants to connect you to someone who is sending files. Only continue if you were expecting it."
   }
 }

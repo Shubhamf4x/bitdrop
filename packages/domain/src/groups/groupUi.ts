@@ -5,7 +5,7 @@ import { formatFileSize } from '../format'
 import type { Translate } from '../i18n'
 import { toProgressPercent } from '../transfer/rate'
 import type { TransferActivity } from '../transfer/activity'
-import type { GroupProgress, GroupsState } from './groupStore'
+import { isGroupDownloadActive, type GroupProgress, type GroupsState } from './groupStore'
 import type { GroupEntryError } from './useGroupEntry'
 
 export type GroupFileAction = 'download' | 'cancel' | 'open' | 'retry'
@@ -131,10 +131,15 @@ export function getGroupActivity(state: GroupsState): TransferActivity {
   let totalBytes = 0
   let active = false
   let deviceCount = 0
+  const batch = new Set(state.batch)
   for (const group of state.groups) {
     for (const file of group.files) {
-      const running = file.state === 'downloading' || file.state === 'checking'
-      if (!running && !(file.state === 'waiting' && file.sources > 0)) continue
+      if (file.state === 'saved' && batch.has(file.id)) {
+        totalBytes += file.size
+        bytesTransferred += file.size
+        continue
+      }
+      if (!isGroupDownloadActive(file)) continue
       active = true
       deviceCount = Math.max(deviceCount, group.onlineCount)
       totalBytes += file.size

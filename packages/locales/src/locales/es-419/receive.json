@@ -130,7 +130,9 @@
     "resuming": "Reanudando…",
     "waiting": "En espera…",
     "percent": "{{percent}}%",
-    "waitingForFiles": "Esperando archivos del remitente…"
+    "waitingForFiles": "Esperando archivos del remitente…",
+    "noSpace": "No hay suficiente espacio libre",
+    "sourceChanged": "El remitente lo cambió. Pide que lo envíe de nuevo."
   },
   "summary": {
     "savedToPhotos_one": "Guardado en fotos",
@@ -174,5 +176,9 @@
     "directVpn": "O desactiva la VPN en los dos",
     "directFree": "Las transferencias directas son gratis y sin límite.",
     "directOwnRelay": "También puedes usar tu propio relé o desactivar el relé en la configuración del relé."
+  },
+  "linkOffer": {
+    "title": "¿Conectarte con este remitente?",
+    "message": "Un enlace quiere conectarte con alguien que está enviando archivos. Continúa solo si lo esperabas."
   }
 }

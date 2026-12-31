@@ -16,6 +16,7 @@ export interface GroupsState {
   groups: GroupView[]
   profileName: string
   progress: Record<string, GroupProgress>
+  batch: string[]
   sharing: Record<string, GroupShareProgress>
   openGroupId: string | null
   pendingLink: string | null
@@ -26,6 +27,7 @@ const initialState: GroupsState = {
   groups: [],
   profileName: '',
   progress: {},
+  batch: [],
   sharing: {},
   openGroupId: null,
   pendingLink: null
@@ -69,6 +71,21 @@ function keepUnchangedFiles(previous: GroupView | undefined, next: GroupView): G
   }
 }
 
+export function isGroupDownloadActive(file: GroupFileView): boolean {
+  if (file.state === 'waiting') return file.sources > 0
+  return file.state === 'downloading' || file.state === 'checking'
+}
+
+function trackBatch(batch: string[], groups: GroupView[]): string[] {
+  const files = groups.flatMap((group) => group.files)
+  if (!files.some(isGroupDownloadActive)) return batch.length === 0 ? batch : []
+  const known = new Set(batch)
+  const next = files
+    .filter((file) => isGroupDownloadActive(file) || (known.has(file.id) && file.state === 'saved'))
+    .map((file) => file.id)
+  return next.length === batch.length && next.every((id) => known.has(id)) ? batch : next
+}
+
 export function putGroup(incoming: GroupView): void {
   groupStore.setState((state) => {
     const group = keepUnchangedFiles(
@@ -83,15 +100,18 @@ export function putGroup(incoming: GroupView): void {
     const settled = group.files.filter((file) => !running.has(file.id) && file.id in state.progress)
     const progress = settled.length > 0 ? { ...state.progress } : state.progress
     for (const file of settled) delete progress[file.id]
-    return {
-      groups: [...state.groups.filter(({ id }) => id !== group.id), group].sort(byCreation),
-      progress
-    }
+    const groups = [...state.groups.filter(({ id }) => id !== group.id), group].sort(byCreation)
+    return { groups, progress, batch: trackBatch(state.batch, groups) }
   })
 }
 
 export function setGroups(groups: GroupView[], profileName: string): void {
-  groupStore.setState({ loaded: true, groups: [...groups].sort(byCreation), profileName })
+  groupStore.setState((state) => ({
+    loaded: true,
+    groups: [...groups].sort(byCreation),
+    batch: trackBatch(state.batch, groups),
+    profileName
+  }))
 }
 
 export function setSharing(groupId: string, progress: GroupShareProgress | null): void {

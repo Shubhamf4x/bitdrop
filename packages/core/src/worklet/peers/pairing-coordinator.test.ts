@@ -24,6 +24,7 @@ vi.mock('../transfer/swarm', () => ({
       sendTo: (key: string, message: PeerControlMessage) =>
         sessions.get(key)?.controlChannel.send(message),
       getHandshakeHash: (key: string) => sessions.get(key)?.handshakeHash ?? null,
+      endSession: async () => sessions.clear(),
       destroy: async () => {}
     }
   })
@@ -138,5 +139,34 @@ describe('PairingCoordinator', () => {
 
     expect(sent.map((message) => message.type)).toEqual(['challenge'])
     expect(host.saved).toEqual([])
+  })
+  it('uses a pairing code only once', async () => {
+    const host = createDevice('Host')
+    const friend = createDevice('Friend')
+    const stranger = createDevice('Stranger')
+    const { topic } = await host.pairing.host()
+    await friend.pairing.join(topic)
+    connect(host, friend)
+    await settle()
+    await stranger.pairing.join(topic)
+    const { destroy } = connect(host, stranger)
+    await settle()
+
+    expect(host.saved.map((peer) => peer.displayName)).toEqual(['Friend'])
+    expect(destroy).toHaveBeenCalled()
+    expect((await host.pairing.host()).topic).not.toBe(topic)
+  })
+
+  it('stops accepting the code when pairing is closed', async () => {
+    const host = createDevice('Host')
+    const late = createDevice('Late')
+    const { topic } = await host.pairing.host()
+    host.pairing.stop()
+    await late.pairing.join(topic)
+    connect(host, late)
+    await settle()
+
+    expect(host.saved).toEqual([])
+    expect(late.saved).toEqual([])
   })
 })

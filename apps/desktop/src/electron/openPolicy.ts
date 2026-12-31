@@ -4,7 +4,8 @@ const PROGRAM_EXTENSIONS = new Set(
     'application appref-ms gadget lnk url website scf inf reg job ps1 psm1 ps1xml psc1 vbs vbe ' +
     'js jse wsf wsh wsc sct hta chm hlp jar jnlp py pyw pyz pyzw rdp settingcontent-ms ' +
     'library-ms search-ms searchconnector-ms theme themepack deskthemepack diagcab xll iso img ' +
-    'vhd vhdx app command tool terminal pkg dmg mpkg workflow desktop sh run appimage deb rpm'
+    'html htm xhtml xht shtml mht mhtml svg xsl msu docm dotm xlsm xltm xlam xlsb pptm potm ppam ' +
+    'ppsm sldm one onepkg accde accda mde ade adp slk iqy oqy vhd vhdx app command tool terminal pkg dmg mpkg workflow desktop sh run appimage deb rpm'
   ).split(' ')
 )
 

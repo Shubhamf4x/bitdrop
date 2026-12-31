@@ -12,7 +12,7 @@ const SECRET_HASH_CONTEXT = b4a.from('bitdrop/group/secret-hash/v1')
 const TOPIC_CONTEXT = b4a.from('bitdrop/group/topic/v1')
 const PROOF_CONTEXT = b4a.from('bitdrop/group/proof/v1')
 
-const MAX_KEYS_PER_RECORD = 5_000
+export const MAX_KEYS_PER_RECORD = 5_000
 const SIGNATURE_RE = /^[0-9a-f]{128}$/
 const LOWER_HEX_KEY = /^[0-9a-f]{64}$/
 

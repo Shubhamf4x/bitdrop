@@ -58,7 +58,8 @@ function dispatchRendererEvent(event: RendererTransferEvent): void {
       return dispatchToTransferStore({
         type: 'transfer_ready',
         files: event.files,
-        peer: event.peer
+        peer: event.peer,
+        replacesOffers: event.replacesOffers
       })
     case 'role':
       if (event.role === null) discardPendingProgress()

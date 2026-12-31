@@ -284,13 +284,16 @@ export function transferSessionReducer(
       return { ...state, selectedFiles: [], draftPhase: 'empty', uploadItems: [] }
     case 'init_upload_items':
       return { ...state, uploadItems: action.items }
-    case 'complete_all_uploads':
+    case 'complete_all_uploads': {
+      const failed = new Set(action.failedPaths)
       return {
         ...state,
-        uploadItems: state.uploadItems.map((i) =>
-          i.status === 'completed' ? i : { ...i, status: 'completed' }
-        )
+        selectedFiles: state.selectedFiles.filter((file) => !failed.has(file.path)),
+        uploadItems: state.uploadItems
+          .filter((item) => !failed.has(item.path))
+          .map((item) => (item.status === 'completed' ? item : { ...item, status: 'completed' }))
       }
+    }
     case 'reset_uploading_items':
       return {
         ...state,
@@ -365,7 +368,9 @@ export function transferSessionReducer(
       }
     case 'transfer_ready': {
       if (state.role !== 'receiver') return state
-      const incomingFileOffers = mergeIncomingFileOffers(state.incomingFileOffers, action.files)
+      const incomingFileOffers = action.replacesOffers
+        ? action.files
+        : mergeIncomingFileOffers(state.incomingFileOffers, action.files)
       const transferPeerKey = action.peer ?? state.transferPeerKey
       return {
         ...state,

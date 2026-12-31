@@ -12,6 +12,7 @@ import type { PeerSession, TransferSwarmCallbacks } from './swarm'
 import { TransferOrchestrator } from './orchestrator'
 
 interface FakeSwarm {
+  hostSecretKey: Uint8Array | null
   callbacks: TransferSwarmCallbacks
   add: (session: PeerSession) => void
   remove: (session: PeerSession) => void
@@ -23,6 +24,7 @@ vi.mock('./swarm', () => ({
   TransferSwarm: vi.fn(function (callbacks: TransferSwarmCallbacks) {
     const sessions = new Map<string, PeerSession>()
     const fake = {
+      hostSecretKey: null as Uint8Array | null,
       callbacks,
       add: (session: PeerSession) => sessions.set(session.peerKey, session),
       remove: (session: PeerSession) => sessions.delete(session.peerKey),
@@ -32,7 +34,11 @@ vi.mock('./swarm', () => ({
       get peerCount() {
         return sessions.size
       },
-      generateKey: () => b4a.toString(crypto.randomBytes(32), 'hex'),
+      generateKey: () => {
+        const { publicKey, secretKey } = crypto.keyPair()
+        fake.hostSecretKey = secretKey
+        return b4a.toString(publicKey, 'hex')
+      },
       join: async () => {},
       getSession: (peerKey: string) => sessions.get(peerKey) ?? null,
       sendTo: (peerKey: string, message: PeerControlMessage) =>
@@ -219,5 +225,50 @@ describe('TransferOrchestrator topic auth', () => {
     expect(
       receiver.events.some((e) => (e as { state?: string }).state === 'peer-session-ended')
     ).toBe(false)
+  })
+  it('stays searching until someone proves the code', async () => {
+    const { receiver } = await startSession()
+    const [socket, receiverSide] = await link(crypto.keyPair(), receiver.keyPair)
+    PeerControlChannel.create(socket as unknown as PeerSocket, () => {})
+    attach(receiver, receiverSide)
+    await settle()
+
+    expect(receiver.events.some((e) => (e as { state?: string }).state === 'peer-connected')).toBe(
+      false
+    )
+  })
+
+  async function impostorFor(topic: string): Promise<Party> {
+    const impostor = await createParty()
+    await impostor.orchestrator.host()
+    impostor.swarm.hostSecretKey = null
+    ;(impostor.orchestrator as unknown as { currentTopic: string }).currentTopic = topic
+    await impostor.orchestrator.shareFiles([{ path: '', kind: 'text', content: 'fake' }])
+    return impostor
+  }
+
+  const topicOf = (party: Party) =>
+    (party.orchestrator as unknown as { currentTopic: string }).currentTopic
+
+  it('ignores offers from someone else who has the code', async () => {
+    const { sender, receiver } = await startSession()
+    await connect(receiver, sender)
+    await vi.waitFor(() => expect(transferReadyFrom(receiver, sender.keyPair)).toBeTruthy())
+    const impostor = await impostorFor(topicOf(sender))
+    await connect(receiver, impostor)
+    await settle()
+
+    expect(transferReadyFrom(receiver, impostor.keyPair)).toBeUndefined()
+  })
+
+  it('replaces fake offers when the real sender arrives', async () => {
+    const { sender, receiver } = await startSession()
+    const impostor = await impostorFor(topicOf(sender))
+    await connect(receiver, impostor)
+    await vi.waitFor(() => expect(transferReadyFrom(receiver, impostor.keyPair)).toBeTruthy())
+    await connect(receiver, sender)
+    await vi.waitFor(() =>
+      expect(transferReadyFrom(receiver, sender.keyPair)).toMatchObject({ replacesOffers: true })
+    )
   })
 })

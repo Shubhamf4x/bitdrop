@@ -23,6 +23,7 @@ export interface StoredGroup {
   secretKey: string
   unread: string[]
   blocked?: string[]
+  introducedBy?: Record<string, string>
   records: SignedRecord[]
   files: Record<string, LocalFile>
 }
@@ -59,6 +60,10 @@ function isStoredGroup(value: unknown, id: string): value is StoredGroup {
     v.previousSecrets.every(isValidHexKey) &&
     Array.isArray(v.unread) &&
     (v.blocked === undefined || (Array.isArray(v.blocked) && v.blocked.every(isValidHexKey))) &&
+    (v.introducedBy === undefined ||
+      (!!v.introducedBy &&
+        typeof v.introducedBy === 'object' &&
+        Object.entries(v.introducedBy).every((pair) => pair.every(isValidHexKey)))) &&
     Array.isArray(v.records) &&
     !!v.files &&
     typeof v.files === 'object' &&

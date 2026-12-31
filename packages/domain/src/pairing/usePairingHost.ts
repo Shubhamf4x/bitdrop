@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { hostPairingSession } from '../transfer/commands'
+import { hostPairingSession, stopPairingSession } from '../transfer/commands'
 import { usePairingVotes } from './usePairingVotes'
 
 interface UsePairingHostResult {
@@ -14,15 +14,21 @@ export function usePairingHost(isOpen: boolean): UsePairingHostResult {
   const [isWaiting, setIsWaiting] = useState(false)
 
   useEffect(() => {
-    if (isOpen) setIsPaired(false)
-  }, [isOpen])
-
-  useEffect(() => {
-    if (!isOpen || topic) return
+    if (!isOpen) return
+    let current = true
+    setIsPaired(false)
     hostPairingSession()
-      .then(setTopic)
+      .then((hosted) => {
+        if (current) setTopic(hosted)
+      })
       .catch(() => {})
-  }, [isOpen, topic])
+    return () => {
+      current = false
+      setTopic('')
+      setIsWaiting(false)
+      void stopPairingSession()
+    }
+  }, [isOpen])
 
   usePairingVotes({
     topic,

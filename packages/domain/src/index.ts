@@ -22,6 +22,7 @@ export type {
 export * from './send/pageUi'
 export * from './receive/pageUi'
 export * from './receive/joinCode'
+export * from './receive/joinOffer'
 export * from './receive/downloadModel'
 export * from './receive/linkifyText'
 export * from './transfer'

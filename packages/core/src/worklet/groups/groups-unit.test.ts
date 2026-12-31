@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import b4a from 'b4a'
 import crypto from 'hypercore-crypto'
 import { extractGroupLink, isGroupLink } from '../../groupLink'
-import { GroupState } from './group-state'
+import { GroupState, MAX_GROUP_MEMBERS } from './group-state'
 import { decodeGroupLink, encodeGroupLink } from './invite-link'
 import { cleanFileName, isCleanFileName } from '../transfer/file-names'
 import { cleanLabel } from './names'
@@ -151,5 +151,66 @@ describe('group records', () => {
     expect(visibleAfter([file, deleteBy(member)])).toBe(0)
     expect(visibleAfter([deleteBy(member), file])).toBe(0)
     expect(visibleAfter([deleteBy(owner), file])).toBe(0)
+  })
+  const memberBy = (groupId: string, keyPair: KeyPair, at = 1) =>
+    signRecord(
+      groupId,
+      {
+        kind: 'member',
+        signer: hex(keyPair.publicKey),
+        name: 'Someone',
+        deviceType: 'phone',
+        left: false,
+        at
+      },
+      keyPair
+    )
+
+  it('limits members but always keeps room for the owner', () => {
+    const { owner, groupId, state } = setup()
+    for (let i = 0; i < MAX_GROUP_MEMBERS; i++) {
+      expect(state.apply(memberBy(groupId, crypto.keyPair()))).toBe('added')
+    }
+    expect(state.apply(memberBy(groupId, crypto.keyPair()))).toBe('rejected')
+    expect(state.apply(memberBy(groupId, owner))).toBe('added')
+  })
+
+  it('frees the space of deleted files and does not bring them back', () => {
+    const { owner, groupId, state } = setup()
+    const signer = hex(owner.publicKey)
+    let last = fileBy(groupId, owner)
+    for (let i = 0; i < 5_200; i++) {
+      last = fileBy(groupId, owner)
+      expect(state.apply(last)).toBe('added')
+      const removal = { kind: 'delete' as const, signer, fileId: last.id, at: i }
+      expect(state.apply(signRecord(groupId, removal, owner))).toBe('added')
+    }
+    expect(state.files()).toEqual([])
+    expect(state.size).toBeLessThan(5_100)
+    expect(state.apply(last)).toBe('known')
+  })
+
+  it('forgets members the owner left out of a new link', () => {
+    const { owner, member, groupId, state } = setup()
+    const fake = crypto.keyPair()
+    for (const keyPair of [owner, member, fake]) state.apply(memberBy(groupId, keyPair))
+    state.apply(fileBy(groupId, fake))
+    const kept = fileBy(groupId, member)
+    state.apply(kept)
+    const epoch = {
+      kind: 'epoch' as const,
+      signer: hex(owner.publicKey),
+      epoch: 1,
+      secretHash: hex(crypto.randomBytes(32)),
+      members: [hex(owner.publicKey), hex(member.publicKey)],
+      removed: [],
+      at: 50
+    }
+    state.apply(signRecord(groupId, epoch, owner))
+    expect(state.dropOutsiders()).toHaveLength(1)
+    expect(state.knows(hex(fake.publicKey))).toBe(false)
+    expect(state.files().map(({ id }) => id)).toEqual([kept.id])
+    expect(state.belongs(memberBy(groupId, fake))).toBe(false)
+    expect(state.belongs(memberBy(groupId, fake, 51))).toBe(true)
   })
 })

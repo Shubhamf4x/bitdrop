@@ -130,7 +130,9 @@
     "resuming": "이어받는 중…",
     "waiting": "대기 중…",
     "percent": "{{percent}}%",
-    "waitingForFiles": "보내는 사람의 파일을 기다리는 중…"
+    "waitingForFiles": "보내는 사람의 파일을 기다리는 중…",
+    "noSpace": "여유 공간이 부족합니다",
+    "sourceChanged": "보낸 사람이 파일을 변경했습니다. 다시 보내 달라고 하세요."
   },
   "summary": {
     "savedToPhotos_one": "사진 앱에 저장됨",
@@ -174,5 +176,9 @@
     "directVpn": "또는 두 기기 모두 VPN을 끄세요",
     "directFree": "직접 전송은 무료이며 용량 제한이 없습니다.",
     "directOwnRelay": "릴레이 설정에서 직접 운영하는 릴레이를 쓰거나 릴레이를 끌 수도 있습니다."
+  },
+  "linkOffer": {
+    "title": "이 보낸 사람에게 연결할까요?",
+    "message": "링크가 파일을 보내는 사람과 연결하려고 합니다. 예상한 링크인 경우에만 계속하세요."
   }
 }

@@ -18,6 +18,7 @@
     "directBlocked": "已找到傳送者，但你的網路封鎖了連線。關閉 VPN 或切換網路（例如改用行動數據）通常會有幫助。",
     "relayOff": "已找到傳送者，但你的網路封鎖了直連，而且中繼已關閉。請開啟中繼後再試一次。",
     "transferFailed": "傳輸失敗。請再試一次。",
-    "downloadFailed": "下載失敗。請再試一次。"
+    "downloadFailed": "下載失敗。請再試一次。",
+    "filesUnreadable": "部分檔案無法讀取，可能已被移動或刪除。"
   }
 }

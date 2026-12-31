@@ -18,6 +18,7 @@
     "directBlocked": "O remetente foi encontrado, mas suas redes bloquearam a conexão. Desligar a VPN ou trocar de rede, por exemplo para dados móveis, costuma resolver.",
     "relayOff": "O remetente foi encontrado, mas suas redes bloqueiam conexões diretas e o retransmissor está desligado. Ative o retransmissor e tente novamente.",
     "transferFailed": "A transferência falhou. Tente novamente.",
-    "downloadFailed": "O download falhou. Tente novamente."
+    "downloadFailed": "O download falhou. Tente novamente.",
+    "filesUnreadable": "Não foi possível ler alguns arquivos. Eles podem ter sido movidos ou excluídos."
   }
 }

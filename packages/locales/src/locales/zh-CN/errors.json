@@ -18,6 +18,7 @@
     "directBlocked": "已找到发送方，但你的网络阻止了连接。关闭 VPN 或切换网络（例如改用移动数据）通常会有帮助。",
     "relayOff": "已找到发送方，但你的网络阻止了直连，且中继已关闭。请开启中继后重试。",
     "transferFailed": "传输失败。请重试。",
-    "downloadFailed": "下载失败。请重试。"
+    "downloadFailed": "下载失败。请重试。",
+    "filesUnreadable": "部分文件无法读取，可能已被移动或删除。"
   }
 }

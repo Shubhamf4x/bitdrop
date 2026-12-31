@@ -18,6 +18,7 @@
     "directBlocked": "Mittente trovato, ma le tue reti hanno bloccato la connessione. Di solito aiuta disattivare la VPN o cambiare rete, per esempio passando ai dati mobili.",
     "relayOff": "Mittente trovato, ma le tue reti bloccano le connessioni dirette e il relay è disattivato. Attiva il relay e riprova.",
     "transferFailed": "Trasferimento non riuscito. Riprova.",
-    "downloadFailed": "Download non riuscito. Riprova."
+    "downloadFailed": "Download non riuscito. Riprova.",
+    "filesUnreadable": "Impossibile leggere alcuni file. Forse sono stati spostati o eliminati."
   }
 }

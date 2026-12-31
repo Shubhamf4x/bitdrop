@@ -96,7 +96,7 @@ function setup(peers: RememberedPeer[] = [], overrides: Partial<DiscoveryDeps> =
   const coordinator = new DiscoveryCoordinator(deps)
   const connect = (pubkeyHex: string): PeerSocket => {
     const socket = { destroy: vi.fn(), on: vi.fn() } as unknown as PeerSocket
-    onConnection?.(socket, { publicKey: b4a.from(pubkeyHex, 'hex') })
+    onConnection?.(socket, { publicKey: b4a.from(pubkeyHex, 'hex'), ban: vi.fn() })
     return socket
   }
 

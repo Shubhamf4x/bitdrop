@@ -9,13 +9,21 @@ export interface ScannedFile {
   inputPath: string
   sourcePath: string
   size: number
+  mtimeMs: number
   isTemporary?: boolean
+}
+
+interface SourceFile {
+  path: string
+  size: number
+  mtimeMs: number
 }
 
 export interface ScanResult {
   files: ScannedFile[]
   totalBytes: number
   errors: string[]
+  failedPaths: string[]
 }
 
 function createFileId(): string {
@@ -34,10 +42,10 @@ function resolveRelativePath(
   return fileName
 }
 
-async function readableSize(path: string): Promise<number | null> {
+async function describe(path: string): Promise<{ size: number; mtimeMs: number } | null> {
   try {
     const stats = await fs.promises.stat(path)
-    return stats.isFile() ? stats.size : null
+    return stats.isFile() ? { size: stats.size, mtimeMs: stats.mtimeMs } : null
   } catch (err) {
     console.warn(`TransferSender: cannot stat ${path}`, err)
     return null
@@ -45,11 +53,18 @@ async function readableSize(path: string): Promise<number | null> {
 }
 
 export class TransferSender {
-  private readonly sourcePaths = new Map<string, string>()
+  private readonly sourcePaths = new Map<string, SourceFile>()
   private readonly temporaryPaths = new Set<string>()
 
   localPath(fileId: string): string | null {
-    return this.sourcePaths.get(fileId) ?? null
+    return this.sourcePaths.get(fileId)?.path ?? null
+  }
+
+  async isUnchanged(fileId: string): Promise<boolean> {
+    const source = this.sourcePaths.get(fileId)
+    if (!source) return false
+    const now = await describe(source.path)
+    return now !== null && now.size === source.size && now.mtimeMs === source.mtimeMs
   }
 
   async scanFiles(
@@ -57,36 +72,43 @@ export class TransferSender {
   ): Promise<ScanResult> {
     const files: ScannedFile[] = []
     const errors: string[] = []
+    const failedPaths: string[] = []
     let totalBytes = 0
 
     for (const req of requests) {
       const fileName = getFileName(req.path)
       const displayName = req.name ? toSafeFileName(req.name, fileName) : fileName
-      const size = await readableSize(req.path)
+      const found = await describe(req.path)
 
-      if (size === null) {
+      if (!found) {
+        failedPaths.push(req.path)
         errors.push(`Could not read file: ${fileName}`)
         continue
       }
 
-      totalBytes += size
+      totalBytes += found.size
       files.push({
         fileName,
         displayName,
         inputPath: req.path,
         sourcePath: `/${resolveRelativePath(req.path, req.relativePath, fileName)}`,
-        size,
+        size: found.size,
+        mtimeMs: found.mtimeMs,
         isTemporary: req.isTemporary
       })
     }
 
-    return { files, totalBytes, errors }
+    return { files, totalBytes, errors, failedPaths }
   }
 
   buildOffers(files: ScannedFile[], transferId: string): FileOffer[] {
     return files.map((file) => {
       const id = createFileId()
-      this.sourcePaths.set(id, file.inputPath)
+      this.sourcePaths.set(id, {
+        path: file.inputPath,
+        size: file.size,
+        mtimeMs: file.mtimeMs
+      })
       if (file.isTemporary) this.temporaryPaths.add(file.inputPath)
       return {
         id,

@@ -25,6 +25,7 @@ export interface SendFileOptions {
   signal?: AbortLike
   notifyPeerOnCancel?: boolean
   highWaterMark?: number
+  isUnchanged?: () => Promise<boolean>
   onProgress?: (sentBytes: number, totalBytes: number) => void
 }
 
@@ -38,6 +39,7 @@ export async function sendFile(
     transferId: opts.transferId ?? String(Math.random()),
     name: opts.name ?? basename(path),
     highWaterMark: opts.highWaterMark,
+    isUnchanged: opts.isUnchanged,
     onProgress: opts.onProgress
   })
   const release = onAbort(opts.signal, () =>

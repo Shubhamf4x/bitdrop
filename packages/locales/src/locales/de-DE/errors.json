@@ -18,6 +18,7 @@
     "directBlocked": "Absender gefunden, aber Ihre Netzwerke haben die Verbindung blockiert. Meist hilft es, ein VPN auszuschalten oder das Netzwerk zu wechseln, zum Beispiel zu mobilen Daten.",
     "relayOff": "Absender gefunden, aber Ihre Netzwerke blockieren direkte Verbindungen und das Relay ist aus. Schalten Sie das Relay ein und versuchen Sie es erneut.",
     "transferFailed": "Die Übertragung ist fehlgeschlagen. Versuchen Sie es erneut.",
-    "downloadFailed": "Der Download ist fehlgeschlagen. Versuchen Sie es erneut."
+    "downloadFailed": "Der Download ist fehlgeschlagen. Versuchen Sie es erneut.",
+    "filesUnreadable": "Einige Dateien konnten nicht gelesen werden. Sie wurden vielleicht verschoben oder gelöscht."
   }
 }

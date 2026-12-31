@@ -21,6 +21,8 @@ import {
   type RememberVoteReply
 } from '../rpc/protocol'
 
+const FAREWELL_MS = 1_500
+
 export interface PairingCoordinatorDeps {
   identityStore: PeerIdentityStore
   deviceIdentityStore: DeviceIdentityStore
@@ -37,6 +39,8 @@ export class PairingCoordinator {
   private role: TopicAuthRole = 'sender'
   private readonly nonces = new Map<string, string>()
   private readonly authed = new Set<string>()
+  private isPaired = false
+  private farewell: ReturnType<typeof setTimeout> | null = null
 
   constructor(deps: PairingCoordinatorDeps) {
     this.emit = deps.emit
@@ -46,7 +50,7 @@ export class PairingCoordinator {
         onPeerDisconnected: (peerKey) => this.onPeerDisconnected(peerKey),
         onControlMessage: (message, session) => this.onControlMessage(message, session)
       },
-      { identityStore: deps.identityStore }
+      { identityStore: deps.identityStore, isConnected: () => this.authed.size > 0 }
     )
     this.remember = new RememberCoordinator({
       deviceIdentityStore: deps.deviceIdentityStore,
@@ -55,12 +59,15 @@ export class PairingCoordinator {
       getHandshakeHash: (peerKey) => this.swarm.getHandshakeHash(peerKey),
       emit: (event) => {
         this.emit(event)
-        if (event.type === 'remember-confirmed') deps.onRememberConfirmed()
+        if (event.type !== 'remember-confirmed') return
+        deps.onRememberConfirmed()
+        this.finish()
       }
     })
   }
 
   async host(): Promise<HostReply> {
+    this.close()
     const topic = this.swarm.generateKey()
     this.topic = topic
     this.role = 'sender'
@@ -71,17 +78,39 @@ export class PairingCoordinator {
     if (typeof topic !== 'string' || !isValidHexKey(topic)) {
       throw new BadRequestError('Invalid topic format', TRANSFER_ERROR_CODES.invalidTopic)
     }
+    this.close()
     this.topic = topic
     this.role = 'receiver'
     await this.swarm.join(topic)
+    if (this.topic !== topic) await this.swarm.endSession()
     return { state: 'joined' }
   }
 
-  async destroy(): Promise<void> {
+  stop(): void {
+    if (!this.isPaired) this.close()
+  }
+
+  private finish(): void {
+    this.isPaired = true
+    this.farewell ??= setTimeout(() => this.close(), FAREWELL_MS)
+  }
+
+  private close(): void {
+    if (this.farewell) clearTimeout(this.farewell)
+    this.farewell = null
+    this.isPaired = false
+    if (this.topic === null) return
     this.topic = null
     this.nonces.clear()
     this.authed.clear()
     this.remember.reset()
+    this.swarm
+      .endSession()
+      .catch((err) => console.warn('PairingCoordinator: could not close pairing', err))
+  }
+
+  async destroy(): Promise<void> {
+    this.close()
     await this.swarm.destroy()
   }
 
@@ -139,6 +168,11 @@ export class PairingCoordinator {
     const prover: TopicAuthRole = this.role === 'sender' ? 'receiver' : 'sender'
     if (message.proof !== topicProof(this.topic, nonce, session.handshakeHash, prover)) {
       console.warn('PairingCoordinator: peer does not have the pairing code')
+      if (session.refuse) session.refuse()
+      else session.socket.destroy()
+      return
+    }
+    if (this.isPaired || this.authed.size > 0) {
       session.socket.destroy()
       return
     }

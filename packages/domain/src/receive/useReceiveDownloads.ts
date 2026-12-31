@@ -3,7 +3,7 @@ import type { IncomingFileOffer } from '@bitdrop/core'
 import { useTransferStore } from '../transfer/store'
 import { downloadFiles, pauseDownload } from '../transfer/commands'
 import { useTransferRates } from '../transfer/useTransferRates'
-import type { TransferRate } from '../transfer/rate'
+import { OVERALL_RATE_KEY, type TransferRate } from '../transfer/rate'
 import {
   createDirectoryDownloadRequests,
   createSingleDownloadRequest,
@@ -26,9 +26,16 @@ export type ReceiveTextOffer = Extract<IncomingFileOffer, { kind: 'text' }>
 
 export function useDownloadRates(
   states: Record<string, DownloadItemState>,
+  { bytesTransferred, totalBytes }: DownloadTotals,
   enabled: boolean
 ): Record<string, TransferRate> {
-  const progress = useMemo(() => getActiveDownloadProgress(states), [states])
+  const progress = useMemo(
+    () => ({
+      ...getActiveDownloadProgress(states),
+      [OVERALL_RATE_KEY]: { bytesTransferred, totalBytes }
+    }),
+    [states, bytesTransferred, totalBytes]
+  )
   return useTransferRates(progress, enabled)
 }
 
@@ -76,7 +83,8 @@ export function useReceiveDownloads(): ReceiveDownloads {
   )
 
   const isDownloading = totals.activeCount > 0
-  const rates = useDownloadRates(states, isDownloading)
+  const isBusy = isDownloading || Object.values(states).some((state) => state.queued === true)
+  const rates = useDownloadRates(states, totals, isBusy)
   const hasFiles = fileOffers.length > 0
   const allDownloaded = hasFiles && totals.completedCount === fileOffers.length
   const canResumeAll =

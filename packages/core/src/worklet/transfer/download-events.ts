@@ -1,4 +1,4 @@
-import type { StatusEvent, TransferStatus } from '../rpc/events'
+import type { DownloadFailureReason, StatusEvent, TransferStatus } from '../rpc/events'
 import type {
   DownloadComplete,
   DownloadFailed,
@@ -12,11 +12,12 @@ import { getFileName } from './utils'
 export interface DownloadFailureDetail {
   resumable?: boolean
   cancelled?: boolean
+  failure?: DownloadFailureReason
 }
 
 export type DownloadFileOutcome =
   | { ok: true; savedTo: string }
-  | { ok: false; message: string; resumable?: boolean; cancelled?: boolean }
+  | ({ ok: false; message: string } & DownloadFailureDetail)
 
 export interface DownloadLifecycleEvent {
   transferId: string
@@ -30,6 +31,7 @@ export interface DownloadLifecycleEvent {
   resumable?: boolean
   cancelled?: boolean
   pausable?: boolean
+  failure?: DownloadFailureReason
 }
 
 export interface DownloaderCallbacks {
@@ -57,7 +59,8 @@ export function createDownloadStatusEvent(event: DownloadLifecycleEvent): Partia
     message,
     resumable,
     cancelled,
-    pausable
+    pausable,
+    failure
   } = event
 
   return {
@@ -67,6 +70,7 @@ export function createDownloadStatusEvent(event: DownloadLifecycleEvent): Partia
     resumable,
     cancelled,
     pausable,
+    failure,
     transferId,
     fileId,
     totalBytes,

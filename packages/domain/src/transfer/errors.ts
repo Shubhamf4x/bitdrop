@@ -75,6 +75,8 @@ export function getDisplayError(
       return t('errors:transfer.downloadFailed')
     case TRANSFER_ERROR_CODES.transferFailed:
       return t('errors:transfer.transferFailed')
+    case TRANSFER_ERROR_CODES.filesUnreadable:
+      return t('errors:transfer.filesUnreadable')
     default: {
       const exhaustiveCheck: never = code
       return exhaustiveCheck

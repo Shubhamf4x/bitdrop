@@ -29,6 +29,7 @@ import { mobileApi } from '../src/api/mobileApi'
 import { ToastProvider } from '../src/components/Toast'
 import { PairRequestBanner } from '../src/components/PairRequestBanner'
 import { InviteBanner } from '../src/components/InviteBanner'
+import { JoinOfferDialog } from '../src/components/JoinOfferDialog'
 import { useAppFonts } from '../src/theme/useAppFonts'
 import { startAppStateBridge } from '../src/lifecycle/appStateBridge'
 import { startBackgroundTransferService } from '../src/lifecycle/backgroundTransferService'
@@ -221,6 +222,7 @@ function AppShell() {
               />
               <PairRequestBanner />
               <InviteBanner />
+              <JoinOfferDialog />
             </ToastProvider>
           </ErrorBoundary>
         </ThemeProvider>

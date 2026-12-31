@@ -43,6 +43,10 @@ contextBridge.exposeInMainWorld('bridge', {
   onDeepLink: (cb) => {
     const listener = (_evt, url) => cb(url)
     ipcRenderer.on('app:deep-link', listener)
+    ipcRenderer
+      .invoke('app:deepLinksReady')
+      .then((urls) => urls.forEach((url) => cb(url)))
+      .catch(() => {})
     return () => ipcRenderer.removeListener('app:deep-link', listener)
   },
   onExternalFiles: (cb) => {

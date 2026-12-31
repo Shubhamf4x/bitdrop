@@ -1,6 +1,13 @@
-import type { DownloadFileRequest, IncomingFileOffer, RendererTransferEvent } from '@bitdrop/core'
+import type {
+  DownloadFailureReason,
+  DownloadFileRequest,
+  IncomingFileOffer,
+  RendererTransferEvent
+} from '@bitdrop/core'
 import { formatFileSize } from '../format'
 import {
+  getEtaSeconds,
+  OVERALL_RATE_KEY,
   sumTransferRates,
   toProgressPercent,
   type TransferProgress,
@@ -19,6 +26,7 @@ export interface DownloadItemState {
   destination?: SaveDestination
   intendedDestination?: SaveDestination
   message?: string
+  failure?: DownloadFailureReason
   resumable?: boolean
   starting?: boolean
   queued?: boolean
@@ -42,6 +50,7 @@ export interface DownloadRowDisplay {
     kind: 'saved' | 'failed' | 'paused' | 'resuming' | 'progress' | 'ready' | 'waiting'
     tone: DownloadRowStatusTone
     message?: string
+    failure?: DownloadFailureReason
   }
   percent: number
   isActive: boolean
@@ -76,10 +85,14 @@ export function getFolderTransferRate(
   rates: Record<string, TransferRate>
 ): TransferRate {
   const active = offers.filter((offer) => states[getOfferKey(offer)]?.status === 'downloading')
-  return sumTransferRates(
+  const remaining = getRemainingBytes(offers, states)
+  const rate = sumTransferRates(
     active.map((offer) => rates[getOfferKey(offer)]),
-    getRemainingBytes(offers, states)
+    remaining
   )
+  if (rate.bytesPerSecond !== undefined || active.length === 0) return rate
+  const bytesPerSecond = rates[OVERALL_RATE_KEY]?.bytesPerSecond
+  return { bytesPerSecond, etaSeconds: getEtaSeconds(bytesPerSecond, remaining) }
 }
 
 export function getActiveDownloadProgress(
@@ -149,7 +162,8 @@ export function getDownloadRowDisplay(
       status: {
         kind: stoppedRowKind(state),
         tone: 'muted',
-        message: state.message
+        message: state.message,
+        ...(state.failure ? { failure: state.failure } : {})
       },
       percent,
       isActive: false,
@@ -195,6 +209,8 @@ export function getDownloadStatusKey(row: DownloadRowDisplay): string | null {
     case 'saved':
       return 'receive:status.saved'
     case 'failed':
+      if (row.status.failure === 'no-space') return 'receive:status.noSpace'
+      if (row.status.failure === 'source-changed') return 'receive:status.sourceChanged'
       return 'errors:transfer.downloadFailed'
     case 'paused':
       return 'receive:status.paused'
@@ -359,8 +375,11 @@ export function applyDownloadMessage(
         status: 'failed',
         queued: undefined,
         message: message.message,
+        failure: message.failure,
         savedTo: message.savedTo ?? previous.savedTo,
-        resumable: message.resumable === true || previous.resumable === true,
+        resumable:
+          message.failure === undefined &&
+          (message.resumable === true || previous.resumable === true),
         pausedByUser: message.cancelled === true || undefined,
         retriesExhausted: undefined
       }
@@ -374,6 +393,7 @@ export function applyDownloadMessage(
     [offerKey]: {
       ...previous,
       status: 'downloading',
+      failure: undefined,
       resumable: undefined,
       queued: undefined,
       pausable: message.pausable === true || previous.pausable,

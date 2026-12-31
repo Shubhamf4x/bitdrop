@@ -155,17 +155,17 @@ export function derivePeerStatus(
   const { failed, paused, inFlight, newest, completedCount, transferredBytes, sumOfKnownTotals } =
     summary
 
-  if (failed) {
+  if (expectedFileCount > 0 && completedCount >= expectedFileCount) {
+    return { status: 'downloaded', completedCount, sortKey: newest.updatedAt }
+  }
+
+  if (failed && !(isConnected && inFlight)) {
     return {
       status: 'failed',
       completedCount,
       failedFileName: failed.fileName,
       sortKey: failed.updatedAt
     }
-  }
-
-  if (expectedFileCount > 0 && completedCount >= expectedFileCount) {
-    return { status: 'downloaded', completedCount, sortKey: newest.updatedAt }
   }
 
   if (!isConnected) {

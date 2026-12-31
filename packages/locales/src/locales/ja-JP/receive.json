@@ -130,7 +130,9 @@
     "resuming": "再開中…",
     "waiting": "待機中…",
     "percent": "{{percent}}%",
-    "waitingForFiles": "送信者からのファイルを待機中…"
+    "waitingForFiles": "送信者からのファイルを待機中…",
+    "noSpace": "空き容量が足りません",
+    "sourceChanged": "送信者が変更しました。もう一度送ってもらってください。"
   },
   "summary": {
     "savedToPhotos_one": "写真に保存しました",
@@ -174,5 +176,9 @@
     "directVpn": "または両方で VPN をオフにする",
     "directFree": "直接転送は無料で、容量制限もありません。",
     "directOwnRelay": "リレー設定で、自分のリレーを使うか、リレーをオフにすることもできます。"
+  },
+  "linkOffer": {
+    "title": "この送信者に接続しますか？",
+    "message": "リンクが、ファイルを送信している相手への接続を求めています。心当たりがある場合のみ続けてください。"
   }
 }

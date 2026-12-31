@@ -1,12 +1,11 @@
 import * as Linking from 'expo-linking'
 import { router } from 'expo-router'
 import {
-  canJoinFromDeepLink,
   extractGroupLink,
   extractJoinCode,
   isPairUrl,
-  joinSession,
-  offerGroupLink
+  offerGroupLink,
+  offerJoinCode
 } from '@bitdrop/domain'
 
 let started = false
@@ -59,14 +58,9 @@ function handleUrl(url: string): void {
     return
   }
 
-  if (!canJoinFromDeepLink(code)) {
+  if (!offerJoinCode(code)) {
     console.warn('deepLinkHandler: ignoring incoming URL — session already active')
-    return
   }
-
-  joinSession(code).catch((err) => {
-    console.warn('deepLinkHandler: joinSession failed', err)
-  })
 }
 
 function openPairing(code: string): void {

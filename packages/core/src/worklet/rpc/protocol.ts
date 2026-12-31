@@ -54,6 +54,7 @@ export interface ShareFileRequest {
 
 export interface ShareFilesReply {
   acceptedFiles: number
+  failedPaths: string[]
 }
 
 export interface DownloadFileResult {
@@ -186,6 +187,7 @@ export interface SessionRPC {
   initDeviceSecret(init: DeviceSecretInit): Promise<InitDeviceSecretReply>
   hostPairing(): Promise<HostReply>
   joinPairing(topic: string): Promise<JoinReply>
+  stopPairing(): Promise<void>
   setRelayConfig(input: SetRelayConfigInput): Promise<SetRelayConfigReply>
   testCustomRelay(): Promise<TestCustomRelayReply>
 }

@@ -10,7 +10,8 @@ function scanned(name: string, size: number): ScannedFile {
     displayName: name,
     inputPath: `/src/${name}`,
     sourcePath: `/${name}`,
-    size
+    size,
+    mtimeMs: 1
   }
 }
 

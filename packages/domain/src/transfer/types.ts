@@ -108,7 +108,7 @@ export type TransferAction =
   | { type: 'role_changed'; role: TransferRole | null }
   | { type: 'apply_sharing_progress'; event: SharingStatusEvent }
   | { type: 'init_upload_items'; items: SenderUploadItem[] }
-  | { type: 'complete_all_uploads' }
+  | { type: 'complete_all_uploads'; failedPaths: string[] }
   | { type: 'reset_uploading_items' }
   | { type: 'peer_download_event'; event: Extract<RendererTransferEvent, { type: 'status' }> }
   | { type: 'peer_joined'; peerKey: string }
@@ -127,7 +127,12 @@ export type TransferAction =
       intendedDestination: SaveDestination
       savedTo?: string
     }
-  | { type: 'transfer_ready'; files: IncomingFileOffer[]; peer?: string }
+  | {
+      type: 'transfer_ready'
+      files: IncomingFileOffer[]
+      peer?: string
+      replacesOffers?: boolean
+    }
   | { type: 'reconnecting' }
   | { type: 'peer_unreachable' }
   | { type: 'peer_session_ended'; peerKey?: string }
